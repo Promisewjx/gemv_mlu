@@ -1,0 +1,176 @@
+optimizer seeds: Python=20260613 NumPy=20260613
+[eval 1] NRAM=128, ROWS=8, UNROLL=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 1] objective=11.732500, shape_times=[11.7325]
+[eval 2] NRAM=128, ROWS=4, UNROLL=2
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 2] objective=13.299200, shape_times=[13.2992]
+[eval 3] NRAM=256, ROWS=16, UNROLL=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 3] objective=10.142900, shape_times=[10.1429]
+[eval 4] NRAM=64, ROWS=8, UNROLL=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 4] objective=13.872500, shape_times=[13.8725]
+[eval 5] NRAM=64, ROWS=16, UNROLL=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 5] objective=12.628400, shape_times=[12.6284]
+initial_observations 5
+[eval 6] NRAM=256, ROWS=16, UNROLL=1
+[eval 6] cached objective=10.142900
+num acquisition: 1, time elapsed: 0.51s
+[eval 7] NRAM=256, ROWS=16, UNROLL=2
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 7] objective=10.073900, shape_times=[10.0739]
+num acquisition: 2, time elapsed: 11.57s
+[eval 8] NRAM=256, ROWS=8, UNROLL=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 8] objective=10.444500, shape_times=[10.4445]
+num acquisition: 3, time elapsed: 22.68s
+[eval 9] NRAM=256, ROWS=16, UNROLL=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 9] objective=9.958770, shape_times=[9.95877]
+num acquisition: 4, time elapsed: 34.28s
+[eval 10] NRAM=128, ROWS=16, UNROLL=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 10] objective=10.903500, shape_times=[10.9035]
+num acquisition: 5, time elapsed: 45.42s
+[eval 11] NRAM=1024, ROWS=4, UNROLL=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 11] objective=9.701050, shape_times=[9.70105]
+num acquisition: 6, time elapsed: 56.10s
+[eval 12] NRAM=1024, ROWS=16, UNROLL=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 12] objective=9.380070, shape_times=[9.38007]
+num acquisition: 7, time elapsed: 67.13s
+[eval 13] NRAM=1024, ROWS=8, UNROLL=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 13] objective=9.582000, shape_times=[9.582]
+num acquisition: 8, time elapsed: 77.94s
+[eval 14] NRAM=1024, ROWS=8, UNROLL=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 14] objective=9.564690, shape_times=[9.56469]
+num acquisition: 9, time elapsed: 89.20s
+[eval 15] NRAM=512, ROWS=16, UNROLL=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 15] objective=9.607230, shape_times=[9.60723]
+num acquisition: 10, time elapsed: 100.04s
+[eval 16] NRAM=512, ROWS=4, UNROLL=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 16] objective=10.278900, shape_times=[10.2789]
+num acquisition: 11, time elapsed: 111.13s
+[eval 17] NRAM=512, ROWS=16, UNROLL=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 17] objective=9.561090, shape_times=[9.56109]
+num acquisition: 12, time elapsed: 121.87s
+[eval 18] NRAM=1024, ROWS=16, UNROLL=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 18] objective=9.364910, shape_times=[9.36491]
+num acquisition: 13, time elapsed: 132.72s
+[eval 19] NRAM=1024, ROWS=16, UNROLL=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 19] objective=9.413180, shape_times=[9.41318]
+num acquisition: 14, time elapsed: 143.54s
+[eval 20] NRAM=512, ROWS=8, UNROLL=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 20] objective=9.842630, shape_times=[9.84263]
+num acquisition: 15, time elapsed: 155.22s
+[eval 21] NRAM=512, ROWS=8, UNROLL=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 21] objective=9.781910, shape_times=[9.78191]
+num acquisition: 16, time elapsed: 166.09s
+[eval 22] NRAM=256, ROWS=4, UNROLL=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 22] objective=11.147000, shape_times=[11.147]
+num acquisition: 17, time elapsed: 177.06s
+[eval 23] NRAM=1024, ROWS=4, UNROLL=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 23] objective=9.788890, shape_times=[9.78889]
+num acquisition: 18, time elapsed: 188.14s
+[eval 24] NRAM=128, ROWS=16, UNROLL=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 24] objective=10.910100, shape_times=[10.9101]
+num acquisition: 19, time elapsed: 199.10s
+[eval 25] NRAM=512, ROWS=16, UNROLL=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 25] objective=9.594070, shape_times=[9.59407]
+num acquisition: 20, time elapsed: 210.19s
+acquisitions 20 eps 1e-08 last_distance 384.02083276822367
+Best decoder configuration:
+  NRAM_CHUNK_FLOATS=1024
+  TILE_SRAM_BLOCK_ROWS=16
+  UNROLL_FACTOR=8
+Best objective gmean_ms_per_token=9.364910
+History CSV: /root/gemv_mlu/mlu590_results/03_decoder/Large/search_adapted/history.csv
+Convergence plot: /root/gemv_mlu/mlu590_results/03_decoder/Large/search_adapted/decoder_bo_convergence_20261223_033247.pdf

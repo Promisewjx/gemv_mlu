@@ -1,0 +1,5 @@
+CMake Error at CMakeLists.txt:180 (message):
+  GEMV_ENABLE_CNBLAS=ON but cnblas.h or libcnblas was not found under
+  /usr/local/neuware
+
+

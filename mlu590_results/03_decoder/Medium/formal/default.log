@@ -1,0 +1,37 @@
+[backend] mlu_baseline
+  repeat 1/3: 102.5973 ms/token
+  repeat 2/3: 102.5833 ms/token
+  repeat 3/3: 102.6219 ms/token
+[backend] mlu_tile_nram
+  repeat 1/3: 4.2021 ms/token
+  repeat 2/3: 4.1898 ms/token
+  repeat 3/3: 4.2089 ms/token
+[backend] mlu_tile_nram_db
+  repeat 1/3: 4.0470 ms/token
+  repeat 2/3: 4.0584 ms/token
+  repeat 3/3: 4.0784 ms/token
+[backend] mlu_tile_sram
+  repeat 1/3: 4.2566 ms/token
+  repeat 2/3: 4.2871 ms/token
+  repeat 3/3: 4.2793 ms/token
+[backend] mlu_tile_sram_db
+  repeat 1/3: 4.1498 ms/token
+  repeat 2/3: 4.1483 ms/token
+  repeat 3/3: 4.1409 ms/token
+[backend] mlu_tile_sram_xreuse
+  repeat 1/3: 4.2769 ms/token
+  repeat 2/3: 4.2610 ms/token
+  repeat 3/3: 4.2559 ms/token
+[backend] mlu_blas_style
+  repeat 1/3: 4.1365 ms/token
+  repeat 2/3: 4.1761 ms/token
+  repeat 3/3: 4.1469 ms/token
+[report] /root/gemv_mlu/mlu590_results/03_decoder/Medium/formal/default.md
+[csv] /root/gemv_mlu/mlu590_results/03_decoder/Medium/formal/default.csv
+[summary] mlu_baseline: 102.6008 ms/token, GEMV 99.3814%
+[summary] mlu_tile_nram: 4.2002 ms/token, GEMV 85.8116%
+[summary] mlu_tile_nram_db: 4.0612 ms/token, GEMV 85.2907%
+[summary] mlu_tile_sram: 4.2743 ms/token, GEMV 86.0066%
+[summary] mlu_tile_sram_db: 4.1463 ms/token, GEMV 85.5065%
+[summary] mlu_tile_sram_xreuse: 4.2646 ms/token, GEMV 85.9669%
+[summary] mlu_blas_style: 4.1532 ms/token, GEMV 85.6733%

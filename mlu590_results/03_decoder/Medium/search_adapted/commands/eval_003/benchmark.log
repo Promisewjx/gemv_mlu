@@ -1,0 +1,5 @@
+[backend] mlu_tile_sram_db
+  repeat 1/1: 3.4759 ms/token
+[report] /root/gemv_mlu/mlu590_results/03_decoder/Medium/search_adapted/logs/eval_003/shape_0_repeat_0.md
+[csv] /root/gemv_mlu/mlu590_results/03_decoder/Medium/search_adapted/logs/eval_003/shape_0_repeat_0.csv
+[summary] mlu_tile_sram_db: 3.4759 ms/token, GEMV 96.9495%

@@ -1,0 +1,31 @@
+{
+  "start": "2026-12-23T04:09:14.949713+00:00",
+  "cwd": "/root/gemv_mlu",
+  "argv": [
+    "cnmon",
+    "all"
+  ],
+  "command": "cnmon all",
+  "env": {
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/root/.infini/lib:/root/.infini/lib:/usr/local/openmpi/lib:/usr/local/gcc-11.4.0/lib64:/lib:usr/lib:/usr/local/lib:/usr/local/neuware/lib64:",
+    "LANG": "C.UTF-8",
+    "NEUWARE_HOME": "/usr/local/neuware",
+    "PATH": "/root/.codex/packages/app-server-daemon/releases/local-3b08ea78e1550fdb0a8cd7ceb145af8f5ba3a4252cc718d55049bc5590c50255-aarch64-unknown-linux-musl/codex-path:/root/.local/bin:/root/.codex/tmp/arg0-linux/codex-arg0Lff8OS:/root/.codex/packages/app-server-daemon/releases/local-3b08ea78e1550fdb0a8cd7ceb145af8f5ba3a4252cc718d55049bc5590c50255-aarch64-unknown-linux-musl/codex-path:/root/.codex/tmp/arg0-linux/codex-arg0jEBrCe:/root/.codex/packages/standalone/releases/0.178.0-aarch64-unknown-linux-musl/codex-path:/root/.local/bin:/usr/local/neuware/bin/:/root/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand:/root/.vscode-server/data/User/globalStorage/github.copilot-chat/copilotCli:/root/.vscode-server/bin/08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/bin/remote-cli:/root/.local/bin:/root/.local/bin:/usr/local/neuware/bin/:/root/.local/bin:/usr/share/Modules/bin:/usr/local/openmpi/bin:/usr/local/gcc-11.4.0/bin:/usr/local/neuware/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "MLU_VISIBLE_DEVICES": "0",
+    "MLU_ARCH": "592",
+    "CXXFLAGS": "-O2",
+    "CFLAGS": "-O2",
+    "GEMV_SEED": "20260613",
+    "PYTHONPATH": "/tmp/gemv590.O8s3ymz3/real/deps:/root/gemv_mlu/mlu590_results/reproduce",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg",
+    "MPLCONFIGDIR": "/tmp/gemv590.O8s3ymz3/real/mpl",
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "VERBOSE": "1"
+  },
+  "pid": 2889456,
+  "end": "2026-12-23T04:09:15.166270+00:00",
+  "exit_code": 0
+}

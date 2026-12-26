@@ -1,0 +1,759 @@
+49:#define cnrtGetDeviceProperties cnrtGetDeviceProperties_V3
+59:  cnrtSuccess = 0,
+68:  /*!< This indicates that the device ordinal passed to the API is out of range [0, cnrtGetDeviceCount() - 1]. */
+117:   ::cnrtQueueCaptureModeRelaxed mode, and ends in a different thread. */
+168:  cnrtFuncTypeUnion1 = 4,
+176:  cnrtFuncTypeUnion16 = 64,
+189:  /*!< Default compute mode: multiple threads can use ::cnrtSetDevice() with this device. */
+191:  /*!< Compute-exclusive-process mode: many threads in one process will be able to use ::cnrtSetDevice() with this device .*/
+332:} cnrtDeviceAttr_t;
+338:  cnrtDeviceConfigReserved = 0,
+340:  cnrtDeviceConfigPrintfFifoNum = 1,
+342:  cnrtDeviceConfigMaxPersistingL2CacheSize = 2,
+344:  cnrtDeviceConfigPrintfFifoSize = 3,
+346:  cnrtDeviceConfigMaxNum,
+348:} cnrtDeviceConfig_t;
+356: *  The ::cnrtGetDeviceFlag API is used to retrieve the flags set.
+360:  cnrtDeviceScheduleSpin = 0,
+362:  cnrtDeviceScheduleBlock = 1,
+365:  cnrtDeviceScheduleYield = 2,
+367:  cnrtDeviceScheduleAuto = 3,
+369:  cnrtDeviceFlagsMaxNum
+371:} cnrtDeviceFlags_t;
+378:  cnrtMemcpyHostToDev = 0,
+380:  cnrtMemcpyDevToDev,
+382:  cnrtMemcpyDevToHost,
+384:  cnrtMemcpyHostToHost,
+386:  cnrtMemcpyPeerToPeer,
+388:  cnrtMemcpyNoDirection,
+480:typedef struct cnrtDeviceProp_V3 {
+579:} cnrtDeviceProp_t;
+641:typedef struct cnrtMemcpy3dParam_st {
+658:} cnrtMemcpy3dParam_t;
+753: *  The ::cnrtQueueCreate and ::cnrtQueueDestroy APIs are used to create
+754: *  and destroy an instance of cnrtQueue_t respectively.
+756:typedef struct CNqueue_st *cnrtQueue_t;
+761: *  Queue handle that can be passed as a ::cnrtQueue_t to use an implicit queue 
+764:#define cnrtQueuePerThread ((cnrtQueue_t)1)
+769: *  Queue handle that can be passed as a ::cnrtQueue_t to use an implicit queue 
+772:#define cnrtQueueLegacy ((cnrtQueue_t)2)
+777: *  The ::cnrtNotifierCreate and ::cnrtNotifierDestroy APIs are
+778: *  used to create and destroy an instance of cnrtNotifier_t respectively.
+780:typedef struct CNnotifier_st *cnrtNotifier_t;
+784: * Describes the flags of notifier, which are used by ::cnrtNotifierCreateWithFlags.
+786:typedef enum cnrtNotifierFlags {
+797:} cnrtNotifierFlags_t;
+802: * The flags of notifier place, which are used by ::cnrtPlaceNotifierWithFlags.
+804:typedef enum cnrtNotifierPlaceFlags {
+807:                                        of the default behavior of ::cnrtPlaceNotifierWithFlags when using
+810:} cnrtNotifierPlaceFlags_t;
+815: * The flags of notifier wait, which are used by ::cnrtQueueWaitNotifier.
+817:typedef enum cnrtNotifierWaitFlags {
+820:                                        of the default behavior of ::cnrtQueueWaitNotifier when using
+823:} cnrtNotifierWaitFlags_t;
+895:typedef cnrtInvokeAttrID_t cnrtQueueAttrID_t;
+896:#define cnrtQueueAttributeAccessPolicyWindow \
+903:typedef cnrtInvokeAttrValue_t cnrtQueueAttrValue_t;
+1068:typedef enum cnrtQueueCaptureStatus {
+1069:  cnrtQueueCaptureStatusNone = 0,   /*!< A queue is not capturing. */
+1070:  cnrtQueueCaptureStatusActive = 1, /*!< A queue is actively capturing. */
+1071:  cnrtQueueCaptureStatusInvalidated =
+1074:} cnrtQueueCaptureStatus_t;
+1082: * related APIs, such as ::cnrtQueueSync(), ::cnrtQueueQuery() and ::cnrtMalloc(), etc,
+1085: * ::cnrtQueueCaptureModeThreadLocal is not supported yet.
+1087:typedef enum cnrtQueueCaptureMode {
+1088:  cnrtQueueCaptureModeGlobal = 0,
+1089:  /*!< If any queue is actively capturing under ::cnrtQueueCaptureModeGlobal mode, all the
+1091:  cnrtQueueCaptureModeThreadLocal = 1,
+1092:  /*!< If any queue is actively capturing under ::cnrtQueueCaptureModeThreadLocal mode, all
+1094:  cnrtQueueCaptureModeRelaxed = 2,
+1095:  /*!< If there are only queue captures activated under ::cnrtQueueCaptureModeRelaxed mode,
+1097:} cnrtQueueCaptureMode_t;
+1100: * @brief Flags for ::cnrtQueueUpdateCaptureDependencies.
+1103:  cnrtQueueAddCaptureDependencies = 0,
+1105:  cnrtQueueSetCaptureDependencies = 1,
+1126: *          See the supported ``attr`` in ::cnrtDeviceAttr_t.
+1131: * ::cnrtSuccess,
+1140:      cnrtGetDevice(&ordinal);
+1142:      cnrtDeviceGetAttribute(&value, cnrtAttrClusterCount, ordinal);
+1149:cnrtRet_t cnrtDeviceGetAttribute(int *pValue, cnrtDeviceAttr_t attr,
+1155: *          See details in ::cnrtDeviceProp_t.
+1156: * @param[out] prop Pointer to the returned struct ::cnrtDeviceProp_t.
+1159: * ::cnrtSuccess,
+1168:      cnrtGetDevice(&ordinal);
+1169:      cnrtDeviceProp_t prop;
+1170:      cnrtGetDeviceProperties(&prop, ordinal);
+1177:cnrtRet_t cnrtGetDeviceProperties(cnrtDeviceProp_t *prop, int device);
+1184: * ::cnrtSuccess,
+1190: * - See example in ::cnrtGetDeviceProperties.
+1192:cnrtRet_t cnrtGetDevice(int *pOrdinal);
+1200: * ::cnrtSuccess,
+1204: * - The device ``ordinal`` ranges in [0, cnrtGetDeviceCount() - 1].
+1211: * - See example in ::cnrtMemcpyPeer.
+1213:cnrtRet_t cnrtSetDevice(int ordinal);
+1220: * ::cnrtSuccess,
+1225: * - See example in ::cnrtMemcpyPeer.
+1227:cnrtRet_t cnrtGetDeviceCount(unsigned int *pCount);
+1233: *          If ::cnrtDeviceReset is called, any subsequent API call to this device will
+1236: * ::cnrtSuccess,
+1249:      cnrtDeviceReset();
+1251:      if (cnrtSuccess == cnrtFree(d)) {
+1260:cnrtRet_t cnrtDeviceReset(void);
+1268: * ::cnrtSuccess,
+1280: *        the current device. See ::cnrtSetDeviceFlag() for flag values.
+1286: * ::cnrtSuccess,
+1293: * - See example in ::cnrtSetDeviceFlag.
+1295:cnrtRet_t cnrtGetDeviceFlag(uint32_t *pFlags);
+1302: * - cnrtDeviceScheduleSpin: Allows to spin actively when waiting for results from device. This pattern decreases latency but may lower the performance of CPU threads and high CPU usage.
+1303: * - cnrtDeviceScheduleBlock: The thread is blocked with low CPU usage, and enters sleep mode.
+1304: * - cnrtDeviceScheduleYield: Allows to yield current thread when waiting for results from device. This pattern may increase latency but increase the performance of CPU threads.
+1305: * - cnrtDeviceScheduleAuto: Automatic scheduling. According to the device number and the number of processors in the system, choose the mode cnrtDeviceScheduleSpin or cnrtDeviceScheduleBlock.
+1308: *        waiting for the device execution result. See supported flags in ::cnrtDeviceFlags_t.
+1310: * ::cnrtSuccess,
+1316: *   ::cnrtMalloc, ::cnrtQueueCreate, etc. For more details about
+1323:      cnrtGetDeviceFlag(&flag);
+1326:      unsigned int setFlag = (unsigned int)cnrtDeviceScheduleBlock;
+1327:      cnrtSetDeviceFlag(setFlag);
+1328:      cnrtGetDeviceFlag(&flag);
+1335:cnrtRet_t cnrtSetDeviceFlag(uint32_t flags);
+1345: * ::cnrtSuccess,
+1356:     cnrtRet_t res = cnrtDeviceSetConfig(cnrtDeviceConfigPrintfFifoNum, 4096);
+1357:     assert(res == cnrtSuccess);
+1358:     res = cnrtDeviceGetConfig(&value, cnrtDeviceConfigPrintfFifoNum);
+1359:     assert(res == cnrtSuccess && value == 4096);
+1363:cnrtRet_t cnrtDeviceGetConfig(int64_t *pValue, cnrtDeviceConfig_t type);
+1375: * ::cnrtSuccess,
+1382: * - See example in ::cnrtDeviceGetConfig().
+1384:cnrtRet_t cnrtDeviceSetConfig(cnrtDeviceConfig_t type, int64_t value);
+1392: * ::cnrtSuccess,
+1404:      cnrtSetDevice(0);
+1405:      cnrtDeviceQueryKernelMemoryUsage(&kernel_memory_usage);
+1409:cnrtRet_t cnrtDeviceQueryKernelMemoryUsage(size_t *pBytes);
+1422: * ::cnrtSuccess,
+1476:        cnrtMemcpy((void *)h_a, (void *)d_a, size, cnrtMemcpyNoDirection);
+1501: * ::cnrtSuccess,
+1519: * ::cnrtSuccess,
+1540: *            memories on another device. Call ::cnrtGetDeviceCount
+1542: *            ID is in the range [0, ::cnrtGetDeviceCount() – 1].
+1544: *            directly accessed. Call ::cnrtGetDeviceCount
+1546: *            device is in the range [0, ::cnrtGetDeviceCount() – 1].
+1548: * ::cnrtSuccess,
+1555: * - See example in ::cnrtMemcpyPeer.
+1569: * ::cnrtSuccess,
+1576: * - See example in ::cnrtDeviceGetByPCIBusId API.
+1578:cnrtRet_t cnrtDeviceGetPCIBusId(char *pciBusId, int len, int device);
+1587: * ::cnrtSuccess,
+1597:      cnrtGetDeviceCount(&count);
+1601:        cnrtSetDevice(i);
+1602:        cnrtDeviceGetPCIBusId(str, 100, i);
+1603:        cnrtDeviceGetByPCIBusId(&device, str);
+1604:        cnrtGetDevice(&ordinal);
+1613:cnrtRet_t cnrtDeviceGetByPCIBusId(int *device, const char *pciBusId);
+1626: *          respectively. See ::cnrtQueueCreateWithPriority for details on
+1633: * ::cnrtSuccess,
+1639: * - See example in ::cnrtQueueCreateWithPriority API.
+1641:cnrtRet_t cnrtDeviceGetQueuePriorityRange(int *pMinPriority, int *pMaxPriority);
+1651: * ::cnrtSuccess,
+1659:cnrtRet_t cnrtDeviceResetPersistingL2Cache(void);
+1667: * @param[in]  notifier  The notifier handle created by calling ::cnrtNotifierCreate
+1671: * ::cnrtSuccess,
+1680: * ::cnrtNotifierDestroy.
+1682: * been freed with ::cnrtNotifierDestroy.
+1686:                                   cnrtNotifier_t notifier);
+1692: * ::CNRT_NOTIFIER_DISABLE_TIMING flag. This notifier must be freed with ::cnrtNotifierDestroy.
+1698: * ::cnrtSuccess,
+1710:cnrtRet_t cnrtIpcOpenNotifierHandle(cnrtNotifier_t *notifier,
+1720: * ::cnrtSuccess,
+1728:cnrtRet_t cnrtDeviceGetDefaultMemPool(cnrtMemPool_t *pool, int dev);
+1733: * @details Returns the last pool provided to ::cnrtDeviceSetMemPool for this device or the device's
+1734: *          default memory pool if ::cnrtDeviceSetMemPool has never been called. By default the current
+1736: *          with ::cnrtDeviceSetMemPool.
+1740: * ::cnrtSuccess,
+1748:cnrtRet_t cnrtDeviceGetMemPool(cnrtMemPool_t *pool, int dev);
+1759: * ::cnrtSuccess,
+1767:cnrtRet_t cnrtDeviceSetMemPool(int dev, cnrtMemPool_t pool);
+1776: * This API is an asynchronous interface and ::cnrtSuccess does not
+1778: * Call ::cnrtQueueQuery() or ::cnrtQueueSync() to confirm whether the host function call in the queue has been executed.
+1789: * ::cnrtSuccess,
+1816:      cnrtQueue_t queue;
+1817:      cnrtQueueCreate(&queue);
+1824:      cnrtQueueSync(queue);
+1835:cnrtRet_t cnrtInvokeHostFunc(cnrtQueue_t queue, cnrtHostFn_t fn,
+1847: * This is an asynchronous API, the returned ::cnrtSuccess does not represent the
+1858: * ::cnrtSuccess,
+1877:      cnrtQueue_t queue = NULL; // default queue
+1887:      cnrtQueueSync(queue);
+1893:                           size_t reserved, cnrtQueue_t queue);
+1906: * ::cnrtSuccess,
+1932:      cnrtMemcpy(d, h, size, cnrtMemcpyHostToDev);
+1934:      cnrtMemcpy(h, d, size, cnrtMemcpyDevToHost);
+1953: * ::cnrtSuccess,
+1979:      cnrtMemcpy(d, h, size, cnrtMemcpyHostToDev);
+1981:      cnrtMemcpy(h, d, size, cnrtMemcpyDevToHost);
+2001: * ::cnrtSuccess,
+2017: *          so that the API calls such as ::cnrtMemcpy are accelerated automatically.
+2027: * ::cnrtSuccess,
+2047: * ::cnrtSuccess,
+2068: * ::cnrtSuccess,
+2075: *   call ::cnrtMemcpyAsync_V3.
+2076: * - Calling ::cnrtMemcpy with pointers ``src`` and ``dst`` that do not
+2082:cnrtRet_t cnrtMemcpy(void *dst, void *src, size_t bytes, cnrtMemTransDir_t dir);
+2090: *          ::cnrtMemcpyDevToDev, ::cnrtMemcpyHostToDev, ::cnrtMemcpyDevToHost,
+2091: *          ::cnrtMemcpyHostToHost, or ::cnrtMemcpyNoDirection.
+2101: *  ::cnrtMemcpyDevToDev, ::cnrtMemcpyHostToDev, ::cnrtMemcpyDevToHost, ::cnrtMemcpyHostToHost,
+2102: *  or ::cnrtMemcpyNoDirection.
+2104: * ::cnrtSuccess,
+2133:   cnrtMemcpy2D(dst, dpitch, src, spitch, width, height, cnrtMemcpyDevToDev);
+2141:cnrtRet_t cnrtMemcpy2D(void *dst, size_t dpitch, const void *src, size_t spitch,
+2151: *          ::cnrtMemcpyDevToDev, ::cnrtMemcpyHostToDev, ::cnrtMemcpyDevToHost,
+2152: *          ::cnrtMemcpyHostToHost, or ::cnrtMemcpyNoDirection.
+2162: *  ::cnrtMemcpyDevToDev, ::cnrtMemcpyHostToDev, ::cnrtMemcpyDevToHost, ::cnrtMemcpyHostToHost,
+2163: *  or ::cnrtMemcpyNoDirection.
+2164: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2166: * ::cnrtSuccess,
+2195:   cnrtMemcpy2DAsync(dst, dpitch, src, spitch, width, height, cnrtMemcpyDevToDev, queue);
+2196:   cnrtQueueSync(queue);
+2204:cnrtRet_t cnrtMemcpy2DAsync(void *dst, size_t dpitch, const void *src,
+2206:                            cnrtMemTransDir_t direction, cnrtQueue_t queue);
+2217: *          The ``direction`` must be ::cnrtMemcpyDevToDev, ::cnrtMemcpyNoDirection,
+2218: *          ::cnrtMemcpyHostToDev, ::cnrtMemcpyDevToHost or cnrtMemcpyHostToHost.
+2221: * ::cnrtSuccess,
+2232:   cnrtMemcpy3dParam_t *p;
+2233:   p = (cnrtMemcpy3dParam_t *)malloc(sizeof(*p));
+2256:   cnrtMemcpy3D(p);
+2265:cnrtRet_t cnrtMemcpy3D(const cnrtMemcpy3dParam_t *p);
+2276: *          ``direction`` must be ::cnrtMemcpyDevToDev, ::cnrtMemcpyNoDirection,
+2277: *          ::cnrtMemcpyHostToDev, ::cnrtMemcpyDevToHost or cnrtMemcpyHostToHost.
+2279: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2281: * ::cnrtSuccess,
+2292:   cnrtMemcpy3dParam_t *p;
+2293:   p = (cnrtMemcpy3dParam_t *)malloc(sizeof(*p));
+2316:   cnrtMemcpy3DAsync(p, queue);
+2317:   cnrtQueueSync(queue);
+2326:cnrtRet_t cnrtMemcpy3DAsync(const cnrtMemcpy3dParam_t *p, cnrtQueue_t queue);
+2332: *          direction ``dir``. The ``dir`` must be one of ::cnrtMemcpyHostToDev,
+2333: *          ::cnrtMemcpyDevToDev, ::cnrtMemcpyDevToHost, ::cnrtMemcpyPeerToPeer,
+2334: *          and ::cnrtMemcpyNoDirection, in ::cnrtMemTransDir_t. It is recommended to use
+2335: *          ::cnrtMemcpyNoDirection.
+2340: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2342: * ::cnrtSuccess,
+2349: *   call ::cnrtMemcpy.
+2350: * - Calling ::cnrtMemcpyAsync with pointers ``src`` and ``dst`` that do not
+2352: * - This function will be deprecated in a future release. Use ::cnrtMemcpyAsync_V3 instead.
+2354: * - See example in ::cnrtMemcpyAsync_V3.
+2356:cnrtRet_t cnrtMemcpyAsync(void *dst, void *src, size_t bytes, cnrtQueue_t queue,
+2363: *          direction ``dir``. The ``dir`` must be one of ::cnrtMemcpyHostToDev,
+2364: *          ::cnrtMemcpyDevToDev, ::cnrtMemcpyDevToHost, ::cnrtMemcpyPeerToPeer,
+2365: *          and ::cnrtMemcpyNoDirection, in ::cnrtMemTransDir_t. It is recommended to use
+2366: *          ::cnrtMemcpyNoDirection.
+2371: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2373: * ::cnrtSuccess,
+2380: * - Calling ::cnrtMemcpyAsync_V2 with pointers ``src`` and ``dst`` that do not
+2382: * - This function will be deprecated in a future release. Use ::cnrtMemcpyAsync_V3 instead.
+2384: * - See example in ::cnrtMemcpyAsync_V3.
+2386:cnrtRet_t cnrtMemcpyAsync_V2(void *dst, void *src, size_t bytes,
+2387:                             cnrtQueue_t queue, cnrtMemTransDir_t dir);
+2393: *          direction ``dir``. The ``dir`` must be one of ::cnrtMemcpyHostToDev,
+2394: *          ::cnrtMemcpyDevToDev, ::cnrtMemcpyDevToHost, ::cnrtMemcpyPeerToPeer,
+2395: *          and ::cnrtMemcpyNoDirection, in ::cnrtMemTransDir_t. It is recommended to use
+2396: *          ::cnrtMemcpyNoDirection.
+2401: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2403: * ::cnrtSuccess,
+2410: * - Calling ::cnrtMemcpyAsync_V3 with pointers ``src`` and ``dst`` that do not
+2427:      cnrtQueue_t queue;
+2428:      cnrtQueueCreate(&queue);
+2431:      cnrtMemcpyAsync_V3(d, h0, size, queue, cnrtMemcpyNoDirection);
+2432:      cnrtMemcpyAsync_V3(h1, d, size, queue, cnrtMemcpyNoDirection);
+2433:      cnrtQueueSync(queue);
+2436:      cnrtQueueDestroy(queue);
+2445:cnrtRet_t cnrtMemcpyAsync_V3(void *dst, void *src, size_t bytes,
+2446:                             cnrtQueue_t queue, cnrtMemTransDir_t dir);
+2459: * ::cnrtSuccess,
+2468: * - The two devices must be peerable when calling ::cnrtMemcpyPeer to copy data. Call
+2475:      cnrtGetDeviceCount(&count);
+2492:      cnrtSetDevice(srcDev);
+2497:      cnrtSetDevice(dstDev);
+2501:      cnrtMemcpyPeer(dst, dstDev, src, srcDev, size);
+2511:cnrtRet_t cnrtMemcpyPeer(void *dst, int dstDev, void *src, int srcDev,
+2523: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2526: * ::cnrtSuccess,
+2534: *   call ::cnrtMemcpyPeer.
+2537: * - The two devices must be peerable when calling ::cnrtMemcpyPeerAsync to copy data. Call
+2543:      cnrtGetDeviceCount(&count);
+2560:      cnrtSetDevice(srcDev);
+2564:      cnrtQueue_t queue;
+2565:      cnrtQueueCreate(&queue);
+2568:      cnrtSetDevice(dstDev);
+2572:      cnrtMemcpyPeer(dst, dstDev, src, srcDev, size, queue);
+2573:      cnrtQueueSync(queue);
+2578:      cnrtQueueDestroy(queue);
+2584:cnrtRet_t cnrtMemcpyPeerAsync(void *dst, int dstDev, void *src, int srcDev,
+2585:                              size_t bytes, cnrtQueue_t queue);
+2593: * ::cnrtSuccess,
+2615:      cnrtQueue_t queue;
+2616:      CNRT_CHECK(cnrtQueueCreate(&queue));
+2626:      CNRT_CHECK(cnrtQueueSync(queue));
+2627:      CNRT_CHECK(cnrtMemcpyFromSymbol(_h_array, (const void *)&array_f, TEST_SIZE * sizeof(int), 0, cnrtMemcpyNoDirection));
+2631:      cnrtQueueDestroy(queue);
+2644: * ::cnrtSuccess,
+2663: * @param[in] dir Data copy direction. It must be ::cnrtMemcpyDevToHost,
+2664: *            ::cnrtMemcpyPeerToPeer , ::cnrtMemcpyDevToDev or ::cnrtMemcpyNoDirection.
+2666: * ::cnrtSuccess,
+2674: *   call ::cnrtMemcpyFromSymbolAsync.
+2678:cnrtRet_t cnrtMemcpyFromSymbol(void *dst, const void *symbol, size_t bytes,
+2691: * @param[in] dir Data copy direction. It must be ::cnrtMemcpyHostToDev,
+2692: *            ::cnrtMemcpyPeerToPeer , ::cnrtMemcpyDevToDev or ::cnrtMemcpyNoDirection.
+2694: * ::cnrtSuccess,
+2702: *   call ::cnrtMemcpyToSymbolAsync.
+2706:cnrtRet_t cnrtMemcpyToSymbol(const void *symbol, const void *src, size_t bytes,
+2718: * @param[in] dir Data copy direction. It must be ::cnrtMemcpyDevToHost,
+2719: *            ::cnrtMemcpyPeerToPeer , ::cnrtMemcpyDevToDev or ::cnrtMemcpyNoDirection.
+2720: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2722: * ::cnrtSuccess,
+2730: *   call ::cnrtMemcpyFromSymbol.
+2734:cnrtRet_t cnrtMemcpyFromSymbolAsync(void *dst, const void *symbol, size_t bytes,
+2736:                                    cnrtQueue_t queue);
+2747: * @param[in] dir Data copy direction. It must be ::cnrtMemcpyDevToHost,
+2748: *            ::cnrtMemcpyPeerToPeer , ::cnrtMemcpyDevToDev or ::cnrtMemcpyNoDirection.
+2749: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2751: * ::cnrtSuccess,
+2762:cnrtRet_t cnrtMemcpyFromSymbolAsync_V2(void *dst, const void *symbol,
+2765:                                       cnrtQueue_t queue);
+2776: * @param[in] dir Data copy direction. It must be ::cnrtMemcpyHostToDev,
+2777: *            ::cnrtMemcpyPeerToPeer , ::cnrtMemcpyDevToDev or ::cnrtMemcpyNoDirection.
+2778: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2781: * ::cnrtSuccess,
+2789: *   call ::cnrtMemcpyToSymbol.
+2793:cnrtRet_t cnrtMemcpyToSymbolAsync(const void *symbol, const void *src,
+2795:                                  cnrtMemTransDir_t dir, cnrtQueue_t queue);
+2806: * @param[in] dir Data copy direction. It must be ::cnrtMemcpyHostToDev,
+2807: *            ::cnrtMemcpyPeerToPeer , ::cnrtMemcpyDevToDev or ::cnrtMemcpyNoDirection.
+2808: * @param[in] queue The queue handle created by calling ::cnrtQueueCreate.
+2811: * ::cnrtSuccess,
+2822:cnrtRet_t cnrtMemcpyToSymbolAsync_V2(const void *symbol, const void *src,
+2824:                                     cnrtMemTransDir_t dir, cnrtQueue_t queue);
+2834: * ::cnrtSuccess,
+2860: * ::cnrtSuccess,
+2881: * ::cnrtSuccess,
+2890: * - See example in ::cnrtMemcpyPeerAsync API.
+2893:                          cnrtQueue_t queue);
+2901: * ::cnrtSuccess,
+2956: * ::cnrtSuccess,
+2967:cnrtRet_t cnrtMemAllocAsync(void **pPtr, size_t byteSize, cnrtQueue_t queue);
+2981: * ::cnrtSuccess,
+2993:                                    cnrtMemPool_t pool, cnrtQueue_t hqueue);
+3003: * ::cnrtSuccess,
+3013:cnrtRet_t cnrtMemFreeAsync(void *mluAddr, cnrtQueue_t hqueue);
+3025: * ::cnrtSuccess,
+3048: * ::cnrtSuccess,
+3067: * ::cnrtSuccess,
+3113: * ::cnrtSuccess,
+3160: * ::cnrtSuccess,
+3181: * ::cnrtSuccess,
+3207: * ::cnrtSuccess,
+3212: * - Call ::cnrtNotifierDestroy to release the notifier memory;
+3217: * - See example in ::cnrtNotifierElapsedTime.
+3219:cnrtRet_t cnrtNotifierCreate(cnrtNotifier_t *pNotifier);
+3234: * ::cnrtSuccess,
+3239: * - Call ::cnrtNotifierDestroy to release the notifier memory;
+3244: * - See example in ::cnrtNotifierElapsedTime.
+3246:cnrtRet_t cnrtNotifierCreateWithFlags(cnrtNotifier_t *pNotifier,
+3250: * @brief Destroys a notifier that is created by ::cnrtNotifierCreate.
+3253: * @param[in] notifier The notifier that is created by ::cnrtNotifierCreate.
+3255: * ::cnrtSuccess,
+3260: * - If a notifier is placed into a queue, but it is not completed when the ::cnrtNotifierDestroy
+3261: *   API is called, the ::cnrtNotifierDestroy API will return immediately; but
+3265: * - See example in ::cnrtNotifierElapsedTime.
+3269:cnrtRet_t cnrtNotifierDestroy(cnrtNotifier_t notifier);
+3279: *                  ::cnrtNotifierCreate API.
+3280: * @param[in] end The handle of end notifier created by the ::cnrtNotifierCreate
+3284: * ::cnrtSuccess,
+3290: * - Call ::cnrtPlaceNotifier or ::cnrtPlaceNotifierWithFlags to place the ``start`` and ``end``
+3293: * - If the ::cnrtNotifierElapsedTime API is called before the ``start``
+3306:      cnrtNotifier_t notifier_s;
+3307:      cnrtNotifier_t notifier_e;
+3308:      cnrtNotifierCreate(&notifier_s);
+3309:      cnrtNotifierCreate(&notifier_e);
+3312:      cnrtQueue_t queue;
+3313:      cnrtQueueCreate(&queue);
+3317:      cnrtPlaceNotifier(notifier_s, queue);
+3319:      cnrtPlaceNotifier(notifier_e, queue);
+3321:      cnrtQueueSync(queue);
+3333:      cnrtNotifierElapsedTime(notifier_s, notifier_e, &ms);
+3336:      cnrtNotifierDestroy(notifier_s);
+3337:      cnrtNotifierDestroy(notifier_e);
+3339:      cnrtQueueDestroy(queue);
+3345:cnrtRet_t cnrtNotifierElapsedTime(cnrtNotifier_t start, cnrtNotifier_t end,
+3350: * @details Returns ::cnrtSuccess if the ``notifier`` in the queue is completed.
+3354: * ::cnrtSuccess,
+3360: * - When querying the status of the notifier, if you call ::cnrtPlaceNotifier again
+3362: *   to ::cnrtPlaceNotifier. The result of the previous query will be overwritten.
+3364: * - See example in ::cnrtNotifierElapsedTime API.
+3366:cnrtRet_t cnrtQueryNotifier(cnrtNotifier_t notifier);
+3373: *                     Create the notifier by calling ::cnrtNotifierCreate.
+3375: *                  the queue by calling ::cnrtQueueCreate.
+3377: * ::cnrtSuccess,
+3384: * - See example in ::cnrtNotifierElapsedTime.
+3386:cnrtRet_t cnrtPlaceNotifier(cnrtNotifier_t notifier, cnrtQueue_t queue);
+3392: *                     Create the notifier by calling ::cnrtNotifierCreate.
+3394: *                  the queue by calling ::cnrtQueueCreate.
+3395: * @param[in] flags See ::cnrtNotifierPlaceFlags_t.
+3397: * ::cnrtSuccess,
+3404: * - See example in ::cnrtNotifierElapsedTime.
+3406:cnrtRet_t cnrtPlaceNotifierWithFlags(cnrtNotifier_t notifier, cnrtQueue_t queue,
+3413: *          the ::cnrtPlaceNotifier or ::cnrtPlaceNotifierWithFlags API in the queue. Returns ::cnrtSuccess
+3417: * ::cnrtSuccess,
+3421: * - If ::cnrtPlaceNotifier has not been called on the notifier before
+3422: *   calling this API, ::cnrtSuccess will be returned.
+3424: *   queues, use ::cnrtQueueWaitNotifier.
+3426: * - See example in ::cnrtNotifierElapsedTime.
+3428:cnrtRet_t cnrtWaitNotifier(cnrtNotifier_t notifier);
+3438: * Define how the queues are synchronized with ::cnrtSetDeviceFlag.
+3439: * By default ::cnrtDeviceScheduleSpin is used. Call
+3440: * ::cnrtGetDeviceFlag to query the current behavior.
+3442: * - ::cnrtDeviceScheduleSpin: CPU actively spins when waiting for the device
+3446: * - ::cnrtDeviceScheduleBlock: CPU thread is blocked on a synchronization
+3448: * - ::cnrtDeviceScheduleYield: CPU thread yields when waiting for the device
+3455: * ::cnrtSuccess,
+3460: * - Call ::cnrtQueueDestroy to release the queue resources;
+3465: * - See example in ::cnrtQueueSync.
+3467:cnrtRet_t cnrtQueueCreate(cnrtQueue_t *pQueue);
+3474: *          ::cnrtSetDeviceFlag, see description in ::cnrtQueueCreate.
+3479: *            See ::cnrtDeviceGetQueuePriorityRange for more information about
+3482: * ::cnrtSuccess,
+3487: * - ::cnrtDeviceGetQueuePriorityRange can be called to query the range of
+3489: *   legal range returned by ::cnrtDeviceGetQueuePriorityRange, it will automatically
+3491: * - Call ::cnrtQueueDestroy to release the queue resources;
+3504:      cnrtDeviceGetQueuePriorityRange(&least_priority, &greatest_priority);
+3507:      cnrtQueue_t queue;
+3508:      cnrtQueueCreateWithPriority(&queue, 0, greatest_priority);
+3511:      cnrtQueueGetPriority(queue, &priority);
+3522:      cnrtMemcpyAsync_V3(dev_mem0, host_mem0, size, queue, cnrtMemcpyHostToDev);
+3523:      cnrtMemcpyAsync_V3(host_mem1, dev_mem1, size, queue, cnrtMemcpyDevToHost);
+3526:      printf("before sync queue, %d\n", cnrtQueueQuery(queue));
+3527:      cnrtQueueSync(queue);
+3528:      printf("after sync queue, %d\n", cnrtQueueQuery(queue));
+3531:      cnrtQueueDestroy(queue);
+3544:cnrtRet_t cnrtQueueCreateWithPriority(cnrtQueue_t *pQueue, unsigned int flags,
+3549: * @details Queries the priority of a queue created using ::cnrtQueueCreate or
+3550: *          ::cnrtQueueCreateWithPriority and returns the priority in ``priority``.
+3554: * ::cnrtSuccess,
+3561: *   ::cnrtDeviceGetQueuePriorityRange, this API will return the clamped priority.
+3563: * - See example in ::cnrtQueueSync.
+3565:cnrtRet_t cnrtQueueGetPriority(cnrtQueue_t queue, int *priority);
+3569: * @details Queries the unique ID of a queue created using ::cnrtQueueCreate or
+3570: *          ::cnrtQueueCreateWithPriority and returns the unique ID in ``queueId``.
+3574: * ::cnrtSuccess,
+3579: * - See example in ::cnrtQueueSync.
+3581:cnrtRet_t cnrtQueueGetId(cnrtQueue_t queue, unsigned long long *queueId);
+3585: * @details Destroys a ``queue`` that is created by ::cnrtQueueCreate.
+3586: *          If the queue is still executing operations when ::cnrtQueueDestroy
+3592: * ::cnrtSuccess,
+3599: * - See example in ::cnrtQueueSync.
+3601:cnrtRet_t cnrtQueueDestroy(cnrtQueue_t queue);
+3606: *          queue are completed, ::cnrtSuccess is returned. If the operations in
+3610: * ::cnrtSuccess,
+3620:      cnrtQueue_t queue;
+3621:      cnrtQueueCreate(&queue);
+3635:      cnrtMemcpyAsync_V3(dev_mem0, host_mem0, size, queue, cnrtMemcpyHostToDev);
+3636:      cnrtMemcpyAsync_V3(host_mem1, dev_mem1, size, queue, cnrtMemcpyDevToHost);
+3639:      printf("before sync queue, %d\n", cnrtQueueQuery(queue));
+3640:      cnrtQueueSync(queue);
+3641:      printf("after sync queue, %d\n", cnrtQueueQuery(queue));
+3644:      cnrtQueueDestroy(queue);
+3656:cnrtRet_t cnrtQueueQuery(cnrtQueue_t queue);
+3664: * ::cnrtSuccess,
+3675:      cnrtNotifier_t notifier;
+3676:      cnrtNotifierCreate(&notifier);
+3679:      cnrtQueue_t queue_0;
+3680:      cnrtQueue_t queue_1;
+3681:      cnrtQueueCreate(&queue_0);
+3682:      cnrtQueueCreate(&queue_1);
+3696:      cnrtMemcpyAsync_V3(dev_mem0, host_mem0, size, queue_0, cnrtMemcpyHostToDev);
+3697:      cnrtMemcpyAsync_V3(host_mem1, dev_mem1, size, queue_1, cnrtMemcpyDevToHost);
+3699:      cnrtPlaceNotifier(notifier, queue_0);
+3702:      cnrtQueueWaitNotifier(notifier, queue_1, 0);
+3705:      cnrtQueueSync(queue_0);
+3706:      cnrtQueueSync(queue_1);
+3709:      cnrtQueueDestroy(queue_0);
+3710:      cnrtQueueDestroy(queue_1);
+3711:      cnrtNotifierDestroy(notifier);
+3722:cnrtRet_t cnrtQueueSync(cnrtQueue_t queue);
+3729: *          of the most recent host call of ::cnrtPlaceNotifier or ::cnrtPlaceNotifierWithFlags on the notifier.
+3733: * @param[in] flag See ::cnrtNotifierWaitFlags_t.
+3736: * ::cnrtSuccess,
+3745: * - See example in ::cnrtQueueSync.
+3747:cnrtRet_t cnrtQueueWaitNotifier(cnrtNotifier_t notifier, cnrtQueue_t queue,
+3761: * ::cnrtSuccess,
+3771:cnrtRet_t cnrtQueueSetAttribute(cnrtQueue_t queue, cnrtQueueAttrID_t attr_id,
+3772:                                const cnrtQueueAttrValue_t *value);
+3785: * ::cnrtSuccess,
+3795:cnrtRet_t cnrtQueueGetAttribute(cnrtQueue_t queue, cnrtQueueAttrID_t attr_id,
+3796:                                cnrtQueueAttrValue_t *value_out);
+3807: * ::cnrtSuccess,
+3816:cnrtRet_t cnrtQueueCopyAttributes(cnrtQueue_t dst, cnrtQueue_t src);
+3824: *          Call ::cnrtQueueIsCapturing() to query whether the queue is capturing.
+3825: *          Call ::cnrtQueueGetCaptureInfo() to query the unique ID representing the sequence number
+3832: * ::cnrtSuccess,
+3837: * - If ``mode`` is not ::cnrtQueueCaptureModeRelaxed, ::cnrtQueueEndCapture() must be called on this
+3851:     cnrtQueue_t queue;
+3852:     cnrtQueueCaptureStatus_t status;
+3856:     cnrtRet_t ret = cnrtQueueCreate(&queue);
+3857:     if (ret != cnrtSuccess) return ret;
+3859:     ret = cnrtQueueBeginCapture(queue, cnrtQueueCaptureModeRelaxed);
+3860:     if (ret != cnrtSuccess) return ret;
+3862:     ret = cnrtQueueIsCapturing(queue, &status);
+3863:     if (ret != cnrtSuccess || status != cnrtQueueCaptureStatusActive) return ret;
+3869:     ret = cnrtQueueGetCaptureInfo(queue, &status, &id, &topo,
+3871:     if (ret != cnrtSuccess) return ret;
+3875:     assert(ret == cnrtSuccess);
+3881:     ret = cnrtQueueGetCaptureInfo(queue, &status, &id, &topo,
+3883:     if (ret != cnrtSuccess) return ret;
+3887:     assert(status == cnrtQueueCaptureStatusActive);
+3890:     assert(ret == cnrtSuccess);
+3894:     ret = cnrtQueueUpdateCaptureDependencies(queue, updated_deps, 2,
+3895:                                              cnrtQueueSetCaptureDependencies);
+3896:     if (ret != cnrtSuccess) return ret;
+3898:     ret = cnrtQueueGetCaptureInfo(queue, &status, &id, &topo,
+3900:     if (ret != cnrtSuccess) return ret;
+3908:     ret = cnrtQueueEndCapture(queue, &topo);
+3909:     if (ret != cnrtSuccess) return ret;
+3912:     if (ret != cnrtSuccess) return ret;
+3916:     if (ret != cnrtSuccess) return ret;
+3922:cnrtRet_t cnrtQueueBeginCapture(cnrtQueue_t queue,
+3923:                                enum cnrtQueueCaptureMode mode);
+3929: * @details Ends a queue capture sequence that is begun with ::cnrtQueueBeginCapture() and returns
+3937: * ::cnrtSuccess,
+3943: * - If the queue is not capturing under ::cnrtQueueCaptureModeRelaxed, ::cnrtQueueEndCapture
+3946: * - Capture must have been begun on ``queue`` via ::cnrtQueueBeginCapture.
+3950: * - See example in ::cnrtQueueBeginCapture().
+3952:cnrtRet_t cnrtQueueEndCapture(cnrtQueue_t queue, cnrtTaskTopo_t *pTaskTopo);
+3959: *          If the ``queue`` is not in capture status, ::cnrtQueueCaptureStatusNone is returned.
+3961: *          previous error, ::cnrtQueueCaptureStatusInvalidated is returned; otherwise
+3962: *          ::cnrtQueueCaptureStatusActive is returned.
+3968: * ::cnrtSuccess,
+3976: * - See example in ::cnrtQueueBeginCapture().
+3978:cnrtRet_t cnrtQueueIsCapturing(cnrtQueue_t queue,
+3979:                               enum cnrtQueueCaptureStatus *pStatus);
+3997: * ::cnrtSuccess,
+4004: * - See example in ::cnrtQueueBeginCapture().
+4006:cnrtRet_t cnrtQueueGetCaptureInfo(cnrtQueue_t queue,
+4007:                                  enum cnrtQueueCaptureStatus *pStatus,
+4022: * @param[in] flags            Modification flag. Valid flags are ::cnrtQueueAddCaptureDependencies and
+4023: *                             ::cnrtQueueSetCaptureDependencies.
+4026: * ::cnrtSuccess,
+4036: * - See example in ::cnrtQueueBeginCapture().
+4038:cnrtRet_t cnrtQueueUpdateCaptureDependencies(cnrtQueue_t queue,
+4053: *  cnrtQueueCaptureMode_t mode = desiredMode;
+4063: * ::cnrtQueueBeginCapture depended on a synchronized memory allocation, and during the launch of TaskTopo it is necessary to 
+4067: * See ::cnrtQueueBeginCapture for details about the queue capture.
+4071: * ::cnrtQueueBeginCapture-::cnrtQueueEndCapture sequence. The behavior can be controlled via this API
+4072: * and flag to ::cnrtQueueBeginCapture.
+4075: * - ::cnrtQueueCaptureModeGlobal: This is the default mode. 
+4077: *   an ongoing capture not initiated with ::cnrtQueueCaptureModeRelaxed. 
+4078: * - ::cnrtQueueCaptureModeRelaxed: This mode allows the local thread to make potentially unsafe API
+4085: * ::cnrtSuccess,
+4092:cnrtRet_t cnrtThreadExchangeQueueCaptureMode(cnrtQueueCaptureMode_t *mode);
+4105: *                   ::cnrtNotifierCreate API.
+4106: * @param[in]  end   The handle of ending notifier created by the ::cnrtNotifierCreate
+4111: * ::cnrtSuccess,
+4118: * - Call ::cnrtPlaceNotifier or ::cnrtPlaceNotifierWithFlags to place the starting and ending
+4121: * - If the ::cnrtNotifierDuration API is called before the starting notifier
+4134:      cnrtNotifier_t notifier_s;
+4135:      cnrtNotifier_t notifier_e;
+4136:      cnrtNotifierCreate(&notifier_s);
+4137:      cnrtNotifierCreate(&notifier_e);
+4140:      cnrtQueue_t queue;
+4141:      cnrtQueueCreate(&queue);
+4145:      cnrtPlaceNotifier(notifier_s, queue);
+4147:      cnrtPlaceNotifier(notifier_e, queue);
+4149:      cnrtQueueSync(queue);
+4161:      cnrtNotifierDuration(notifier_s, notifier_e, &us);
+4164:      cnrtNotifierDestroy(notifier_s);
+4165:      cnrtNotifierDestroy(notifier_e);
+4167:      cnrtQueueDestroy(queue);
+4174:cnrtRet_t cnrtNotifierDuration(cnrtNotifier_t start, cnrtNotifier_t end,
+4189: * ::cnrtSuccess,
+4215: * ::cnrtSuccess
+4223:      cnrtGetLibVersion(&major, &minor, &patch);
+4230:cnrtRet_t cnrtGetLibVersion(int *major, int *minor, int *patch);
+4265: * ::cnrtSuccess,
+4301: * - Once ::cnrtGetLastError is called, the error code will be reset to ::cnrtSuccess.
+4312:                  cnrtDim3_t dim, cnrtFunctionType_t type, cnrtQueue_t queue) {
+4329:      // Ensure the origin host thread error code is cnrtSuccess.
+4331:      cnrtQueue_t queue;
+4332:      cnrtQueueCreate(&queue);
+4337:      cnrtMemcpy(k_a, &a, sizeof(int), cnrtMemcpyHostToDev);
+4338:      cnrtMemcpy(k_b, &b, sizeof(int), cnrtMemcpyHostToDev);
+4350:      cnrtQueueDestroy(queue);
+4362: * ::cnrtSuccess,
+4398: * - The error code will not be reset to ::cnrtSuccess after calling ::cnrtPeekAtLastError.
+4419: * ::cnrtSuccess,
+4448: * ::cnrtSuccess,
+4469: * ::cnrtSuccess,
+4495: * ::cnrtSuccess,
+4498: * - If the input value ``count`` is zero, the API will return ``cnrtSuccess`` .
+4541: * ::cnrtSuccess,
+4562: * ::cnrtSuccess,
+4586:      cnrtMemcpy(cmp, addr, size, cnrtMemcpyNoDirection);
+4608: * ::cnrtSuccess,
+4633:      cnrtMemcpy(cmp, addr, size, cnrtMemcpyNoDirection);
+4654: * ::cnrtSuccess,
+4671: * ::cnrtSuccess,
+4681:      assert(res = cnrtSuccess);
+4692: * ::cnrtSuccess,
+4708: * ::cnrtSuccess,
+4727: * ::cnrtSuccess,
+4743: * ::cnrtSuccess,
+4772: * ::cnrtSuccess, 
+4800: * ::cnrtSuccess,
+4825: * ::cnrtSuccess,
+4846: * ::cnrtSuccess,
+4867: * ::cnrtSuccess,
+4895: * ::cnrtSuccess,
+4921: * ::cnrtSuccess,
+4955: * ::cnrtSuccess,
+4976: * ::cnrtSuccess,
+4997: * ::cnrtSuccess,
+5025: * ::cnrtSuccess,
+5045: * ::cnrtSuccess,
+5074: * ::cnrtSuccess,
+5109: * ::cnrtSuccess,
+5128: * ::cnrtSuccess,
+5145: * ::cnrtSuccess,
+5184: * ::cnrtSuccess,
+5210: * ::cnrtSuccess,
+5227: * ::cnrtSuccess,
+5250: *          See ::cnrtMemcpy3D for the description of the struct and its restrictions.
+5257: *   cnrtMemcpy3dParam_t memcpy_param = {0};
+5280: * ::cnrtSuccess,
+5292:                                    const cnrtMemcpy3dParam_t *copyParams);
+5301: * ::cnrtSuccess,
+5309:                                          cnrtMemcpy3dParam_t *nodeParams);
+5319: * ::cnrtSuccess,
+5327:    cnrtTaskTopoNode_t node, const cnrtMemcpy3dParam_t *nodeParams);
+5364: * ::cnrtSuccess,
+5385: * ::cnrtSuccess,
+5402: * ::cnrtSuccess,
+5428: * ::cnrtSuccess,
+5450: * ::cnrtSuccess,
+5471: * ::cnrtSuccess,
+5482:    cnrtNotifier_t hNotifier);
+5490: * ::cnrtSuccess,
+5498:                                                   cnrtNotifier_t *phNotifier);
+5506: * ::cnrtSuccess,
+5514:                                                   cnrtNotifier_t hNotifier);
+5527: * ::cnrtSuccess,
+5538:    cnrtNotifier_t hNotifier);
+5546: * ::cnrtSuccess,
+5554:                                                  cnrtNotifier_t *phNotifier);
+5562: * ::cnrtSuccess,
+5570:                                                  cnrtNotifier_t hNotifier);
+5596: * ::cnrtSuccess,
+5618: * ::cnrtSuccess,
+5639: * ::cnrtSuccess,
+5648:                                   cnrtQueue_t queue);
+5676: * ::cnrtSuccess,
+5721:  /*!< Adds ::cnrtMemcpy3dParam_t values to output. .*/
+5729:  /*!< Adds ::cnrtNotifier_t handle values to output .*/
+5740: * ::cnrtSuccess,
+5757: * ::cnrtSuccess,
+5776: * ::cnrtSuccess,
+5793: * ::cnrtSuccess,
+5818: * ::cnrtSuccess,
+5849: * ::cnrtSuccess,
+5886: * ::cnrtSuccess,
+5895:    const cnrtMemcpy3dParam_t *nodeParams);
+5921: * ::cnrtSuccess,
+5953: * ::cnrtSuccess,
+5977: * ::cnrtSuccess,
+5986:    cnrtNotifier_t hNotifier);
+6001: * ::cnrtSuccess,
+6010:    cnrtNotifier_t hNotifier);
+6067: * ::cnrtTaskTopoEntityUpdate() returns ::cnrtSuccess when the update is performed successfully. It
+6078: * ::cnrtSuccess,
+6105: * ::cnrtSuccess,
+6112:cnrtRet_t cnrtTaskTopoUpload(cnrtTaskTopoEntity_t entity, cnrtQueue_t queue);
+6121: * ::cnrtSuccess,
+6137: * ::cnrtSuccess,
+6149:cnrtRet_t cnrtGetDeviceProperties_V2(cnrtDeviceProp_t *prop, int device);
+6151:cnrtRet_t cnrtGetDeviceProperties_V3(cnrtDeviceProp_t *prop, int device);
+6158:cnrtRet_t cnrtGetDeviceProperties(cnrtDeviceProp_t *prop, int device);
+ *          The elapsed time is the hardware execution time difference between
+ *          timesatmps of ``end`` and ``start``. If either notifier is created
+ *          with ::CNRT_NOTIFIER_DISABLE_TIMING flag, this function returns
+ *          ::cnrtErrorArgsInvalid.
+ *
+ * @param[in]  start The handle of the starting notifier created by the
+ *                   ::cnrtNotifierCreate API.
+ * @param[in]  end   The handle of ending notifier created by the ::cnrtNotifierCreate
+ *                   API.
+ * @param[out] us    The hardware time duration between the ``start`` and ``end`` of
+ *                   notifiers in microsecond.
+ * @return
+ * ::cnrtSuccess,
+ * ::cnrtErrorArgsInvalid,
+ * ::cnrtErrorNoCnrtContext,
+ * ::cnrtErrorBusy,
+ * ::cnrtErrorCndrvFuncCall
+ * @note
+ * - Only kernel task guarantees that hardware execution time is recorded.
+ * - Call ::cnrtPlaceNotifier or ::cnrtPlaceNotifierWithFlags to place the starting and ending
+ *   notifiers into the same queue respectively first.
+ *   Otherwise, ::cnrtErrorCndrvFuncCall is returned.
+ * - If the ::cnrtNotifierDuration API is called before the starting notifier
+ *   or ending notifier is placed into the queue, ::cnrtErrorCndrvFuncCall is
+ *   returned.
+ *
+ *
+ * @example
+ * @code{.cpp}
+    __mlu_global__ kernel() {
+      printf("%s\n", __func__);
+    }
+
+    int main () {
+      // Create notifier
+      cnrtNotifier_t notifier_s;
+      cnrtNotifier_t notifier_e;
+      cnrtNotifierCreate(&notifier_s);
+      cnrtNotifierCreate(&notifier_e);
+
+      // Create queue
+      cnrtQueue_t queue;
+      cnrtQueueCreate(&queue);
+
+      cnrtDim3_t dim = {1, 1, 1};
+      // Place notifier into a queue
+      cnrtPlaceNotifier(notifier_s, queue);
+      kernel<<<dim, cnrtFuncTypeBlock, queue>>>();
+      cnrtPlaceNotifier(notifier_e, queue);
+
+      cnrtQueueSync(queue);
+
+      // Query notifier
+      cnrtQueryNotifier(notifier_s);
+      cnrtQueryNotifier(notifier_e);
+
+      // Wait for notifier
+      cnrtWaitNotifier(notifier_s);
+      cnrtWaitNotifier(notifier_e);
+
+      // Compute the hardware duration
+      float us;
+      cnrtNotifierDuration(notifier_s, notifier_e, &us);
+      printf("hardware time consuming between the two notifier is %f\n", us);
+
+      cnrtNotifierDestroy(notifier_s);
+      cnrtNotifierDestroy(notifier_e);
+
+      cnrtQueueDestroy(queue);
+
+      return 0;
+    }
+ * @endcode
+ *
+ */
+cnrtRet_t cnrtNotifierDuration(cnrtNotifier_t start, cnrtNotifier_t end,
+                               float *us);
+

@@ -1,0 +1,55 @@
+2f0289a add decoder layer BO experiments and final reports
+0efcfa3 add xreuse
+ee188c6 add Bayesian autotuner
+9c08964 add experiment results
+dc98646 add unroll
+e3bc9a7 add blas-style
+6624d46 add ping-pong buffer
+e7819e5 add tile_nram and tile_sram
+7f97d4c add baseline and analysis script
+6d8072d update doc
+79f95b6 Initial GEMV MLU standalone project
+.gitignore
+CMakeLists.txt
+README.md
+autotuner/analyze_gemv_logs.py
+autotuner/analyze_gemv_repeats.py
+autotuner/launcher/gemv_bo_launcher.cpp
+autotuner/merge_decoder_dimension_sweep.py
+autotuner/run_decoder_bo_compare.sh
+autotuner/run_decoder_bo_only.sh
+autotuner/run_decoder_decode.sh
+autotuner/run_decoder_dimension_sweep.sh
+autotuner/run_gemv_final_compare.sh
+autotuner/run_gemv_perf_compare.sh
+autotuner/run_tile_sram_db_tuned_compare.sh
+autotuner/run_tile_sram_xreuse_tuned_compare.sh
+autotuner/summarize_decoder_bo.py
+autotuner/tune_decoder.py
+autotuner/tune_gemv.py
+docs/decoder_decode_phase1.md
+include/GemvLibrary.h
+include/gemv.h
+include/utils/aux_kernel.h
+include/utils/binary_op_5pipeline.h
+include/utils/complex_struct.h
+include/utils/gemv_defs.h
+include/utils/handle.h
+include/utils/hardware_macro.h
+include/utils/memory.h
+include/utils/mlu_op.h
+include/utils/platform.h
+src/app/decoder_decode.cpp
+src/gemv.cpp
+src/kernels/mlu/gemv.mlu
+src/utils/handle.cpp
+src/utils/memory.cpp
+tests/test_gemv.cpp
+tests/test_gemv_union1.cpp
+README.md:51:The test program contains 33 cases covering square, tall-skinny, wide, transposed, large-LDA, non-unit-stride, and `1x1` boundary inputs. The default seed is `20260613`; set `GEMV_SEED` to reproduce another dataset.
+README.md:229:- Use `GEMV_SEED=<seed>` to reproduce or vary test data.
+README.md:312:The script defaults to the GEMV-microbenchmark BO configuration `1024/16/2`. For the current
+autotuner/launcher/gemv_bo_launcher.cpp:54:    compile_cmd += " --bang-mlu-arch=mtp_270";
+tests/test_gemv.cpp:240:        const char *seed_env = std::getenv("GEMV_SEED");
+No __sync_copy_ definition under include
+No scripts/ directory

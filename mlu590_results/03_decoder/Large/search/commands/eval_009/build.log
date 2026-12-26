@@ -1,0 +1,18 @@
+Change Dir: '/tmp/gemv590.O8s3ymz3/bo_Large'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile -j4 decoder_decode
+/usr/bin/cmake -S/tmp/gemv590.O8s3ymz3/search_cnrt7 -B/tmp/gemv590.O8s3ymz3/bo_Large --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/gmake  -f CMakeFiles/Makefile2 decoder_decode
+gmake[1]: Entering directory '/tmp/gemv590.O8s3ymz3/bo_Large'
+/usr/bin/cmake -S/tmp/gemv590.O8s3ymz3/search_cnrt7 -B/tmp/gemv590.O8s3ymz3/bo_Large --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /tmp/gemv590.O8s3ymz3/bo_Large/CMakeFiles 7
+/usr/bin/gmake  -f CMakeFiles/Makefile2 CMakeFiles/decoder_decode.dir/all
+gmake[2]: Entering directory '/tmp/gemv590.O8s3ymz3/bo_Large'
+/usr/bin/gmake  -f CMakeFiles/GEMV.dir/build.make CMakeFiles/GEMV.dir/depend
+gmake[3]: Entering directory '/tmp/gemv590.O8s3ymz3/bo_Large'
+[ 14%] Compiling MLU kernel src/kernels/mlu/gemv.mlu with cncc
+/usr/local/neuware/bin/cncc -c /tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu -o /tmp/gemv590.O8s3ymz3/bo_Large/src_kernels_mlu_gemv.o -I/tmp/gemv590.O8s3ymz3/search_cnrt7/include -I/usr/local/neuware/include --bang-mlu-arch=mtp_592 -DNRAM_CHUNK_FLOATS=1024 -DTILE_SRAM_BLOCK_ROWS=16 -DUNROLL_FACTOR=2 -O2
+gmake[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/bo_Large'
+gmake[2]: Leaving directory '/tmp/gemv590.O8s3ymz3/bo_Large'
+gmake[1]: Leaving directory '/tmp/gemv590.O8s3ymz3/bo_Large'
+

@@ -1,0 +1,7 @@
+[backend] mlu_tile_sram_xreuse
+  repeat 1/3: 7.9382 ms/token
+  repeat 2/3: 7.9149 ms/token
+  repeat 3/3: 7.9102 ms/token
+[report] /root/gemv_mlu/mlu590_results/03_decoder/Large/formal/tile_sram_xreuse_bo.md
+[csv] /root/gemv_mlu/mlu590_results/03_decoder/Large/formal/tile_sram_xreuse_bo.csv
+[summary] mlu_tile_sram_xreuse: 7.9211 ms/token, GEMV 84.4032%

@@ -1,0 +1,42 @@
+/usr/bin/cmake -S/tmp/gemv590.O8s3ymz3/real/src -B/tmp/gemv590.O8s3ymz3/real/src/build --check-build-system CMakeFiles/Makefile.cmake 0
+make  -f CMakeFiles/Makefile2 test_gemv
+make[1]: Entering directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+/usr/bin/cmake -S/tmp/gemv590.O8s3ymz3/real/src -B/tmp/gemv590.O8s3ymz3/real/src/build --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /tmp/gemv590.O8s3ymz3/real/src/build/CMakeFiles 7
+make  -f CMakeFiles/Makefile2 CMakeFiles/test_gemv.dir/all
+make[2]: Entering directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+make  -f CMakeFiles/GEMV.dir/build.make CMakeFiles/GEMV.dir/depend
+make[3]: Entering directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+[ 14%] Compiling MLU kernel src/kernels/mlu/gemv.mlu with cncc
+/usr/local/neuware/bin/cncc -c /tmp/gemv590.O8s3ymz3/real/src/src/kernels/mlu/gemv.mlu -o /tmp/gemv590.O8s3ymz3/real/src/build/src_kernels_mlu_gemv.o -I/tmp/gemv590.O8s3ymz3/real/src/include -I/usr/local/neuware/include --bang-mlu-arch=mtp_592 -DNRAM_CHUNK_FLOATS=256 -DTILE_SRAM_BLOCK_ROWS=32 -DUNROLL_FACTOR=4 -O2
+cd /tmp/gemv590.O8s3ymz3/real/src/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/gemv590.O8s3ymz3/real/src /tmp/gemv590.O8s3ymz3/real/src /tmp/gemv590.O8s3ymz3/real/src/build /tmp/gemv590.O8s3ymz3/real/src/build /tmp/gemv590.O8s3ymz3/real/src/build/CMakeFiles/GEMV.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/GEMV.dir/src/gemv.cpp.o.d" is newer than depends file "/tmp/gemv590.O8s3ymz3/real/src/build/CMakeFiles/GEMV.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/GEMV.dir/src/utils/handle.cpp.o.d" is newer than depends file "/tmp/gemv590.O8s3ymz3/real/src/build/CMakeFiles/GEMV.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/GEMV.dir/src/utils/memory.cpp.o.d" is newer than depends file "/tmp/gemv590.O8s3ymz3/real/src/build/CMakeFiles/GEMV.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target GEMV
+make[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+make  -f CMakeFiles/GEMV.dir/build.make CMakeFiles/GEMV.dir/build
+make[3]: Entering directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+[ 28%] Linking CXX static library lib/libGEMV.a
+/usr/bin/cmake -P CMakeFiles/GEMV.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/GEMV.dir/link.txt --verbose=1
+/usr/bin/ar qc lib/libGEMV.a CMakeFiles/GEMV.dir/src/gemv.cpp.o CMakeFiles/GEMV.dir/src/utils/memory.cpp.o CMakeFiles/GEMV.dir/src/utils/handle.cpp.o src_kernels_mlu_gemv.o
+/usr/bin/ranlib lib/libGEMV.a
+make[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+[ 71%] Built target GEMV
+make  -f CMakeFiles/test_gemv.dir/build.make CMakeFiles/test_gemv.dir/depend
+make[3]: Entering directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+cd /tmp/gemv590.O8s3ymz3/real/src/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/gemv590.O8s3ymz3/real/src /tmp/gemv590.O8s3ymz3/real/src /tmp/gemv590.O8s3ymz3/real/src/build /tmp/gemv590.O8s3ymz3/real/src/build /tmp/gemv590.O8s3ymz3/real/src/build/CMakeFiles/test_gemv.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/test_gemv.dir/tests/test_gemv.cpp.o.d" is newer than depends file "/tmp/gemv590.O8s3ymz3/real/src/build/CMakeFiles/test_gemv.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target test_gemv
+make[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+make  -f CMakeFiles/test_gemv.dir/build.make CMakeFiles/test_gemv.dir/build
+make[3]: Entering directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+[ 85%] Linking CXX executable test/test_gemv
+/usr/bin/cmake -E cmake_link_script CMakeFiles/test_gemv.dir/link.txt --verbose=1
+/usr/bin/c++ -O2  -no-pie CMakeFiles/test_gemv.dir/tests/test_gemv.cpp.o -o test/test_gemv   -L/usr/local/neuware/lib64  -Wl,-rpath,/usr/local/neuware/lib64 lib/libGEMV.a -lcnrt 
+make[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+[100%] Built target test_gemv
+make[2]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/src/build'
+/usr/bin/cmake -E cmake_progress_start /tmp/gemv590.O8s3ymz3/real/src/build/CMakeFiles 0
+make[1]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/src/build'

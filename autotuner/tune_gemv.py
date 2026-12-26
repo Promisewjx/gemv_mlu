@@ -4,6 +4,7 @@ import csv
 import datetime
 import math
 import os
+import random
 import re
 import subprocess
 from pathlib import Path
@@ -11,6 +12,7 @@ from pathlib import Path
 import GPyOpt
 from GPyOpt.methods import BayesianOptimization
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 DEFAULT_EXCLUDE_CASES = "33"
@@ -28,6 +30,10 @@ def parse_args():
         help="Comma-separated test case ids excluded from objective; default excludes 1x1 boundary case",
     )
     parser.add_argument("--include-boundary", action="store_true", help="Include all cases, including case 33")
+    parser.add_argument("--mlu-arch", default="270", help="Target MLU architecture code, e.g., 270 or 592")
+    parser.add_argument("--build-dir", default="build", help="CMake build directory")
+    parser.add_argument("--jobs", type=int, default=4, help="Parallel build jobs")
+    parser.add_argument("--optimizer-seed", type=int, default=None, help="Optional fixed seed for Python/NumPy BO")
     parser.add_argument("--out-dir", default="build/bo_tile_sram_db", help="Output directory")
     parser.add_argument("--quick", action="store_true", help="Use quick test mode for smoke tuning")
     return parser.parse_args()
@@ -91,7 +97,8 @@ class TileSramDbTuner:
         self.args = args
         self.script_dir = Path(__file__).resolve().parent
         self.project_root = self.script_dir.parent
-        self.build_dir = self.project_root / "build"
+        self.build_dir = (self.project_root / args.build_dir).resolve()
+        self.build_dir.mkdir(parents=True, exist_ok=True)
         self.test_bin = self.build_dir / "test" / "test_gemv"
         self.out_dir = (self.project_root / args.out_dir).resolve()
         self.log_dir = self.out_dir / "logs"
@@ -118,14 +125,27 @@ class TileSramDbTuner:
     def configure_and_build(self, nram_chunk, tile_rows, unroll):
         cmake_cmd = [
             "cmake",
-            "..",
+            "-S",
+            str(self.project_root),
+            "-B",
+            str(self.build_dir),
+            "-DHAVE_MLU=ON",
+            f"-DMLU_ARCH={self.args.mlu_arch}",
+            "-DBUILD_TESTS=ON",
             f"-DGEMV_NRAM_CHUNK_FLOATS={nram_chunk}",
             f"-DGEMV_TILE_SRAM_BLOCK_ROWS={tile_rows}",
             f"-DGEMV_UNROLL_FACTOR={unroll}",
         ]
-        make_cmd = ["make", "-j4"]
-        subprocess.run(cmake_cmd, cwd=self.build_dir, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        subprocess.run(make_cmd, cwd=self.build_dir, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        build_cmd = [
+            "cmake",
+            "--build",
+            str(self.build_dir),
+            f"-j{self.args.jobs}",
+            "--target",
+            "test_gemv",
+        ]
+        subprocess.run(cmake_cmd, cwd=self.project_root, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        subprocess.run(build_cmd, cwd=self.project_root, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
     def run_once(self, eval_id, repeat_id):
         cmd = [str(self.test_bin)]
@@ -227,6 +247,10 @@ def main():
         {"name": "tile_sram_block_rows", "type": "discrete", "domain": [4, 8, 16, 32]},
         {"name": "unroll_factor", "type": "discrete", "domain": [1, 2, 4, 8]},
     ]
+
+    if args.optimizer_seed is not None:
+        random.seed(args.optimizer_seed)
+        np.random.seed(args.optimizer_seed)
 
     optimizer = BayesianOptimization(
         f=tuner.evaluate,

@@ -1,0 +1,25 @@
+{
+  "budget": 50,
+  "initial": 5,
+  "acquisitions": 6,
+  "history_count": 11,
+  "unique": 9,
+  "cached": 0,
+  "build_attempts": 11,
+  "build_failures": 0,
+  "penalties": 0,
+  "benchmark_starts": 11,
+  "valid_measurements": 11,
+  "early": true,
+  "stop": "distance <= eps",
+  "best": {
+    "eval": 3,
+    "params": [
+      256,
+      32,
+      2
+    ],
+    "objective": 0.238523928
+  },
+  "reason": null
+}

@@ -1,0 +1,6 @@
+comparison,numerator,denominator,gmean,unit17,nonunit16,faster,slower,ties,gain_pct,time_reduction_pct,reason
+legacy/new tile_sram_db,legacy/tile_sram_db,bo/tile_sram_db,0.9636132072,0.8319075863,1.126470004,13,14,6,-3.638679277,-3.776078669,
+legacy/new tile_sram_xreuse,legacy/tile_sram_xreuse,bo/tile_sram_xreuse,0.9324726258,0.7882045098,1.114796485,12,17,4,-6.752737418,-7.241754054,
+default db/xreuse,default/tile_sram_db,default/tile_sram_xreuse,1.164449729,0.9427412796,1.457410783,24,8,1,16.44497293,14.12252716,
+bo db/xreuse,bo/tile_sram_db,bo/tile_sram_xreuse,1.14165087,0.9336114866,1.4137118,22,8,3,14.16508699,12.40754715,
+legacy db/xreuse,legacy/tile_sram_db,legacy/tile_sram_xreuse,1.179777106,0.9853768516,1.428515391,24,8,1,17.97771064,15.2382264,

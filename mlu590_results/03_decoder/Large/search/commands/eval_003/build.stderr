@@ -1,0 +1,63 @@
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:63:13: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+            __sync_copy_dram_to_nram();
+            ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:69:9: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+        __sync_copy_dram_to_nram();
+        ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:141:17: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+                __sync_copy_dram_to_nram();
+                ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:233:17: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+                __sync_copy_dram_to_nram();
+                ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:286:21: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+                    __sync_copy_dram_to_nram();
+                    ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:292:13: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+            __sync_copy_dram_to_nram();
+            ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:366:13: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+            __sync_copy_dram_to_nram();
+            ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:375:17: error: use of undeclared identifier '__sync_copy_sram_to_nram'
+                __sync_copy_sram_to_nram();
+                ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:497:13: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+            __sync_copy_dram_to_nram();
+            ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:506:17: error: use of undeclared identifier '__sync_copy_sram_to_nram'
+                __sync_copy_sram_to_nram();
+                ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:547:13: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+            __sync_copy_dram_to_nram();
+            ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:655:13: error: use of undeclared identifier '__sync_copy_sram_to_nram'
+            __sync_copy_sram_to_nram();
+            ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:664:17: error: use of undeclared identifier '__sync_copy_sram_to_nram'
+                __sync_copy_sram_to_nram();
+                ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:705:13: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+            __sync_copy_dram_to_nram();
+            ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:799:13: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+            __sync_copy_dram_to_nram();
+            ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:804:17: error: use of undeclared identifier '__sync_copy_sram_to_nram'
+                __sync_copy_sram_to_nram();
+                ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:865:13: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+            __sync_copy_dram_to_nram();
+            ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:870:17: error: use of undeclared identifier '__sync_copy_sram_to_nram'
+                __sync_copy_sram_to_nram();
+                ^
+/tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu:918:13: error: use of undeclared identifier '__sync_copy_dram_to_nram'
+            __sync_copy_dram_to_nram();
+            ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+gmake[3]: *** [CMakeFiles/GEMV.dir/build.make:78: src_kernels_mlu_gemv.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:91: CMakeFiles/GEMV.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:177: CMakeFiles/decoder_decode.dir/rule] Error 2
+gmake: *** [Makefile:176: decoder_decode] Error 2

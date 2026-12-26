@@ -1,0 +1,22 @@
+/usr/local/neuware/bin/cncc
+/usr/local/neuware/include/cnrt.h
+/usr/local/neuware/lib/clang/11.1.0/include/bang.h
+/usr/local/neuware/lib/clang/11.1.0/include/bang_device_functions.h:208:static __mlu_func__ __mlu_builtin__ void __sync_io() {
+/usr/local/neuware/lib/clang/11.1.0/include/bang_device_functions.h:212:static __mlu_func__ __mlu_builtin__ void __sync_move() {
+/usr/local/neuware/lib/clang/11.1.0/include/bang_device_functions.h:220:static __mlu_func__ __mlu_builtin__ void __sync_io_move_compute(bool ioproducer = true,
+/usr/local/neuware/lib/clang/11.1.0/include/bang_device_functions_decls.h:32467:static __mlu_func__ __mlu_builtin__ void __sync_move();
+/usr/local/neuware/lib/clang/11.1.0/include/bang_device_functions_decls.h:32469:static __mlu_func__ __mlu_builtin__ void __sync_io();
+/usr/local/neuware/lib/clang/11.1.0/include/bang_device_functions_decls.h:32471:static __mlu_func__ __mlu_builtin__ void __sync_io_move_compute(bool ioproducer = true,
+/usr/local/neuware/lib/clang/11.1.0/include/bang_pipeline.h:98:    __sync_io();                                                                                           \
+/usr/local/neuware/lib/clang/11.1.0/include/bang_pipeline.h:103:    __sync_io_move_compute();                                                                              \
+/usr/local/neuware/lib/clang/11.1.0/include/bang_pipeline.h:115:    __sync_io_move_compute();                                                                              \
+/usr/local/neuware/lib/clang/11.1.0/include/bang_pipeline.h:132:  __sync_io_move_compute();                                                                                \
+/usr/local/neuware/lib/clang/11.1.0/include/bang_pipeline.h:187:    __sync_io();                                                                                           \
+/usr/local/neuware/lib/clang/11.1.0/include/bang_pipeline.h:193:    __sync_io_move_compute();                                                                              \
+/usr/local/neuware/lib/clang/11.1.0/include/bang_pipeline.h:209:    __sync_io_move_compute();                                                                              \
+/usr/local/neuware/lib/clang/11.1.0/include/bang_pipeline.h:230:  __sync_io_move_compute();                                                                                \
+/usr/bin/rpm
+cntoolkit-cloud-4.1.2-1.an8.aarch64
+cntoolkit-4.1.2-1.an8.aarch64
+cnrtc-0.7.3-1.an8.aarch64
+cnrt-7.1.1-1.an8.aarch64

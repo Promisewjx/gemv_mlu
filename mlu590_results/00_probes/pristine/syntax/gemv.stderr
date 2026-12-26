@@ -1,0 +1,30 @@
+In file included from src/gemv.cpp:5:
+src/gemv.cpp: In function ‘DnStatus_t BLAS_sGEMV(DnHandle_t, DnOperation_t, int, int, const float*, const float*, int, const float*, int, const float*, float*, int)’:
+src/gemv.cpp:171:16: error: ‘cnrtCreateNotifier’ was not declared in this scope; did you mean ‘cnrtPlaceNotifier’?
+  171 |     CNRT_CHECK(cnrtCreateNotifier(&start));
+      |                ^~~~~~~~~~~~~~~~~~
+/usr/local/neuware/include/cnrt.h:6210:21: note: in definition of macro ‘CNRT_CHECK’
+ 6210 |     cnrtRet_t ret = val;                                                       \
+      |                     ^~~
+src/gemv.cpp:172:16: error: ‘cnrtCreateNotifier’ was not declared in this scope; did you mean ‘cnrtPlaceNotifier’?
+  172 |     CNRT_CHECK(cnrtCreateNotifier(&end));
+      |                ^~~~~~~~~~~~~~~~~~
+/usr/local/neuware/include/cnrt.h:6210:21: note: in definition of macro ‘CNRT_CHECK’
+ 6210 |     cnrtRet_t ret = val;                                                       \
+      |                     ^~~
+src/gemv.cpp:178:5: error: ‘cnrtSyncQueue’ was not declared in this scope
+  178 |     cnrtSyncQueue((cnrtQueue_t)stream); // 等待设备执行完成
+      |     ^~~~~~~~~~~~~
+In file included from src/gemv.cpp:5:
+src/gemv.cpp:183:16: error: ‘cnrtDestroyNotifier’ was not declared in this scope; did you mean ‘cnrtQueryNotifier’?
+  183 |     CNRT_CHECK(cnrtDestroyNotifier(&start));
+      |                ^~~~~~~~~~~~~~~~~~~
+/usr/local/neuware/include/cnrt.h:6210:21: note: in definition of macro ‘CNRT_CHECK’
+ 6210 |     cnrtRet_t ret = val;                                                       \
+      |                     ^~~
+src/gemv.cpp:184:16: error: ‘cnrtDestroyNotifier’ was not declared in this scope; did you mean ‘cnrtQueryNotifier’?
+  184 |     CNRT_CHECK(cnrtDestroyNotifier(&end));
+      |                ^~~~~~~~~~~~~~~~~~~
+/usr/local/neuware/include/cnrt.h:6210:21: note: in definition of macro ‘CNRT_CHECK’
+ 6210 |     cnrtRet_t ret = val;                                                       \
+      |                     ^~~

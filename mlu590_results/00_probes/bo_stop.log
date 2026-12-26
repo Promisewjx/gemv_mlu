@@ -1,0 +1,39 @@
+        self.suggested_sample = self.X
+        self.Y_new = self.Y
+
+        # --- Initialize time cost of the evaluations
+        while (self.max_time > self.cum_time):
+            # --- Update model
+            try:
+                self._update_model(self.normalization_type)
+            except np.linalg.linalg.LinAlgError:
+                break
+
+            if (self.num_acquisitions >= self.max_iter
+                    or (len(self.X) > 1 and self._distance_last_evaluations() <= self.eps)):
+                break
+
+            self.suggested_sample = self._compute_next_evaluations()
+
+            # --- Augment X
+            self.X = np.vstack((self.X,self.suggested_sample))
+
+            # --- Evaluate *f* in X, augment Y and update cost function (if needed)
+            self.evaluate_objective()
+
+            # --- Update current evaluation time and function evaluations
+            self.cum_time = time.time() - self.time_zero
+            self.num_acquisitions += 1
+    def _distance_last_evaluations(self):
+        """
+        Computes the distance between the last two evaluations.
+        """
+        if self.X.shape[0] < 2:
+            # less than 2 evaluations
+            return np.inf
+        return np.sqrt(np.sum((self.X[-1, :] - self.X[-2, :]) ** 2))
+
+    def _compute_next_evaluations(self, pending_zipped_X=None, ignored_zipped_X=None):
+        """
+        Computes the location of the new evaluation (optimizes the acquisition in the standard case).
+        :param pending_zipped_X: matrix of input configurations that are in a pending state (i.e., do not have an evaluation yet).

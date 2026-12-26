@@ -1,0 +1,526 @@
+time,file,pci,util_pct,used_MiB,expected_pid,seen,other_process
+2026-12-23T03:07:31.051440+00:00,00_probes/all_host.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:07:57.391523+00:00,00_probes/idle_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:07:58.610470+00:00,00_probes/idle_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:07:59.829382+00:00,00_probes/idle_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:09:44.915606+00:00,00_probes/pre01.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:09:45.550718+00:00,00_probes/post01.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:13:27.961807+00:00,02_gemv_bo_ablation/search/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:13:29.181376+00:00,02_gemv_bo_ablation/search/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:13:30.399857+00:00,02_gemv_bo_ablation/search/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:14:27.498930+00:00,00_probes/cnrt7/handle_check/before.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:14:28.133732+00:00,00_probes/cnrt7/handle_check/after.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:14:44.087699+00:00,02_gemv_bo_ablation/search/device/after.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:14:44.927787+00:00,03_decoder/Large/search/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:14:46.146510+00:00,03_decoder/Large/search/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:14:47.364813+00:00,03_decoder/Large/search/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:16:45.241158+00:00,03_decoder/Large/search/device/after.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:16:46.089069+00:00,03_decoder/Small/search/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:16:47.307925+00:00,03_decoder/Small/search/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:16:48.526477+00:00,03_decoder/Small/search/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:18:48.603077+00:00,03_decoder/Small/search/device/after.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:18:49.494107+00:00,03_decoder/Medium/search/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:18:50.712960+00:00,03_decoder/Medium/search/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:18:51.931273+00:00,03_decoder/Medium/search/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:20:06.051440+00:00,00_probes/sync/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:20:07.271065+00:00,00_probes/sync/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:20:08.490164+00:00,00_probes/sync/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:20:10.160744+00:00,00_probes/sync/after.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:20:48.666630+00:00,03_decoder/Medium/search/device/after.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:01.438620+00:00,01_gemv_default/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:02.607845+00:00,01_gemv_default/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:03.776384+00:00,01_gemv_default/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:05.411751+00:00,01_gemv_default/device/baseline_run1_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:07.581275+00:00,01_gemv_default/monitor/baseline_run1/cnmon_0001.log,0000:0F:00.0,9,64,2774020,|  0     /   2774020 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       70 KiB |,False
+2026-12-23T03:21:08.015570+00:00,01_gemv_default/device/baseline_run2_0.log,0000:0F:00.0,13,0,,,False
+2026-12-23T03:21:13.187893+00:00,01_gemv_default/device/baseline_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:15.407367+00:00,01_gemv_default/monitor/baseline_run2/cnmon_0001.log,0000:0F:00.0,15,64,2774387,|  0     /   2774387 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       70 KiB |,False
+2026-12-23T03:21:16.340625+00:00,01_gemv_default/device/baseline_run3_0.log,0000:0F:00.0,13,0,,,False
+2026-12-23T03:21:21.513314+00:00,01_gemv_default/device/baseline_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:23.682336+00:00,01_gemv_default/monitor/baseline_run3/cnmon_0001.log,0000:0F:00.0,0,64,2774768,|  0     /   2774768 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       70 KiB |,False
+2026-12-23T03:21:26.217890+00:00,01_gemv_default/device/tile_nram_run1_0.log,0000:0F:00.0,8,0,,,False
+2026-12-23T03:21:31.390220+00:00,01_gemv_default/device/tile_nram_run1_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:33.559621+00:00,01_gemv_default/monitor/tile_nram_run1/cnmon_0001.log,0000:0F:00.0,0,64,2775303,|  0     /   2775303 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       80 KiB |,False
+2026-12-23T03:21:35.044138+00:00,01_gemv_default/device/tile_nram_run2_0.log,0000:0F:00.0,2,0,,,False
+2026-12-23T03:21:40.216617+00:00,01_gemv_default/device/tile_nram_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:42.385900+00:00,01_gemv_default/monitor/tile_nram_run2/cnmon_0001.log,0000:0F:00.0,0,64,2775784,|  0     /   2775784 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       80 KiB |,False
+2026-12-23T03:21:44.320318+00:00,01_gemv_default/device/tile_nram_run3_0.log,0000:0F:00.0,2,0,,,False
+2026-12-23T03:21:49.542897+00:00,01_gemv_default/device/tile_nram_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:21:51.712116+00:00,01_gemv_default/monitor/tile_nram_run3/cnmon_0001.log,0000:0F:00.0,1,64,2776180,|  0     /   2776180 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       80 KiB |,False
+2026-12-23T03:21:53.446589+00:00,01_gemv_default/device/tile_nram_db_run1_0.log,0000:0F:00.0,2,0,,,False
+2026-12-23T03:21:58.618858+00:00,01_gemv_default/device/tile_nram_db_run1_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:22:00.838083+00:00,01_gemv_default/monitor/tile_nram_db_run1/cnmon_0001.log,0000:0F:00.0,1,64,2776547,|  0     /   2776547 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       83 KiB |,False
+2026-12-23T03:22:02.522363+00:00,01_gemv_default/device/tile_nram_db_run2_0.log,0000:0F:00.0,2,0,,,False
+2026-12-23T03:22:07.694773+00:00,01_gemv_default/device/tile_nram_db_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:22:09.864053+00:00,01_gemv_default/monitor/tile_nram_db_run2/cnmon_0001.log,0000:0F:00.0,1,64,2776958,|  0     /   2776958 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       83 KiB |,False
+2026-12-23T03:22:11.598858+00:00,01_gemv_default/device/tile_nram_db_run3_0.log,0000:0F:00.0,2,0,,,False
+2026-12-23T03:22:16.771462+00:00,01_gemv_default/device/tile_nram_db_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:22:18.941063+00:00,01_gemv_default/monitor/tile_nram_db_run3/cnmon_0001.log,0000:0F:00.0,0,64,2777323,|  0     /   2777323 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       83 KiB |,False
+2026-12-23T03:22:20.475461+00:00,01_gemv_default/device/tile_sram_run1_0.log,0000:0F:00.0,2,0,,,False
+2026-12-23T03:22:25.697855+00:00,01_gemv_default/device/tile_sram_run1_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:22:27.867248+00:00,01_gemv_default/monitor/tile_sram_run1/cnmon_0001.log,0000:0F:00.0,0,64,2777711,|  0     /   2777711 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       87 KiB |,False
+2026-12-23T03:22:31.704463+00:00,01_gemv_default/device/tile_sram_run2_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:22:36.877112+00:00,01_gemv_default/device/tile_sram_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:22:39.046352+00:00,01_gemv_default/monitor/tile_sram_run2/cnmon_0001.log,0000:0F:00.0,1,64,2778397,|  0     /   2778397 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       87 KiB |,False
+2026-12-23T03:22:40.780846+00:00,01_gemv_default/device/tile_sram_run3_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:22:46.003259+00:00,01_gemv_default/device/tile_sram_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:22:48.172700+00:00,01_gemv_default/monitor/tile_sram_run3/cnmon_0001.log,0000:0F:00.0,0,64,2778794,|  0     /   2778794 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       87 KiB |,False
+2026-12-23T03:22:49.756978+00:00,01_gemv_default/device/tile_sram_db_run1_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:22:54.929569+00:00,01_gemv_default/device/tile_sram_db_run1_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:22:57.148801+00:00,01_gemv_default/monitor/tile_sram_db_run1/cnmon_0001.log,0000:0F:00.0,0,64,2779161,|  0     /   2779161 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       90 KiB |,False
+2026-12-23T03:22:58.582650+00:00,01_gemv_default/device/tile_sram_db_run2_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:23:03.755298+00:00,01_gemv_default/device/tile_sram_db_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:23:05.974859+00:00,01_gemv_default/monitor/tile_sram_db_run2/cnmon_0001.log,0000:0F:00.0,0,64,2779534,|  0     /   2779534 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       90 KiB |,False
+2026-12-23T03:23:07.609336+00:00,01_gemv_default/device/tile_sram_db_run3_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:23:12.781855+00:00,01_gemv_default/device/tile_sram_db_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:23:15.001339+00:00,01_gemv_default/monitor/tile_sram_db_run3/cnmon_0001.log,0000:0F:00.0,0,64,2779895,|  0     /   2779895 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       90 KiB |,False
+2026-12-23T03:23:16.886043+00:00,01_gemv_default/device/tile_sram_xreuse_run1_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:23:22.058513+00:00,01_gemv_default/device/tile_sram_xreuse_run1_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:23:24.278183+00:00,01_gemv_default/monitor/tile_sram_xreuse_run1/cnmon_0001.log,0000:0F:00.0,0,64,2780283,|  0     /   2780283 /tmp/gemv590.O8s3ymz3/default/test/test_gemv      306 MiB |,False
+2026-12-23T03:23:25.612623+00:00,01_gemv_default/device/tile_sram_xreuse_run2_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:23:30.785059+00:00,01_gemv_default/device/tile_sram_xreuse_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:23:33.004869+00:00,01_gemv_default/monitor/tile_sram_xreuse_run2/cnmon_0001.log,0000:0F:00.0,0,64,2780946,|  0     /   2780946 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       91 KiB |,False
+2026-12-23T03:23:34.589276+00:00,01_gemv_default/device/tile_sram_xreuse_run3_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:23:39.812134+00:00,01_gemv_default/device/tile_sram_xreuse_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:23:42.087872+00:00,01_gemv_default/monitor/tile_sram_xreuse_run3/cnmon_0001.log,0000:0F:00.0,0,64,2781470,|  0     /   2781470 /tmp/gemv590.O8s3ymz3/default/test/test_gemv       91 KiB |,False
+2026-12-23T03:23:43.672180+00:00,01_gemv_default/device/blas_style_run1_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:23:48.845023+00:00,01_gemv_default/device/blas_style_run1_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:23:51.064763+00:00,01_gemv_default/monitor/blas_style_run1/cnmon_0001.log,0000:0F:00.0,0,64,2781834,|  0     /   2781834 /tmp/gemv590.O8s3ymz3/default/test/test_gemv      107 KiB |,False
+2026-12-23T03:23:52.599125+00:00,01_gemv_default/device/blas_style_run2_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:23:57.822027+00:00,01_gemv_default/device/blas_style_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:00.041569+00:00,01_gemv_default/monitor/blas_style_run2/cnmon_0001.log,0000:0F:00.0,0,64,2782214,|  0     /   2782214 /tmp/gemv590.O8s3ymz3/default/test/test_gemv      107 KiB |,False
+2026-12-23T03:24:01.726061+00:00,01_gemv_default/device/blas_style_run3_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:24:06.898870+00:00,01_gemv_default/device/blas_style_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:09.218943+00:00,01_gemv_default/monitor/blas_style_run3/cnmon_0001.log,0000:0F:00.0,0,64,2782624,|  0     /   2782624 /tmp/gemv590.O8s3ymz3/default/test/test_gemv      107 KiB |,False
+2026-12-23T03:24:10.853735+00:00,01_gemv_default/device/after_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:24:13.897604+00:00,02_gemv_bo_ablation/search_adapted/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:15.116890+00:00,02_gemv_bo_ablation/search_adapted/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:16.026037+00:00,01_gemv_default/device/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:16.335131+00:00,02_gemv_bo_ablation/search_adapted/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:27.403799+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_001/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:29.624156+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_001/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,1,64,2783719,|  0     /   2783719 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      90 KiB |,False
+2026-12-23T03:24:36.408248+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_002/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:38.627443+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_002/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,1,64,2784510,|  0     /   2784510 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      88 KiB |,False
+2026-12-23T03:24:47.213309+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_003/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:49.432407+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_003/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,0,64,2785152,|  0     /   2785152 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      93 KiB |,False
+2026-12-23T03:24:56.215116+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_004/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:24:58.434501+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_004/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,1,64,2785544,|  0     /   2785544 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      90 KiB |,False
+2026-12-23T03:25:05.518785+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_005/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:25:07.737869+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_005/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,1,64,2785916,|  0     /   2785916 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      90 KiB |,False
+2026-12-23T03:25:16.485335+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_006/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:25:18.655475+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_006/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,0,64,2786413,|  0     /   2786413 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      93 KiB |,False
+2026-12-23T03:25:27.138279+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_007/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:25:29.308545+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_007/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,0,64,2787265,|  0     /   2787265 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      92 KiB |,False
+2026-12-23T03:25:37.078206+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_008/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:25:39.297362+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_008/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,0,64,2787764,|  0     /   2787764 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      92 KiB |,False
+2026-12-23T03:25:46.458463+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_009/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:25:48.677469+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_009/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,1,64,2788284,|  0     /   2788284 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      90 KiB |,False
+2026-12-23T03:25:55.814230+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_010/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:25:58.033305+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_010/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,0,64,2788650,|  0     /   2788650 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      94 KiB |,False
+2026-12-23T03:26:05.292741+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_011/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:07.512419+00:00,02_gemv_bo_ablation/search_adapted/commands/eval_011/monitor/benchmark/cnmon_0001.log,0000:0F:00.0,0,64,2789038,|  0     /   2789038 /tmp/gemv590.O8s3ymz3/real/src/build/test/tes      94 KiB |,False
+2026-12-23T03:26:10.103338+00:00,02_gemv_bo_ablation/search_adapted/device/after_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:19.137779+00:00,02_gemv_bo_ablation/retest/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:20.456276+00:00,02_gemv_bo_ablation/retest/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:21.674836+00:00,02_gemv_bo_ablation/retest/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:23.309649+00:00,02_gemv_bo_ablation/retest/device/tile_sram_db_run1_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:25.529024+00:00,02_gemv_bo_ablation/retest/monitor/tile_sram_db_run1/cnmon_0001.log,0000:0F:00.0,0,64,2789899,|  0     /   2789899 /tmp/gemv590.O8s3ymz3/real/retest/test/test_g      93 KiB |,False
+2026-12-23T03:26:25.961819+00:00,02_gemv_bo_ablation/retest/device/tile_sram_db_run2_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:26:31.184614+00:00,02_gemv_bo_ablation/retest/device/tile_sram_db_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:33.403759+00:00,02_gemv_bo_ablation/retest/monitor/tile_sram_db_run2/cnmon_0001.log,0000:0F:00.0,0,64,2790245,|  0     /   2790245 /tmp/gemv590.O8s3ymz3/real/retest/test/test_g      93 KiB |,False
+2026-12-23T03:26:34.094132+00:00,02_gemv_bo_ablation/retest/device/tile_sram_db_run3_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:26:39.312554+00:00,02_gemv_bo_ablation/retest/device/tile_sram_db_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:41.581824+00:00,02_gemv_bo_ablation/retest/monitor/tile_sram_db_run3/cnmon_0001.log,0000:0F:00.0,0,64,2790774,|  0     /   2790774 /tmp/gemv590.O8s3ymz3/real/retest/test/test_g      93 KiB |,False
+2026-12-23T03:26:42.414938+00:00,02_gemv_bo_ablation/retest/device/tile_sram_xreuse_run1_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:26:47.637721+00:00,02_gemv_bo_ablation/retest/device/tile_sram_xreuse_run1_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:49.857163+00:00,02_gemv_bo_ablation/retest/monitor/tile_sram_xreuse_run1/cnmon_0001.log,0000:0F:00.0,1,0,2791176,,False
+2026-12-23T03:26:50.076498+00:00,02_gemv_bo_ablation/retest/device/tile_sram_xreuse_run2_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:26:55.298714+00:00,02_gemv_bo_ablation/retest/device/tile_sram_xreuse_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:26:57.517658+00:00,02_gemv_bo_ablation/retest/monitor/tile_sram_xreuse_run2/cnmon_0001.log,0000:0F:00.0,0,64,2791522,|  0     /   2791522 /tmp/gemv590.O8s3ymz3/real/retest/test/test_g      94 KiB |,False
+2026-12-23T03:26:58.600727+00:00,02_gemv_bo_ablation/retest/device/tile_sram_xreuse_run3_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:27:03.822900+00:00,02_gemv_bo_ablation/retest/device/tile_sram_xreuse_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:27:06.042379+00:00,02_gemv_bo_ablation/retest/monitor/tile_sram_xreuse_run3/cnmon_0001.log,0000:0F:00.0,0,64,2791893,|  0     /   2791893 /tmp/gemv590.O8s3ymz3/real/retest/test/test_g      94 KiB |,False
+2026-12-23T03:27:07.125841+00:00,02_gemv_bo_ablation/retest/device/after_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:27:12.348225+00:00,02_gemv_bo_ablation/retest/device/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:27:21.551578+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:27:22.770412+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:27:23.989178+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:27:25.473666+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_db_run1_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:27:27.693541+00:00,02_gemv_bo_ablation/mlu270_best_on_590/monitor/tile_sram_db_run1/cnmon_0001.log,0000:0F:00.0,0,64,2792870,|  0     /   2792870 /tmp/gemv590.O8s3ymz3/real/mlu270_best_on_590      91 KiB |,False
+2026-12-23T03:27:28.576555+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_db_run2_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:27:33.798858+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_db_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:27:36.018018+00:00,02_gemv_bo_ablation/mlu270_best_on_590/monitor/tile_sram_db_run2/cnmon_0001.log,0000:0F:00.0,0,64,2793281,|  0     /   2793281 /tmp/gemv590.O8s3ymz3/real/mlu270_best_on_590      91 KiB |,False
+2026-12-23T03:27:37.051304+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_db_run3_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:27:42.273662+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_db_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:27:44.493211+00:00,02_gemv_bo_ablation/mlu270_best_on_590/monitor/tile_sram_db_run3/cnmon_0001.log,0000:0F:00.0,0,64,2793821,|  0     /   2793821 /tmp/gemv590.O8s3ymz3/real/mlu270_best_on_590      91 KiB |,False
+2026-12-23T03:27:45.526714+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_xreuse_run1_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:27:50.749252+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_xreuse_run1_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:27:52.968661+00:00,02_gemv_bo_ablation/mlu270_best_on_590/monitor/tile_sram_xreuse_run1/cnmon_0001.log,0000:0F:00.0,0,64,2794211,|  0     /   2794211 /tmp/gemv590.O8s3ymz3/real/mlu270_best_on_590      92 KiB |,False
+2026-12-23T03:27:54.902997+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_xreuse_run2_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:28:00.125598+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_xreuse_run2_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:28:02.344761+00:00,02_gemv_bo_ablation/mlu270_best_on_590/monitor/tile_sram_xreuse_run2/cnmon_0001.log,0000:0F:00.0,0,64,2794622,|  0     /   2794622 /tmp/gemv590.O8s3ymz3/real/mlu270_best_on_590      92 KiB |,False
+2026-12-23T03:28:03.128074+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_xreuse_run3_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:28:08.350741+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/tile_sram_xreuse_run3_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:28:10.569920+00:00,02_gemv_bo_ablation/mlu270_best_on_590/monitor/tile_sram_xreuse_run3/cnmon_0001.log,0000:0F:00.0,0,64,2794972,|  0     /   2794972 /tmp/gemv590.O8s3ymz3/real/mlu270_best_on_590      92 KiB |,False
+2026-12-23T03:28:11.253037+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/after_0.log,0000:0F:00.0,1,0,,,False
+2026-12-23T03:28:16.475914+00:00,02_gemv_bo_ablation/mlu270_best_on_590/device/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:28:17.367018+00:00,03_decoder/Large/search_adapted/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:28:18.585898+00:00,03_decoder/Large/search_adapted/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:28:19.804205+00:00,03_decoder/Large/search_adapted/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:28:30.842714+00:00,03_decoder/Large/search_adapted/commands/eval_001/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:28:41.734868+00:00,03_decoder/Large/search_adapted/commands/eval_002/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:28:52.674927+00:00,03_decoder/Large/search_adapted/commands/eval_003/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:29:03.415930+00:00,03_decoder/Large/search_adapted/commands/eval_004/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:29:14.507128+00:00,03_decoder/Large/search_adapted/commands/eval_005/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:29:26.431417+00:00,03_decoder/Large/search_adapted/commands/eval_007/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:29:37.436690+00:00,03_decoder/Large/search_adapted/commands/eval_008/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:29:49.184236+00:00,03_decoder/Large/search_adapted/commands/eval_009/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:30:00.174282+00:00,03_decoder/Large/search_adapted/commands/eval_010/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:30:11.010603+00:00,03_decoder/Large/search_adapted/commands/eval_011/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:30:22.087401+00:00,03_decoder/Large/search_adapted/commands/eval_012/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:30:32.846214+00:00,03_decoder/Large/search_adapted/commands/eval_013/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:30:44.059912+00:00,03_decoder/Large/search_adapted/commands/eval_014/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:30:54.943719+00:00,03_decoder/Large/search_adapted/commands/eval_015/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:31:05.935948+00:00,03_decoder/Large/search_adapted/commands/eval_016/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:31:16.831107+00:00,03_decoder/Large/search_adapted/commands/eval_017/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:31:27.679247+00:00,03_decoder/Large/search_adapted/commands/eval_018/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:31:38.445500+00:00,03_decoder/Large/search_adapted/commands/eval_019/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:31:50.227253+00:00,03_decoder/Large/search_adapted/commands/eval_020/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:32:01.043878+00:00,03_decoder/Large/search_adapted/commands/eval_021/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:32:11.813263+00:00,03_decoder/Large/search_adapted/commands/eval_022/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:32:22.947390+00:00,03_decoder/Large/search_adapted/commands/eval_023/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:32:33.957631+00:00,03_decoder/Large/search_adapted/commands/eval_024/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:32:45.151355+00:00,03_decoder/Large/search_adapted/commands/eval_025/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:32:48.128029+00:00,03_decoder/Large/search_adapted/device/after_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:32:58.124793+00:00,03_decoder/Large/formal/device/default/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:32:59.343311+00:00,03_decoder/Large/formal/device/default/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:33:00.561554+00:00,03_decoder/Large/formal/device/default/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:33:04.148532+00:00,03_decoder/Large/formal/monitor/default/cnmon_0001.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:33:12.366136+00:00,03_decoder/Large/formal/monitor/default/cnmon_0002.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:33:20.583481+00:00,03_decoder/Large/formal/monitor/default/cnmon_0003.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:33:28.800642+00:00,03_decoder/Large/formal/monitor/default/cnmon_0004.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:33:37.018157+00:00,03_decoder/Large/formal/monitor/default/cnmon_0005.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:33:45.288737+00:00,03_decoder/Large/formal/monitor/default/cnmon_0006.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:33:53.506135+00:00,03_decoder/Large/formal/monitor/default/cnmon_0007.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:34:01.723885+00:00,03_decoder/Large/formal/monitor/default/cnmon_0008.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:34:09.941166+00:00,03_decoder/Large/formal/monitor/default/cnmon_0009.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:34:18.158434+00:00,03_decoder/Large/formal/monitor/default/cnmon_0010.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:34:26.376066+00:00,03_decoder/Large/formal/monitor/default/cnmon_0011.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:34:34.593436+00:00,03_decoder/Large/formal/monitor/default/cnmon_0012.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:34:42.810826+00:00,03_decoder/Large/formal/monitor/default/cnmon_0013.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:34:51.058836+00:00,03_decoder/Large/formal/monitor/default/cnmon_0014.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:34:59.276162+00:00,03_decoder/Large/formal/monitor/default/cnmon_0015.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:35:07.493696+00:00,03_decoder/Large/formal/monitor/default/cnmon_0016.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:35:15.710900+00:00,03_decoder/Large/formal/monitor/default/cnmon_0017.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:35:23.928172+00:00,03_decoder/Large/formal/monitor/default/cnmon_0018.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:35:32.145656+00:00,03_decoder/Large/formal/monitor/default/cnmon_0019.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:35:40.363252+00:00,03_decoder/Large/formal/monitor/default/cnmon_0020.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:35:48.580806+00:00,03_decoder/Large/formal/monitor/default/cnmon_0021.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:35:56.798307+00:00,03_decoder/Large/formal/monitor/default/cnmon_0022.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:36:04.965696+00:00,03_decoder/Large/formal/monitor/default/cnmon_0023.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:36:13.183247+00:00,03_decoder/Large/formal/monitor/default/cnmon_0024.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:36:21.400586+00:00,03_decoder/Large/formal/monitor/default/cnmon_0025.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:36:29.618199+00:00,03_decoder/Large/formal/monitor/default/cnmon_0026.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:36:37.835745+00:00,03_decoder/Large/formal/monitor/default/cnmon_0027.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:36:46.004132+00:00,03_decoder/Large/formal/monitor/default/cnmon_0028.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:36:54.172321+00:00,03_decoder/Large/formal/monitor/default/cnmon_0029.log,0000:0F:00.0,37,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:37:02.340879+00:00,03_decoder/Large/formal/monitor/default/cnmon_0030.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:37:10.509539+00:00,03_decoder/Large/formal/monitor/default/cnmon_0031.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:37:18.677754+00:00,03_decoder/Large/formal/monitor/default/cnmon_0032.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:37:26.846244+00:00,03_decoder/Large/formal/monitor/default/cnmon_0033.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:37:35.064759+00:00,03_decoder/Large/formal/monitor/default/cnmon_0034.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:37:43.233009+00:00,03_decoder/Large/formal/monitor/default/cnmon_0035.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:37:51.401078+00:00,03_decoder/Large/formal/monitor/default/cnmon_0036.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:37:59.619249+00:00,03_decoder/Large/formal/monitor/default/cnmon_0037.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:38:07.837972+00:00,03_decoder/Large/formal/monitor/default/cnmon_0038.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:38:16.006151+00:00,03_decoder/Large/formal/monitor/default/cnmon_0039.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:38:24.174291+00:00,03_decoder/Large/formal/monitor/default/cnmon_0040.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:38:32.342539+00:00,03_decoder/Large/formal/monitor/default/cnmon_0041.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:38:40.562414+00:00,03_decoder/Large/formal/monitor/default/cnmon_0042.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:38:48.730740+00:00,03_decoder/Large/formal/monitor/default/cnmon_0043.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:38:56.898942+00:00,03_decoder/Large/formal/monitor/default/cnmon_0044.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:39:05.067507+00:00,03_decoder/Large/formal/monitor/default/cnmon_0045.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:39:13.235793+00:00,03_decoder/Large/formal/monitor/default/cnmon_0046.log,0000:0F:00.0,37,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:39:21.404055+00:00,03_decoder/Large/formal/monitor/default/cnmon_0047.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:39:29.622310+00:00,03_decoder/Large/formal/monitor/default/cnmon_0048.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:39:37.792094+00:00,03_decoder/Large/formal/monitor/default/cnmon_0049.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:39:45.960137+00:00,03_decoder/Large/formal/monitor/default/cnmon_0050.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:39:54.128781+00:00,03_decoder/Large/formal/monitor/default/cnmon_0051.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:40:02.397290+00:00,03_decoder/Large/formal/monitor/default/cnmon_0052.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:40:10.565730+00:00,03_decoder/Large/formal/monitor/default/cnmon_0053.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:40:18.734126+00:00,03_decoder/Large/formal/monitor/default/cnmon_0054.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:40:26.902319+00:00,03_decoder/Large/formal/monitor/default/cnmon_0055.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:40:35.070430+00:00,03_decoder/Large/formal/monitor/default/cnmon_0056.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:40:43.238682+00:00,03_decoder/Large/formal/monitor/default/cnmon_0057.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:40:51.457409+00:00,03_decoder/Large/formal/monitor/default/cnmon_0058.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:40:59.776449+00:00,03_decoder/Large/formal/monitor/default/cnmon_0059.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:41:07.944643+00:00,03_decoder/Large/formal/monitor/default/cnmon_0060.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:41:16.113556+00:00,03_decoder/Large/formal/monitor/default/cnmon_0061.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:41:24.281615+00:00,03_decoder/Large/formal/monitor/default/cnmon_0062.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:41:32.449750+00:00,03_decoder/Large/formal/monitor/default/cnmon_0063.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:41:40.618400+00:00,03_decoder/Large/formal/monitor/default/cnmon_0064.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:41:48.786469+00:00,03_decoder/Large/formal/monitor/default/cnmon_0065.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:41:56.954606+00:00,03_decoder/Large/formal/monitor/default/cnmon_0066.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:42:05.124320+00:00,03_decoder/Large/formal/monitor/default/cnmon_0067.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:42:13.342494+00:00,03_decoder/Large/formal/monitor/default/cnmon_0068.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:42:21.510661+00:00,03_decoder/Large/formal/monitor/default/cnmon_0069.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:42:29.678957+00:00,03_decoder/Large/formal/monitor/default/cnmon_0070.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:42:37.847138+00:00,03_decoder/Large/formal/monitor/default/cnmon_0071.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:42:46.015239+00:00,03_decoder/Large/formal/monitor/default/cnmon_0072.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:42:54.183477+00:00,03_decoder/Large/formal/monitor/default/cnmon_0073.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:43:02.351586+00:00,03_decoder/Large/formal/monitor/default/cnmon_0074.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:43:10.519673+00:00,03_decoder/Large/formal/monitor/default/cnmon_0075.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:43:18.687706+00:00,03_decoder/Large/formal/monitor/default/cnmon_0076.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:43:26.855725+00:00,03_decoder/Large/formal/monitor/default/cnmon_0077.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:43:35.023890+00:00,03_decoder/Large/formal/monitor/default/cnmon_0078.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:43:43.191861+00:00,03_decoder/Large/formal/monitor/default/cnmon_0079.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:43:51.359957+00:00,03_decoder/Large/formal/monitor/default/cnmon_0080.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:43:59.528170+00:00,03_decoder/Large/formal/monitor/default/cnmon_0081.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:44:07.696197+00:00,03_decoder/Large/formal/monitor/default/cnmon_0082.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:44:15.864180+00:00,03_decoder/Large/formal/monitor/default/cnmon_0083.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:44:24.032183+00:00,03_decoder/Large/formal/monitor/default/cnmon_0084.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:44:32.200267+00:00,03_decoder/Large/formal/monitor/default/cnmon_0085.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:44:40.368272+00:00,03_decoder/Large/formal/monitor/default/cnmon_0086.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:44:48.536274+00:00,03_decoder/Large/formal/monitor/default/cnmon_0087.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:44:56.704395+00:00,03_decoder/Large/formal/monitor/default/cnmon_0088.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:45:04.874474+00:00,03_decoder/Large/formal/monitor/default/cnmon_0089.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:45:13.093551+00:00,03_decoder/Large/formal/monitor/default/cnmon_0090.log,0000:0F:00.0,37,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:45:21.311606+00:00,03_decoder/Large/formal/monitor/default/cnmon_0091.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:45:29.529400+00:00,03_decoder/Large/formal/monitor/default/cnmon_0092.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:45:37.747315+00:00,03_decoder/Large/formal/monitor/default/cnmon_0093.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:45:45.965166+00:00,03_decoder/Large/formal/monitor/default/cnmon_0094.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:45:54.183138+00:00,03_decoder/Large/formal/monitor/default/cnmon_0095.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:46:02.401013+00:00,03_decoder/Large/formal/monitor/default/cnmon_0096.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:46:10.619050+00:00,03_decoder/Large/formal/monitor/default/cnmon_0097.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:46:18.837115+00:00,03_decoder/Large/formal/monitor/default/cnmon_0098.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:46:27.054921+00:00,03_decoder/Large/formal/monitor/default/cnmon_0099.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:46:35.272522+00:00,03_decoder/Large/formal/monitor/default/cnmon_0100.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:46:43.490178+00:00,03_decoder/Large/formal/monitor/default/cnmon_0101.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:46:51.707820+00:00,03_decoder/Large/formal/monitor/default/cnmon_0102.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:46:59.925362+00:00,03_decoder/Large/formal/monitor/default/cnmon_0103.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:47:08.143292+00:00,03_decoder/Large/formal/monitor/default/cnmon_0104.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:47:16.361127+00:00,03_decoder/Large/formal/monitor/default/cnmon_0105.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:47:24.578956+00:00,03_decoder/Large/formal/monitor/default/cnmon_0106.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:47:32.796679+00:00,03_decoder/Large/formal/monitor/default/cnmon_0107.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:47:41.014304+00:00,03_decoder/Large/formal/monitor/default/cnmon_0108.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:47:49.232393+00:00,03_decoder/Large/formal/monitor/default/cnmon_0109.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:47:57.450326+00:00,03_decoder/Large/formal/monitor/default/cnmon_0110.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:48:05.668603+00:00,03_decoder/Large/formal/monitor/default/cnmon_0111.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:48:13.886448+00:00,03_decoder/Large/formal/monitor/default/cnmon_0112.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:48:22.104533+00:00,03_decoder/Large/formal/monitor/default/cnmon_0113.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:48:30.322532+00:00,03_decoder/Large/formal/monitor/default/cnmon_0114.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:48:38.540505+00:00,03_decoder/Large/formal/monitor/default/cnmon_0115.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:48:46.758691+00:00,03_decoder/Large/formal/monitor/default/cnmon_0116.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:48:54.976531+00:00,03_decoder/Large/formal/monitor/default/cnmon_0117.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:49:03.194471+00:00,03_decoder/Large/formal/monitor/default/cnmon_0118.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:49:11.412461+00:00,03_decoder/Large/formal/monitor/default/cnmon_0119.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:49:19.630091+00:00,03_decoder/Large/formal/monitor/default/cnmon_0120.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:49:27.847772+00:00,03_decoder/Large/formal/monitor/default/cnmon_0121.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:49:36.065433+00:00,03_decoder/Large/formal/monitor/default/cnmon_0122.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:49:44.283230+00:00,03_decoder/Large/formal/monitor/default/cnmon_0123.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:49:52.501057+00:00,03_decoder/Large/formal/monitor/default/cnmon_0124.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:50:00.719058+00:00,03_decoder/Large/formal/monitor/default/cnmon_0125.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:50:09.037253+00:00,03_decoder/Large/formal/monitor/default/cnmon_0126.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:50:17.255356+00:00,03_decoder/Large/formal/monitor/default/cnmon_0127.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:50:25.473076+00:00,03_decoder/Large/formal/monitor/default/cnmon_0128.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:50:33.690822+00:00,03_decoder/Large/formal/monitor/default/cnmon_0129.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:50:41.908538+00:00,03_decoder/Large/formal/monitor/default/cnmon_0130.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:50:50.126385+00:00,03_decoder/Large/formal/monitor/default/cnmon_0131.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:50:58.343951+00:00,03_decoder/Large/formal/monitor/default/cnmon_0132.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:51:06.561881+00:00,03_decoder/Large/formal/monitor/default/cnmon_0133.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:51:14.779799+00:00,03_decoder/Large/formal/monitor/default/cnmon_0134.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:51:22.997903+00:00,03_decoder/Large/formal/monitor/default/cnmon_0135.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:51:31.215737+00:00,03_decoder/Large/formal/monitor/default/cnmon_0136.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:51:39.433583+00:00,03_decoder/Large/formal/monitor/default/cnmon_0137.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:51:47.651451+00:00,03_decoder/Large/formal/monitor/default/cnmon_0138.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:51:55.869559+00:00,03_decoder/Large/formal/monitor/default/cnmon_0139.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:52:04.087289+00:00,03_decoder/Large/formal/monitor/default/cnmon_0140.log,0000:0F:00.0,37,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:52:12.304847+00:00,03_decoder/Large/formal/monitor/default/cnmon_0141.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:52:20.522882+00:00,03_decoder/Large/formal/monitor/default/cnmon_0142.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:52:28.740931+00:00,03_decoder/Large/formal/monitor/default/cnmon_0143.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:52:36.959048+00:00,03_decoder/Large/formal/monitor/default/cnmon_0144.log,0000:0F:00.0,37,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:52:45.176834+00:00,03_decoder/Large/formal/monitor/default/cnmon_0145.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:52:53.394538+00:00,03_decoder/Large/formal/monitor/default/cnmon_0146.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:53:01.612305+00:00,03_decoder/Large/formal/monitor/default/cnmon_0147.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:53:09.879311+00:00,03_decoder/Large/formal/monitor/default/cnmon_0148.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:53:18.097193+00:00,03_decoder/Large/formal/monitor/default/cnmon_0149.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:53:26.315045+00:00,03_decoder/Large/formal/monitor/default/cnmon_0150.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:53:34.532954+00:00,03_decoder/Large/formal/monitor/default/cnmon_0151.log,0000:0F:00.0,38,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:53:42.750838+00:00,03_decoder/Large/formal/monitor/default/cnmon_0152.log,0000:0F:00.0,15,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:53:50.968797+00:00,03_decoder/Large/formal/monitor/default/cnmon_0153.log,0000:0F:00.0,13,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:53:59.186445+00:00,03_decoder/Large/formal/monitor/default/cnmon_0154.log,0000:0F:00.0,12,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:54:07.404362+00:00,03_decoder/Large/formal/monitor/default/cnmon_0155.log,0000:0F:00.0,13,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/     151 KiB |,False
+2026-12-23T03:54:15.622374+00:00,03_decoder/Large/formal/monitor/default/cnmon_0156.log,0000:0F:00.0,11,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/     234 KiB |,False
+2026-12-23T03:54:23.840251+00:00,03_decoder/Large/formal/monitor/default/cnmon_0157.log,0000:0F:00.0,11,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:54:32.158644+00:00,03_decoder/Large/formal/monitor/default/cnmon_0158.log,0000:0F:00.0,11,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:54:40.376789+00:00,03_decoder/Large/formal/monitor/default/cnmon_0159.log,0000:0F:00.0,14,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:54:48.594726+00:00,03_decoder/Large/formal/monitor/default/cnmon_0160.log,0000:0F:00.0,14,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:54:56.812669+00:00,03_decoder/Large/formal/monitor/default/cnmon_0161.log,0000:0F:00.0,15,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:55:05.030466+00:00,03_decoder/Large/formal/monitor/default/cnmon_0162.log,0000:0F:00.0,13,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:55:13.248355+00:00,03_decoder/Large/formal/monitor/default/cnmon_0163.log,0000:0F:00.0,13,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:55:21.566667+00:00,03_decoder/Large/formal/monitor/default/cnmon_0164.log,0000:0F:00.0,13,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:55:29.784440+00:00,03_decoder/Large/formal/monitor/default/cnmon_0165.log,0000:0F:00.0,15,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/     507 KiB |,False
+2026-12-23T03:55:38.002351+00:00,03_decoder/Large/formal/monitor/default/cnmon_0166.log,0000:0F:00.0,15,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:55:46.220381+00:00,03_decoder/Large/formal/monitor/default/cnmon_0167.log,0000:0F:00.0,14,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:55:54.438493+00:00,03_decoder/Large/formal/monitor/default/cnmon_0168.log,0000:0F:00.0,12,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:56:02.656495+00:00,03_decoder/Large/formal/monitor/default/cnmon_0169.log,0000:0F:00.0,11,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/       5 MiB |,False
+2026-12-23T03:56:10.874814+00:00,03_decoder/Large/formal/monitor/default/cnmon_0170.log,0000:0F:00.0,11,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/     610 KiB |,False
+2026-12-23T03:56:19.093255+00:00,03_decoder/Large/formal/monitor/default/cnmon_0171.log,0000:0F:00.0,11,64,2806739,|  0     /   2806739 /tmp/gemv590.O8s3ymz3/real/Large_default/bin/      17 MiB |,False
+2026-12-23T03:56:20.679761+00:00,03_decoder/Large/formal/device/default/after_0.log,0000:0F:00.0,9,0,,,False
+2026-12-23T03:56:25.902747+00:00,03_decoder/Large/formal/device/default/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:56:37.358814+00:00,03_decoder/Large/formal/device/tile_sram_db_bo/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:56:38.577954+00:00,03_decoder/Large/formal/device/tile_sram_db_bo/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:56:39.797222+00:00,03_decoder/Large/formal/device/tile_sram_db_bo/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:56:43.384862+00:00,03_decoder/Large/formal/monitor/tile_sram_db_bo/cnmon_0001.log,0000:0F:00.0,8,64,2859519,|  0     /   2859519 /tmp/gemv590.O8s3ymz3/real/Large_bo/bin/decod       5 MiB |,False
+2026-12-23T03:56:51.602738+00:00,03_decoder/Large/formal/monitor/tile_sram_db_bo/cnmon_0002.log,0000:0F:00.0,11,64,2859519,|  0     /   2859519 /tmp/gemv590.O8s3ymz3/real/Large_bo/bin/decod      17 MiB |,False
+2026-12-23T03:56:59.820503+00:00,03_decoder/Large/formal/monitor/tile_sram_db_bo/cnmon_0003.log,0000:0F:00.0,11,64,2859519,|  0     /   2859519 /tmp/gemv590.O8s3ymz3/real/Large_bo/bin/decod       5 MiB |,False
+2026-12-23T03:57:06.161499+00:00,03_decoder/Large/formal/device/tile_sram_db_bo/after_0.log,0000:0F:00.0,8,0,,,False
+2026-12-23T03:57:11.434750+00:00,03_decoder/Large/formal/device/tile_sram_db_bo/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:57:11.693262+00:00,03_decoder/Large/formal/device/tile_sram_xreuse_bo/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:57:12.912546+00:00,03_decoder/Large/formal/device/tile_sram_xreuse_bo/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:57:14.132047+00:00,03_decoder/Large/formal/device/tile_sram_xreuse_bo/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:57:17.743766+00:00,03_decoder/Large/formal/monitor/tile_sram_xreuse_bo/cnmon_0001.log,0000:0F:00.0,11,64,2861024,|  0     /   2861024 /tmp/gemv590.O8s3ymz3/real/Large_bo/bin/decod      17 MiB |,False
+2026-12-23T03:57:25.961980+00:00,03_decoder/Large/formal/monitor/tile_sram_xreuse_bo/cnmon_0002.log,0000:0F:00.0,11,64,2861024,|  0     /   2861024 /tmp/gemv590.O8s3ymz3/real/Large_bo/bin/decod      17 MiB |,False
+2026-12-23T03:57:34.130288+00:00,03_decoder/Large/formal/monitor/tile_sram_xreuse_bo/cnmon_0003.log,0000:0F:00.0,10,64,2861024,|  0     /   2861024 /tmp/gemv590.O8s3ymz3/real/Large_bo/bin/decod      17 MiB |,False
+2026-12-23T03:57:40.122184+00:00,03_decoder/Large/formal/device/tile_sram_xreuse_bo/after_0.log,0000:0F:00.0,8,0,,,False
+2026-12-23T03:57:45.295566+00:00,03_decoder/Large/formal/device/tile_sram_xreuse_bo/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:57:46.092827+00:00,03_decoder/Small/search_adapted/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:57:47.262317+00:00,03_decoder/Small/search_adapted/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:57:48.431838+00:00,03_decoder/Small/search_adapted/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:58:00.693339+00:00,03_decoder/Small/search_adapted/commands/eval_001/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:58:10.137198+00:00,03_decoder/Small/search_adapted/commands/eval_002/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:58:19.625326+00:00,03_decoder/Small/search_adapted/commands/eval_003/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:58:29.314328+00:00,03_decoder/Small/search_adapted/commands/eval_004/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:58:38.902567+00:00,03_decoder/Small/search_adapted/commands/eval_005/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:58:49.534228+00:00,03_decoder/Small/search_adapted/commands/eval_007/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:59:01.329584+00:00,03_decoder/Small/search_adapted/commands/eval_008/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:59:06.906576+00:00,03_decoder/Small/search_adapted/device/after_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:59:16.784610+00:00,03_decoder/Small/formal/device/default/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:59:17.954624+00:00,03_decoder/Small/formal/device/default/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:59:19.224388+00:00,03_decoder/Small/formal/device/default/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T03:59:22.763141+00:00,03_decoder/Small/formal/monitor/default/cnmon_0001.log,0000:0F:00.0,35,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/       2 MiB |,False
+2026-12-23T03:59:30.981500+00:00,03_decoder/Small/formal/monitor/default/cnmon_0002.log,0000:0F:00.0,35,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/     328 KiB |,False
+2026-12-23T03:59:39.200326+00:00,03_decoder/Small/formal/monitor/default/cnmon_0003.log,0000:0F:00.0,34,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/       2 MiB |,False
+2026-12-23T03:59:47.368616+00:00,03_decoder/Small/formal/monitor/default/cnmon_0004.log,0000:0F:00.0,34,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/     328 KiB |,False
+2026-12-23T03:59:55.536810+00:00,03_decoder/Small/formal/monitor/default/cnmon_0005.log,0000:0F:00.0,35,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/       2 MiB |,False
+2026-12-23T04:00:03.705239+00:00,03_decoder/Small/formal/monitor/default/cnmon_0006.log,0000:0F:00.0,35,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/       2 MiB |,False
+2026-12-23T04:00:11.873488+00:00,03_decoder/Small/formal/monitor/default/cnmon_0007.log,0000:0F:00.0,34,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/     328 KiB |,False
+2026-12-23T04:00:20.042030+00:00,03_decoder/Small/formal/monitor/default/cnmon_0008.log,0000:0F:00.0,35,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/       2 MiB |,False
+2026-12-23T04:00:28.260741+00:00,03_decoder/Small/formal/monitor/default/cnmon_0009.log,0000:0F:00.0,35,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/      70 KiB |,False
+2026-12-23T04:00:36.479271+00:00,03_decoder/Small/formal/monitor/default/cnmon_0010.log,0000:0F:00.0,34,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/       2 MiB |,False
+2026-12-23T04:00:44.647432+00:00,03_decoder/Small/formal/monitor/default/cnmon_0011.log,0000:0F:00.0,6,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/       2 MiB |,False
+2026-12-23T04:00:52.866538+00:00,03_decoder/Small/formal/monitor/default/cnmon_0012.log,0000:0F:00.0,6,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/       2 MiB |,False
+2026-12-23T04:01:01.085001+00:00,03_decoder/Small/formal/monitor/default/cnmon_0013.log,0000:0F:00.0,6,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/     579 KiB |,False
+2026-12-23T04:01:09.303858+00:00,03_decoder/Small/formal/monitor/default/cnmon_0014.log,0000:0F:00.0,5,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/     579 KiB |,False
+2026-12-23T04:01:17.522675+00:00,03_decoder/Small/formal/monitor/default/cnmon_0015.log,0000:0F:00.0,5,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/     669 KiB |,False
+2026-12-23T04:01:25.799639+00:00,03_decoder/Small/formal/monitor/default/cnmon_0016.log,0000:0F:00.0,5,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/     761 KiB |,False
+2026-12-23T04:01:34.069282+00:00,03_decoder/Small/formal/monitor/default/cnmon_0017.log,0000:0F:00.0,6,64,2866343,|  0     /   2866343 /tmp/gemv590.O8s3ymz3/real/Small_default/bin/     868 KiB |,False
+2026-12-23T04:01:35.103830+00:00,03_decoder/Small/formal/device/default/after_0.log,0000:0F:00.0,5,0,,,False
+2026-12-23T04:01:40.276883+00:00,03_decoder/Small/formal/device/default/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:01:50.092830+00:00,03_decoder/Small/formal/device/tile_sram_db_bo/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:01:51.262380+00:00,03_decoder/Small/formal/device/tile_sram_db_bo/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:01:52.432334+00:00,03_decoder/Small/formal/device/tile_sram_db_bo/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:01:55.971828+00:00,03_decoder/Small/formal/monitor/tile_sram_db_bo/cnmon_0001.log,0000:0F:00.0,5,64,2872514,|  0     /   2872514 /tmp/gemv590.O8s3ymz3/real/Small_bo/bin/decod     349 KiB |,False
+2026-12-23T04:02:02.813207+00:00,03_decoder/Small/formal/device/tile_sram_db_bo/after_0.log,0000:0F:00.0,5,0,,,False
+2026-12-23T04:02:08.086730+00:00,03_decoder/Small/formal/device/tile_sram_db_bo/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:02:08.263056+00:00,03_decoder/Small/formal/device/tile_sram_xreuse_bo/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:02:09.432683+00:00,03_decoder/Small/formal/device/tile_sram_xreuse_bo/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:02:10.602273+00:00,03_decoder/Small/formal/device/tile_sram_xreuse_bo/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:02:14.141730+00:00,03_decoder/Small/formal/monitor/tile_sram_xreuse_bo/cnmon_0001.log,0000:0F:00.0,6,64,2873392,|  0     /   2873392 /tmp/gemv590.O8s3ymz3/real/Small_bo/bin/decod     350 KiB |,False
+2026-12-23T04:02:20.833226+00:00,03_decoder/Small/formal/device/tile_sram_xreuse_bo/after_0.log,0000:0F:00.0,5,0,,,False
+2026-12-23T04:02:26.006736+00:00,03_decoder/Small/formal/device/tile_sram_xreuse_bo/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:02:26.757581+00:00,03_decoder/Medium/search_adapted/device/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:02:27.927294+00:00,03_decoder/Medium/search_adapted/device/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:02:29.097326+00:00,03_decoder/Medium/search_adapted/device/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:02:41.322824+00:00,03_decoder/Medium/search_adapted/commands/eval_001/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:02:50.961094+00:00,03_decoder/Medium/search_adapted/commands/eval_002/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:03:00.748766+00:00,03_decoder/Medium/search_adapted/commands/eval_003/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:03:10.487310+00:00,03_decoder/Medium/search_adapted/commands/eval_004/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:03:20.174335+00:00,03_decoder/Medium/search_adapted/commands/eval_005/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:03:32.051564+00:00,03_decoder/Medium/search_adapted/commands/eval_007/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:03:43.823252+00:00,03_decoder/Medium/search_adapted/commands/eval_008/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:03:55.063235+00:00,03_decoder/Medium/search_adapted/commands/eval_009/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:04:06.907042+00:00,03_decoder/Medium/search_adapted/commands/eval_010/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:04:18.479876+00:00,03_decoder/Medium/search_adapted/commands/eval_011/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:04:30.114844+00:00,03_decoder/Medium/search_adapted/commands/eval_012/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:04:41.859042+00:00,03_decoder/Medium/search_adapted/commands/eval_013/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:04:53.758854+00:00,03_decoder/Medium/search_adapted/commands/eval_014/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:05:05.570561+00:00,03_decoder/Medium/search_adapted/commands/eval_015/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:05:17.517547+00:00,03_decoder/Medium/search_adapted/commands/eval_016/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:05:28.926660+00:00,03_decoder/Medium/search_adapted/commands/eval_017/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:05:40.508208+00:00,03_decoder/Medium/search_adapted/commands/eval_018/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:05:51.960894+00:00,03_decoder/Medium/search_adapted/commands/eval_019/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:06:03.837003+00:00,03_decoder/Medium/search_adapted/commands/eval_020/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:06:15.731802+00:00,03_decoder/Medium/search_adapted/commands/eval_021/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:06:27.423170+00:00,03_decoder/Medium/search_adapted/commands/eval_022/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:06:39.095756+00:00,03_decoder/Medium/search_adapted/commands/eval_023/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:06:50.769531+00:00,03_decoder/Medium/search_adapted/commands/eval_024/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:07:02.237099+00:00,03_decoder/Medium/search_adapted/commands/eval_025/device/before_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:07:04.689064+00:00,03_decoder/Medium/search_adapted/device/after_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:07:14.567508+00:00,03_decoder/Medium/formal/device/default/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:07:15.737107+00:00,03_decoder/Medium/formal/device/default/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:07:16.906490+00:00,03_decoder/Medium/formal/device/default/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:07:20.495877+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0001.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:07:28.664370+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0002.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:07:36.832407+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0003.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:07:45.000316+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0004.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:07:53.168437+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0005.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:08:01.336360+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0006.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:08:09.504373+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0007.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:08:17.672668+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0008.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:08:25.890677+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0009.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:08:34.058800+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0010.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:08:42.226747+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0011.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:08:50.395126+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0012.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:08:58.563091+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0013.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:09:06.731029+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0014.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:09:14.949713+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0015.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:09:23.167413+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0016.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:09:31.385231+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0017.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:09:39.602825+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0018.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:09:47.820331+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0019.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:09:56.038155+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0020.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:10:04.255750+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0021.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:10:12.473512+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0022.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:10:20.691043+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0023.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:10:29.008916+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0024.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:10:37.226829+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0025.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:10:45.444566+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0026.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:10:53.662117+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0027.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:11:01.879989+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0028.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:11:10.097625+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0029.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:11:18.315288+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0030.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:11:26.532824+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0031.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:11:34.850752+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0032.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:11:43.068849+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0033.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:11:51.286765+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0034.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:11:59.504643+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0035.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:12:07.722515+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0036.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:12:15.940649+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0037.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:12:24.158364+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0038.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:12:32.376003+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0039.log,0000:0F:00.0,37,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:12:40.593742+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0040.log,0000:0F:00.0,8,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:12:48.811478+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0041.log,0000:0F:00.0,7,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:12:57.029516+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0042.log,0000:0F:00.0,7,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:13:05.247684+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0043.log,0000:0F:00.0,9,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:13:13.465658+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0044.log,0000:0F:00.0,8,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin     411 KiB |,False
+2026-12-23T04:13:21.683432+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0045.log,0000:0F:00.0,8,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:13:29.901569+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0046.log,0000:0F:00.0,9,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       5 MiB |,False
+2026-12-23T04:13:38.119657+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0047.log,0000:0F:00.0,9,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin     610 KiB |,False
+2026-12-23T04:13:46.337492+00:00,03_decoder/Medium/formal/monitor/default/cnmon_0048.log,0000:0F:00.0,9,64,2885556,|  0     /   2885556 /tmp/gemv590.O8s3ymz3/real/Medium_default/bin       2 MiB |,False
+2026-12-23T04:13:49.273296+00:00,03_decoder/Medium/formal/device/default/after_0.log,0000:0F:00.0,6,0,,,False
+2026-12-23T04:13:54.495893+00:00,03_decoder/Medium/formal/device/default/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:14:06.266578+00:00,03_decoder/Medium/formal/device/tile_sram_db_bo/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:14:07.485858+00:00,03_decoder/Medium/formal/device/tile_sram_db_bo/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:14:08.705338+00:00,03_decoder/Medium/formal/device/tile_sram_db_bo/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:14:12.192883+00:00,03_decoder/Medium/formal/monitor/tile_sram_db_bo/cnmon_0001.log,0000:0F:00.0,8,64,2900326,|  0     /   2900326 /tmp/gemv590.O8s3ymz3/real/Medium_bo/bin/deco       5 MiB |,False
+2026-12-23T04:14:20.411100+00:00,03_decoder/Medium/formal/monitor/tile_sram_db_bo/cnmon_0002.log,0000:0F:00.0,9,64,2900326,|  0     /   2900326 /tmp/gemv590.O8s3ymz3/real/Medium_bo/bin/deco       5 MiB |,False
+2026-12-23T04:14:23.446923+00:00,03_decoder/Medium/formal/device/tile_sram_db_bo/after_0.log,0000:0F:00.0,7,0,,,False
+2026-12-23T04:14:28.669936+00:00,03_decoder/Medium/formal/device/tile_sram_db_bo/after_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:14:28.901585+00:00,03_decoder/Medium/formal/device/tile_sram_xreuse_bo/pre_0.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:14:30.120883+00:00,03_decoder/Medium/formal/device/tile_sram_xreuse_bo/pre_1.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:14:31.339630+00:00,03_decoder/Medium/formal/device/tile_sram_xreuse_bo/pre_2.log,0000:0F:00.0,0,0,,,False
+2026-12-23T04:14:34.827764+00:00,03_decoder/Medium/formal/monitor/tile_sram_xreuse_bo/cnmon_0001.log,0000:0F:00.0,8,64,2901403,|  0     /   2901403 /tmp/gemv590.O8s3ymz3/real/Medium_bo/bin/deco      91 KiB |,False
+2026-12-23T04:14:43.045749+00:00,03_decoder/Medium/formal/monitor/tile_sram_xreuse_bo/cnmon_0002.log,0000:0F:00.0,10,64,2901403,|  0     /   2901403 /tmp/gemv590.O8s3ymz3/real/Medium_bo/bin/deco       5 MiB |,False
+2026-12-23T04:14:46.233449+00:00,03_decoder/Medium/formal/device/tile_sram_xreuse_bo/after_0.log,0000:0F:00.0,7,0,,,False
+2026-12-23T04:14:51.456446+00:00,03_decoder/Medium/formal/device/tile_sram_xreuse_bo/after_1.log,0000:0F:00.0,0,0,,,False

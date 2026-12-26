@@ -1,0 +1,2 @@
+backend,total_ms,ms_per_token,speedup_vs_baseline,gemv_ms,attention_ms,other_ms,gemv_pct,attention_pct,other_pct,verify
+mlu_tile_sram_db,970.105,9.70105,1,948.882,11.106,10.1073,97.8123,1.14483,1.04188,PASS

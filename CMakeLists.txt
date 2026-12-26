@@ -38,6 +38,7 @@ if(HAVE_MLU)
     set(CNCC_COMPILER "${NEUWARE_HOME}/bin/cncc" CACHE FILEPATH "Path to cncc compiler")
     set(GEMV_MLU_CONFIG_STAMP "${CMAKE_CURRENT_BINARY_DIR}/gemv_mlu_config.stamp")
     string(CONCAT GEMV_MLU_CONFIG_CONTENT
+        "MLU_ARCH=${MLU_ARCH}\n"
         "NRAM_CHUNK_FLOATS=${GEMV_NRAM_CHUNK_FLOATS}\n"
         "TILE_SRAM_BLOCK_ROWS=${GEMV_TILE_SRAM_BLOCK_ROWS}\n"
         "UNROLL_FACTOR=${GEMV_UNROLL_FACTOR}\n"
@@ -54,7 +55,7 @@ if(HAVE_MLU)
     message(STATUS "Using MLU architecture: mtp_${MLU_ARCH}")
     message(STATUS "Using cncc compiler: ${CNCC_COMPILER}")
 
-    add_definitions(-DHAVE_MLU)
+    add_definitions(-DHAVE_MLU -DGEMV_MLU_ARCH=${MLU_ARCH})
     include_directories(${NEUWARE_HOME}/include)
     link_directories(${NEUWARE_HOME}/lib64)
 
@@ -74,6 +75,7 @@ if(HAVE_MLU)
                 -I${CMAKE_CURRENT_SOURCE_DIR}/include
                 -I${NEUWARE_HOME}/include
                 --bang-mlu-arch=mtp_${MLU_ARCH}
+                -DGEMV_MLU_ARCH=${MLU_ARCH}
                 -DNRAM_CHUNK_FLOATS=${GEMV_NRAM_CHUNK_FLOATS}
                 -DTILE_SRAM_BLOCK_ROWS=${GEMV_TILE_SRAM_BLOCK_ROWS}
                 -DUNROLL_FACTOR=${GEMV_UNROLL_FACTOR}
@@ -137,6 +139,7 @@ if(BUILD_TESTS)
         target_compile_definitions(gemv_bo_launcher PRIVATE
             PROJECT_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
             CNCC_COMPILER_PATH="${CNCC_COMPILER}"
+            MLU_ARCH_STR="${MLU_ARCH}"
         )
         target_link_libraries(gemv_bo_launcher PRIVATE GEMV cnrt dl)
         set_target_properties(gemv_bo_launcher PROPERTIES

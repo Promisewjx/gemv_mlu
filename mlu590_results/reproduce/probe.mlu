@@ -1,0 +1,37 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <cstdio>
+#include <cstring>
+#include <strings.h>
+#include <cmath>
+#define CHECK(f) do {cnrtRet_t r=(f); if (r!=cnrtSuccess) {fprintf(stderr,"%s error=%d\n",#f,(int)r);return 1;}}while(0)
+__mlu_entry__ void check_grid(int *data) {
+  if (coreId < 4) {
+    int i=taskIdY*coreDim+coreId;
+    __nram__ int v;
+    __memcpy(&v,data+i,sizeof(v),GDRAM2NRAM);
+    v+=1000+taskDimY*100+coreDim*10+i;
+    __memcpy(data+i,&v,sizeof(v),NRAM2GDRAM);
+  }
+}
+int main(){
+ int a,b,c,device; unsigned count; char bus[128]; cnrtDeviceProp_t prop;
+ CHECK(cnrtGetLibVersion(&a,&b,&c)); CHECK(cnrtGetDeviceCount(&count));
+ CHECK(cnrtSetDevice(0)); CHECK(cnrtGetDevice(&device));
+ CHECK(cnrtGetDeviceProperties(&prop,device)); CHECK(cnrtDeviceGetPCIBusId(bus,sizeof(bus),device));
+ printf("CNRT=%d.%d.%d count=%u logical=%d name=%s PCI=%s compute=%d.%d\n",a,b,c,count,device,prop.name,bus,prop.major,prop.minor);
+ if(device!=0 || count!=1 || !strstr(prop.name,"590") || strcasecmp(bus,"0000:0F:00.0")) return 2;
+ cnrtQueue_t q; cnrtNotifier_t s,e; int x[16],*d;
+ for(int i=0;i<16;i++)x[i]=i;
+ CHECK(cnrtQueueCreate(&q)); CHECK(cnrtNotifierCreate(&s)); CHECK(cnrtNotifierCreate(&e));
+ CHECK(cnrtMalloc((void**)&d,sizeof(x))); CHECK(cnrtMemcpyAsync(d,x,sizeof(x),q,cnrtMemcpyHostToDev));
+ CHECK(cnrtPlaceNotifier(s,q)); cnrtDim3_t dim={4,4,1};
+ check_grid<<<dim,cnrtFuncTypeUnion1,q>>>(d);
+ CHECK(cnrtPlaceNotifier(e,q)); CHECK(cnrtQueueSync(q));
+ float us; CHECK(cnrtNotifierDuration(s,e,&us));
+ CHECK(cnrtMemcpyAsync(x,d,sizeof(x),q,cnrtMemcpyDevToHost)); CHECK(cnrtQueueSync(q));
+ printf("grid=(4,4,1) UNION1=%d duration_us=%g values:",(int)cnrtFuncTypeUnion1,us);
+ for(int i=0;i<16;i++){printf(" %d",x[i]); if(x[i]!=1440+2*i)return 3;}
+ CHECK(cnrtFree(d)); CHECK(cnrtNotifierDestroy(s)); CHECK(cnrtNotifierDestroy(e)); CHECK(cnrtQueueDestroy(q));
+ puts(" PASS"); return 0;
+}

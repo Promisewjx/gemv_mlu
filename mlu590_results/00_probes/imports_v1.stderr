@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/tmp/gemv590.O8s3ymz3/deps/GPyOpt/__init__.py", line 7, in <module>
+    from GPyOpt.core.task.space import Design_space
+  File "/tmp/gemv590.O8s3ymz3/deps/GPyOpt/core/__init__.py", line 4, in <module>
+    from .bo import BO
+  File "/tmp/gemv590.O8s3ymz3/deps/GPyOpt/core/bo.py", line 11, in <module>
+    from ..util.duplicate_manager import DuplicateManager
+  File "/tmp/gemv590.O8s3ymz3/deps/GPyOpt/util/duplicate_manager.py", line 5, in <module>
+    from ..core.task.space import Design_space
+  File "/tmp/gemv590.O8s3ymz3/deps/GPyOpt/core/task/__init__.py", line 4, in <module>
+    from .objective import SingleObjective
+  File "/tmp/gemv590.O8s3ymz3/deps/GPyOpt/core/task/objective.py", line 8, in <module>
+    import GPy
+  File "/tmp/gemv590.O8s3ymz3/deps/GPy/__init__.py", line 7, in <module>
+    from . import core
+  File "/tmp/gemv590.O8s3ymz3/deps/GPy/core/__init__.py", line 45, in <module>
+    from GPy.core.model import Model
+  File "/tmp/gemv590.O8s3ymz3/deps/GPy/core/model.py", line 3, in <module>
+    from .parameterization.priorizable import Priorizable
+  File "/tmp/gemv590.O8s3ymz3/deps/GPy/core/parameterization/__init__.py", line 15, in <module>
+    from .param import Param
+  File "/tmp/gemv590.O8s3ymz3/deps/GPy/core/parameterization/param.py", line 4, in <module>
+    from paramz import Param
+  File "/tmp/gemv590.O8s3ymz3/deps/paramz/__init__.py", line 34, in <module>
+    from .model import Model
+  File "/tmp/gemv590.O8s3ymz3/deps/paramz/model.py", line 39, in <module>
+    from .parameterized import Parameterized
+  File "/tmp/gemv590.O8s3ymz3/deps/paramz/parameterized.py", line 39, in <module>
+    from .core.parameter_core import Parameterizable, adjust_name_for_printing
+  File "/tmp/gemv590.O8s3ymz3/deps/paramz/core/__init__.py", line 46, in <module>
+    from . import index_operations, lists_and_dicts, observable, observable_array, parameter_core, updateable
+  File "/tmp/gemv590.O8s3ymz3/deps/paramz/core/parameter_core.py", line 44, in <module>
+    from ..caching import FunctionCache
+  File "/tmp/gemv590.O8s3ymz3/deps/paramz/caching.py", line 37, in <module>
+    from decorator import decorate  # @UnresolvedImport
+ModuleNotFoundError: No module named 'decorator'

@@ -1,0 +1,2 @@
+handle=0 current=0 PCI=0000:0f:00.0
+CNRT handle + queue + async copy round trip PASS (no GEMV)

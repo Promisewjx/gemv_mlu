@@ -1,0 +1,27 @@
+autotuner/launcher/gemv_bo_launcher.cpp: In function ‘int main(int, char**)’:
+autotuner/launcher/gemv_bo_launcher.cpp:86:5: error: ‘cnrtInit’ was not declared in this scope; did you mean ‘cnrtInt’?
+   86 |     cnrtInit(0);
+      |     ^~~~~~~~
+      |     cnrtInt
+autotuner/launcher/gemv_bo_launcher.cpp:88:5: error: ‘cnrtCreateQueue’ was not declared in this scope; did you mean ‘cnrtErrorQueue’?
+   88 |     cnrtCreateQueue(&queue);
+      |     ^~~~~~~~~~~~~~~
+      |     cnrtErrorQueue
+autotuner/launcher/gemv_bo_launcher.cpp:114:50: error: ‘CNRT_MEM_TRANS_DIR_HOST2DEV’ was not declared in this scope
+  114 |     cnrtMemcpy(d_A, h_A, a_size * sizeof(float), CNRT_MEM_TRANS_DIR_HOST2DEV);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+autotuner/launcher/gemv_bo_launcher.cpp:126:5: error: ‘cnrtCreateNotifier’ was not declared in this scope; did you mean ‘cnrtPlaceNotifier’?
+  126 |     cnrtCreateNotifier(&start);
+      |     ^~~~~~~~~~~~~~~~~~
+      |     cnrtPlaceNotifier
+autotuner/launcher/gemv_bo_launcher.cpp:133:5: error: ‘cnrtSyncQueue’ was not declared in this scope
+  133 |     cnrtSyncQueue(queue);
+      |     ^~~~~~~~~~~~~
+autotuner/launcher/gemv_bo_launcher.cpp:148:5: error: ‘cnrtDestroyQueue’ was not declared in this scope; did you mean ‘cnrtErrorQueue’?
+  148 |     cnrtDestroyQueue(queue);
+      |     ^~~~~~~~~~~~~~~~
+      |     cnrtErrorQueue
+autotuner/launcher/gemv_bo_launcher.cpp:149:5: error: ‘cnrtDestroyNotifier’ was not declared in this scope; did you mean ‘cnrtQueryNotifier’?
+  149 |     cnrtDestroyNotifier(&start);
+      |     ^~~~~~~~~~~~~~~~~~~
+      |     cnrtQueryNotifier

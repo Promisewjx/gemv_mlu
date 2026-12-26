@@ -1,0 +1,2547 @@
+实验主机与可行性检查 · UTC
+Git 2f0289a56a1d637bf985b4b444d8d538862c9547
+## main...origin/main
+初始 git diff HEAD 为空。36 个受版本控制文件的 SHA-256 见 00_probes/initial/files.log。无 scripts/ 目录。
+输出目录 /root/gemv_mlu/mlu590_results
+阶段 0 原始记录位于 00_probes/，stdout 使用 .log，stderr 使用 .stderr，UTC 时间、命令、环境与退出码使用同名 .json。
+沙箱 cnmon info/all 返回 0 但输出 CNDEV_ERROR_NO_DRIVER。宿主机探测可访问驱动。
+设备 0 · MLU590-M9C · UUID 56013015-2404-0380-0000-000000000000 · PCI 0000:0f:00.0 · MLU_VISIBLE_DEVICES=0
+ARCH_CODE=592，MLU_ARCH=592，--bang-mlu-arch=mtp_592。MLU_CLUSTER_NUM=4，MLU_CORE_DIM=4，k_dim=(4,4,1)，UNION1。
+实际 CMake 主机编译器 /usr/bin/c++ (GNU 8.5.0)，C/CXXFLAGS=-O2，C++11，PIC/PIE，设备 -O2。g++ 命令行版本另见下文。仅独立 cnBLAS 配置尝试开启该库。
+初始 Python 导入缺 GPyOpt、GPy、SciPy，临时目录用 pip --target 安装，补充 decorator 后成功。见 packages.log、packages_final.log、pip_*.log、imports_v2.log。
+PYTHONPATH、MPLCONFIGDIR、OPENBLAS_NUM_THREADS=1 等见各 terminal.json。BO 的 Python 和 NumPy 种子 20260613 是本次新增约定。GEMV_SEED=20260613，Decoder seed=20260925。
+cnBLAS 默认搜索目录与系统路径未发现头或库，04_optional_cnblas/CMakeCache.txt 两项均 NOTFOUND。
+
+[cncc --help 架构选项]
+  --bang-arch=<value>     BANG compute architecture for cambricon multiple tensor processor (e.g. '--bang-arch=compute_30' equals to '--bang-mlu-arch=mtp_372', compute_30 = {mtp_372}, compute_50 = {mtp_592}. May be specified more than once.
+  --bang-mlu-arch=<value> BANG MLU architecture (e.g. mtp_372<MLU370>, tc_303, mtp_592, tc_506). May be specified more than once.
+                          Remove MLU architecture (e.g. mtp_372, mtp_592) from the list of MLUs to compile for. 'all' resets the list to its default value.
+
+[run01]
+CNRT=7.1.1 count=1 logical=0 name=MLU590-M9C PCI=0000:0f:00.0 compute=5.0
+grid=(4,4,1) UNION1=4 duration_us=2 values: 1440 1442 1444 1446 1448 1450 1452 1454 1456 1458 1460 1462 1464 1466 1468 1470 PASS
+
+[cnrt7/handle_check/run]
+handle=0 current=0 PCI=0000:0f:00.0
+CNRT handle + queue + async copy round trip PASS (no GEMV)
+
+[cncc]
+cncc 5.1.2 clang version 11.1.0
+Target: aarch64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/neuware/bin
+
+[gcc]
+g++ (GCC) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+[cmake]
+cmake version 3.28.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+[python]
+Python 3.10.14 (main, Mar 19 2026, 09:00:15) [GCC 11.4.0]
+
+[imports_v2]
+[('GPyOpt', '1.2.6', '/tmp/gemv590.O8s3ymz3/deps/GPyOpt/__init__.py'), ('GPy', '1.13.2', '/tmp/gemv590.O8s3ymz3/deps/GPy/__init__.py'), ('numpy', '1.26.4', '/usr/local/python3.10/lib/python3.10/site-packages/numpy/__init__.py'), ('scipy', '1.12.0', '/tmp/gemv590.O8s3ymz3/deps/scipy/__init__.py'), ('matplotlib', '3.10.9', '/usr/local/python3.10/lib/python3.10/site-packages/matplotlib/__init__.py'), ('decorator', '5.1.1', '/tmp/gemv590.O8s3ymz3/deps/decorator.py'), ('paramz', '0.9.6', '/tmp/gemv590.O8s3ymz3/deps/paramz/__init__.py')]
+
+[uname]
+Linux localhost.localdomain 5.15.0-1.10.6.v2307.ky10h.aarch64 #1 SMP Sun Oct 15 14:14:45 CST 2023 aarch64 aarch64 aarch64 GNU/Linux
+
+[cpu]
+Architecture:        aarch64
+Byte Order:          Little Endian
+CPU(s):              128
+On-line CPU(s) list: 0-127
+Thread(s) per core:  1
+Core(s) per socket:  64
+Socket(s):           2
+NUMA node(s):        8
+Vendor ID:           0x70
+BIOS Vendor ID:      Phytium
+Model:               0
+Model name:          Phytium,S5000C/64
+BIOS Model name:     S5000C/64
+Stepping:            0x0
+CPU max MHz:         2100.0000
+CPU min MHz:         50.0000
+BogoMIPS:            2000.00
+L1d cache:           64K
+L1i cache:           64K
+L2 cache:            512K
+L3 cache:            8192K
+NUMA node0 CPU(s):   0-15
+NUMA node1 CPU(s):   16-31
+NUMA node2 CPU(s):   32-47
+NUMA node3 CPU(s):   48-63
+NUMA node4 CPU(s):   64-79
+NUMA node5 CPU(s):   80-95
+NUMA node6 CPU(s):   96-111
+NUMA node7 CPU(s):   112-127
+Flags:               fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop sha3 sm3 sm4 asimddp sha512
+
+[compiler_paths]
+/usr/local/gcc-11.4.0/bin/c++
+/usr/local/gcc-11.4.0/bin/c++
+c++ (GCC) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/local/gcc-11.4.0/bin/g++
+/usr/local/gcc-11.4.0/bin/g++
+g++ (GCC) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/bin/c++
+/usr/bin/c++
+c++ (GCC) 8.5.0 20210514 (Anolis 8.5.0-18.0.4)
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/local/gcc-11.4.0/bin/g++
+/usr/local/gcc-11.4.0/bin/g++
+g++ (GCC) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/local/gcc-11.4.0/bin/gcc
+/usr/local/gcc-11.4.0/bin/gcc
+gcc (GCC) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/bin/cc
+/usr/bin/gcc
+cc (GCC) 8.5.0 20210514 (Anolis 8.5.0-18.0.4)
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+cndrv-3.1.2-1.an8.aarch64
+cndev-6.5.15-1.an8.aarch64
+cncodec3-2.1.1-1.an8.aarch64
+cnlicense-1.2.0-1.an8.aarch64
+cntoolkit-cloud-4.1.2-1.an8.aarch64
+cntopo-1.7.2-1.an8.aarch64
+cntoolkit-4.1.2-1.an8.aarch64
+cnbin-2.1.2-1.an8.aarch64
+cnpapi-4.1.1-1.an8.aarch64
+cnrtc-0.7.3-1.an8.aarch64
+cnsanitizer-0.9.2-1.an8.aarch64
+cngdb-4.1.1-1.an8.aarch64
+cncl-1.25.0-1.an8.aarch64
+cnlight-1.2.1-1.aarch64
+cnas-5.1.2-1.an8.aarch64
+cncc-5.1.2-1.an8.aarch64
+cnpx-1.4.0-1.an8.aarch64
+cnnlextra-2.1.0-1.an8.aarch64
+cnrt-7.1.1-1.an8.aarch64
+cnperf-6.1.2-1.an8.aarch64
+cnjpeg-0.2.0-1.an8.aarch64
+cnnl-2.0.3-1.an8.aarch64
+NAME="Anolis OS"
+VERSION="8.8"
+ID="anolis"
+ID_LIKE="rhel fedora centos"
+VERSION_ID="8.8"
+PLATFORM_ID="platform:an8"
+PRETTY_NAME="Anolis OS 8.8"
+ANSI_COLOR="0;31"
+HOME_URL="https://openanolis.cn/"
+
+[idle_0]
+Wed Dec 23 03:07:57 2026
++------------------------------------------------------------------------------+
+| CNMON v5.10.35                                               Driver v5.10.35 |
++-------------------------------+----------------------+-----------------------+
+| Card  VF  Name       Firmware |               Bus-Id | Util        Ecc-Error |
+| Fan   Temp      Pwr:Usage/Cap |         Memory-Usage | Mode     Compute-Mode |
+|===============================+======================+=======================|
+| 0     /   MLU590-M9C   v1.5.0 |         0000:0F:00.0 | 0%                  0 |
+|  0%   31C         80 W/ 450 W |     0 MiB/ 39761 MiB | FULL          Default |
++-------------------------------+----------------------+-----------------------+
+| 1     /   MLU590-M9C   v1.5.0 |         0000:14:00.0 | 0%                  0 |
+|  0%   28C         81 W/ 450 W |     0 MiB/ 39761 MiB | FULL          Default |
++-------------------------------+----------------------+-----------------------+
+| 2     /   MLU590-M9C   v1.5.0 |         0002:0F:00.0 | 0%                  0 |
+|  0%   31C         80 W/ 450 W |     0 MiB/ 39761 MiB | FULL          Default |
++-------------------------------+----------------------+-----------------------+
+| 3     /   MLU590-M9C   v1.5.0 |         0002:14:00.0 | 0%                  0 |
+|  0%   27C         78 W/ 450 W |     0 MiB/ 39761 MiB | FULL          Default |
++-------------------------------+----------------------+-----------------------+
+| 4     /   MLU590-M9C   v1.5.0 |         0005:0F:00.0 | 0%                  0 |
+|  0%   32C         84 W/ 450 W |     0 MiB/ 39761 MiB | FULL          Default |
++-------------------------------+----------------------+-----------------------+
+| 5     /   MLU590-M9C   v1.5.0 |         0005:14:00.0 | 0%                  0 |
+|  0%   28C         82 W/ 450 W |     0 MiB/ 39761 MiB | FULL          Default |
++-------------------------------+----------------------+-----------------------+
+| 6     /   MLU590-M9C   v1.5.0 |         0007:0F:00.0 | 0%                  0 |
+|  0%   31C         80 W/ 450 W |     0 MiB/ 39761 MiB | FULL          Default |
++-------------------------------+----------------------+-----------------------+
+| 7     /   MLU590-M9C   v1.5.0 |         0007:14:00.0 | 0%                  0 |
+|  0%   29C         80 W/ 450 W |     0 MiB/ 39761 MiB | FULL          Default |
++-------------------------------+----------------------+-----------------------+
+
++------------------------------------------------------------------------------+
+| Processes:                                                                   |
+|  Card  MI  PID     Command Line                             MLU Memory Usage |
+|==============================================================================|
+|  No running processes found                                                  |
++------------------------------------------------------------------------------+
+
+[info]
+================CNMON v5.10.35================
+Card 0
+    Product Name                   : MLU590-M9C 
+    SN                             : 8003042415300156 
+    Motherboard SN                 : 8010002416300002 
+    UUID                           : 56013015-2404-0380-0000-000000000000 
+    Vendor                         : Cambricon 
+    Firmware                       : v1.5.0 
+    Driver                         : v5.10.35 
+    Compute Mode                   : Default 
+    Mode                           : FULL 
+    Health State                   :  
+        Device                     : Good 
+        Driver                     : Running 
+    Utilization                    :  
+        Image Codec 0              : 0 % 
+        Image Codec 1              : 0 % 
+        Image Codec 2              : 0 % 
+        Image Codec 3              : 0 % 
+        Image Codec 4              : 0 % 
+        Image Codec 5              : 0 % 
+        Video Decoder 0            : 0 % 
+        Video Decoder 1            : 0 % 
+        Video Decoder 2            : 0 % 
+        Video Decoder 3            : 0 % 
+        Video Decoder 4            : 0 % 
+        Video Decoder 5            : 0 % 
+        MLU Average                : 0 %
+        MLU 0-3                    : 0 % 0 % 0 % 0 % 
+        MLU 4-7                    : 0 % 0 % 0 % 0 % 
+        MLU 8-11                   : 0 % 0 % 0 % 0 % 
+        MLU 12-15                  : 0 % 0 % 0 % 0 % 
+        MLU 16-19                  : 0 % 0 % 0 % 0 % 
+        MLU 20-23                  : 0 % 0 % 0 % 0 % 
+        MLU 24-27                  : 0 % 0 % 0 % 0 % 
+        MLU 28-31                  : 0 % 0 % 0 % 0 % 
+        MLU 32-35                  : 0 % 0 % 0 % 0 % 
+        MLU 36-39                  : 0 % 0 % 0 % 0 % 
+        idle                       : 40 
+        busy                       : 0 
+        Tiny Core 0                : 0 % 
+        Tiny Core 1                : 0 % 
+        Tiny Core 2                : 0 % 
+        Tiny Core 3                : 0 % 
+        Tiny Core 4                : 0 % 
+        Tiny Core 5                : 0 % 
+        Tiny Core 6                : 0 % 
+        DEVICE CPU Chip            : 50 %
+        DEVICE CPU Core 0          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 1          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 2          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 3          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 4          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 5          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        CPU Sampling Interval      : 100 ms
+    Codec Turbo                    : N/A 
+    Fan Speed                      : 0 %
+    Chassis Fan Speed              :  
+        Chassis Fan 0              : 4560 rpm
+        Chassis Fan 1              : 4560 rpm
+        Chassis Fan 2              : 4560 rpm
+        Chassis Fan 3              : 4560 rpm
+        Chassis Fan 4              : 4560 rpm
+        Chassis Fan 5              : 4560 rpm
+        Chassis Fan 6              : 4560 rpm
+        Chassis Fan 7              : 4480 rpm
+        Chassis Fan 8              : 4480 rpm
+        Chassis Fan 9              : 4560 rpm
+        Chassis Fan 10             : 4560 rpm
+        Chassis Fan 11             : 4560 rpm
+        Chassis Fan 12             : 4560 rpm
+        Chassis Fan 13             : 4480 rpm
+        Chassis Fan 14             : 4640 rpm
+        Chassis Fan 15             : 4640 rpm
+        Chassis Fan 16             : 4560 rpm
+        Chassis Fan 17             : 4560 rpm
+        Chassis Fan 18             : 4640 rpm
+        Chassis Fan 19             : 4640 rpm
+        Chassis Fan 20             : 32200 rpm
+        Chassis Fan 21             : 29400 rpm
+        Chassis Fan 22             : 32400 rpm
+        Chassis Fan 23             : 30200 rpm
+        Chassis Fan 24             : 29600 rpm
+        Chassis Fan 25             : 30800 rpm
+        Chassis Fan 26             : 29800 rpm
+        Chassis Fan 27             : 31400 rpm
+    Performance Throttle Reason    :  
+        TDP                        : Not Active 
+        Power Setting              : Not Active 
+        Clock Setting              : Active 
+        Frequency Locked           : Not Active 
+        Power Brake                : Not Active 
+        Thermal Slowdown           : Not Active 
+    Temperature                    :  
+        Board                      : 33 C
+        Chip                       : 31 C
+        Memory                     : 49 C
+    Over Temperature               :  
+        PowerOff Counter           : 0 
+        PowerOff Temp              : N/A 
+        UnderClock Counter         : 0 
+        UnderClock Temp            : N/A 
+    Frequency                      :  
+        IPU                        : 1200 MHz
+        Default                    : 1600 MHz
+        Adjustment range           : 600-1600 MHz
+    Physical Memory Usage          :  
+        Total                      : 39761 MiB
+        Used                       : 0 MiB
+        Free                       : 39761 MiB
+    Channel Memory Usage           :  
+        Channel 0                  : 0 MiB
+    DDR Data Widths                : 5120 Bit
+    DDR BandWidth                  : 2048000 MB/s
+    DDR Transfer Rate              : 3200 Mbps
+    Virtual Memory Usage           :  
+        Total                      : 1048576 MiB
+        Used                       : 10240 MiB
+        Free                       : 1038336 MiB
+    Device System Memory Usage     :  
+        Total                      : 624708 KB
+        Used                       : 200588 KB
+        Free                       : 424120 KB
+    Fast Alloc Memory              :  
+        Total                      : 0 KB
+        Used                       : 0 KB
+        Free                       : 0 KB
+    Power                          :  
+        Usage                      : 80 W
+        Cap                        : 450 W
+        Machine                    : 1320 W
+        Thermal Design Power       : 450 W
+        Max Power Cap              : 450.00 W
+        Min Power Cap              : 225.00 W
+    Initialized                    : On 
+    DDR ECC Err Count              : 0 
+        Corrected Err              : 0 
+            One Bit Err            : 0 
+            Mul One Bit Err        : 0 
+        Uncorrected Err            : 0 
+            Mul Bits Err           : 0 
+            Mul Mul Bits Err       : 0 
+    Parity Err Count               : 0 
+    SRAM ECC Err Count             : 0 
+    CRC Err Count                  : N/A 
+    PCI                            :  
+        Vendor ID                  : 0xcabc  
+        Device ID                  : 0x590  
+        Sub-Vendor ID              : 0xcabc  
+        Sub-System ID              : 0x8003  
+        Domain ID                  : 0000  
+        Bus num                    : 0f  
+        Device                     : 00  
+        Function                   : 0  
+        Slot ID                    : 5 
+        Physical Slot              : Unknown  
+        Max Speed                  : 32 GT/s 
+        Max Width                  : x16 
+        Current Speed              : 16 GT/s 
+        Current Width              : x16 
+        Switch Link Speed          : Unknown 
+        NUMA node id               : 0 
+        PCIe Replay Counter        : 0 
+    Chassis                        :  
+        Part number                : MLU-X2000 
+        Vendor name                : Cambricon 
+        Product date               : 2024-05-07 
+        SN                         : 8015022418300000 
+        BMC IP                     : 12.4.13.6 
+    PSU 0                          :  
+        SN                         : DTHTCQ23090CB 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 1                          :  
+        SN                         : DTHTCQ23090CK 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 2                          :  
+        SN                         : DTHTCQ23090BA 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 3                          :  
+        SN                         : DTHTCQ23090BN 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 4                          :  
+        SN                         : DTHTCQ23090A9 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 5                          :  
+        SN                         : DTHTCQ23090CH 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    NVME SSD 0                     :  
+        SN                         : RS5U10A23B00L54S 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 1                     :  
+        SN                         : RS5U10A23B00L2Z2 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 2                     :  
+        SN                         : RS5U10A23B00L361 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 3                     :  
+        SN                         : RS5U10A23B00L36G 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 4                     :  
+        SN                         : RS5U10A23B00KN29 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 5                     :  
+        SN                         : RS5U10A23B00L5AZ 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 6                     :  
+        SN                         : RS5U10A23B00L0GC 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 7                     :  
+        SN                         : RS5U10A23B00KZME 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    InfiniBand 0                   :  
+        SN                         : MT2247J08818 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 1                   :  
+        SN                         : MT2247J09308 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 2                   :  
+        SN                         : MT2247J09210 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 3                   :  
+        SN                         : MT2247J09023 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    Retired Pages                  :  
+        Page Retirement            : On 
+        Single Bit ECC             : 0 
+        Double Bit ECC             : 0 
+        is Pending                 : No 
+        is Failed                  : No 
+    Row-Remapping                  :  
+        Correctable Rows           : 0 
+        Uncorrectable Rows         : 0 
+        Pending Rows               : 0 
+        Failed Rows                : 0 
+    Device Config                  :  
+        WatchDog Timer             : 30 s
+        Fast Alloc                 : 1 
+        Compress Memory            : N/A 
+        Liner Memory               : 2 
+        IPU LLC Data Allocated     : 0 
+        Pinned NUMA node           : 0 
+Card 1
+    Product Name                   : MLU590-M9C 
+    SN                             : 8003042415300019 
+    Motherboard SN                 : 8010002416300002 
+    UUID                           : 19003015-2404-0380-0000-000000000000 
+    Vendor                         : Cambricon 
+    Firmware                       : v1.5.0 
+    Driver                         : v5.10.35 
+    Compute Mode                   : Default 
+    Mode                           : FULL 
+    Health State                   :  
+        Device                     : Good 
+        Driver                     : Running 
+    Utilization                    :  
+        Image Codec 0              : 0 % 
+        Image Codec 1              : 0 % 
+        Image Codec 2              : 0 % 
+        Image Codec 3              : 0 % 
+        Image Codec 4              : 0 % 
+        Image Codec 5              : 0 % 
+        Video Decoder 0            : 0 % 
+        Video Decoder 1            : 0 % 
+        Video Decoder 2            : 0 % 
+        Video Decoder 3            : 0 % 
+        Video Decoder 4            : 0 % 
+        Video Decoder 5            : 0 % 
+        MLU Average                : 0 %
+        MLU 0-3                    : 0 % 0 % 0 % 0 % 
+        MLU 4-7                    : 0 % 0 % 0 % 0 % 
+        MLU 8-11                   : 0 % 0 % 0 % 0 % 
+        MLU 12-15                  : 0 % 0 % 0 % 0 % 
+        MLU 16-19                  : 0 % 0 % 0 % 0 % 
+        MLU 20-23                  : 0 % 0 % 0 % 0 % 
+        MLU 24-27                  : 0 % 0 % 0 % 0 % 
+        MLU 28-31                  : 0 % 0 % 0 % 0 % 
+        MLU 32-35                  : 0 % 0 % 0 % 0 % 
+        MLU 36-39                  : 0 % 0 % 0 % 0 % 
+        idle                       : 40 
+        busy                       : 0 
+        Tiny Core 0                : 0 % 
+        Tiny Core 1                : 0 % 
+        Tiny Core 2                : 0 % 
+        Tiny Core 3                : 0 % 
+        Tiny Core 4                : 0 % 
+        Tiny Core 5                : 0 % 
+        Tiny Core 6                : 0 % 
+        DEVICE CPU Chip            : 50 %
+        DEVICE CPU Core 0          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 1          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 2          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 3          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 4          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 5          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        CPU Sampling Interval      : 100 ms
+    Codec Turbo                    : N/A 
+    Fan Speed                      : 0 %
+    Chassis Fan Speed              :  
+        Chassis Fan 0              : 4560 rpm
+        Chassis Fan 1              : 4560 rpm
+        Chassis Fan 2              : 4560 rpm
+        Chassis Fan 3              : 4560 rpm
+        Chassis Fan 4              : 4560 rpm
+        Chassis Fan 5              : 4560 rpm
+        Chassis Fan 6              : 4560 rpm
+        Chassis Fan 7              : 4480 rpm
+        Chassis Fan 8              : 4560 rpm
+        Chassis Fan 9              : 4560 rpm
+        Chassis Fan 10             : 4560 rpm
+        Chassis Fan 11             : 4480 rpm
+        Chassis Fan 12             : 4560 rpm
+        Chassis Fan 13             : 4480 rpm
+        Chassis Fan 14             : 4640 rpm
+        Chassis Fan 15             : 4560 rpm
+        Chassis Fan 16             : 4560 rpm
+        Chassis Fan 17             : 4560 rpm
+        Chassis Fan 18             : 4640 rpm
+        Chassis Fan 19             : 4640 rpm
+        Chassis Fan 20             : 32200 rpm
+        Chassis Fan 21             : 29400 rpm
+        Chassis Fan 22             : 32400 rpm
+        Chassis Fan 23             : 30200 rpm
+        Chassis Fan 24             : 29400 rpm
+        Chassis Fan 25             : 31200 rpm
+        Chassis Fan 26             : 29800 rpm
+        Chassis Fan 27             : 31400 rpm
+    Performance Throttle Reason    :  
+        TDP                        : Not Active 
+        Power Setting              : Not Active 
+        Clock Setting              : Active 
+        Frequency Locked           : Not Active 
+        Power Brake                : Not Active 
+        Thermal Slowdown           : Not Active 
+    Temperature                    :  
+        Board                      : 28 C
+        Chip                       : 28 C
+        Memory                     : 45 C
+    Over Temperature               :  
+        PowerOff Counter           : 0 
+        PowerOff Temp              : N/A 
+        UnderClock Counter         : 0 
+        UnderClock Temp            : N/A 
+    Frequency                      :  
+        IPU                        : 1200 MHz
+        Default                    : 1600 MHz
+        Adjustment range           : 600-1600 MHz
+    Physical Memory Usage          :  
+        Total                      : 39761 MiB
+        Used                       : 0 MiB
+        Free                       : 39761 MiB
+    Channel Memory Usage           :  
+        Channel 0                  : 0 MiB
+    DDR Data Widths                : 5120 Bit
+    DDR BandWidth                  : 2048000 MB/s
+    DDR Transfer Rate              : 3200 Mbps
+    Virtual Memory Usage           :  
+        Total                      : 1048576 MiB
+        Used                       : 10240 MiB
+        Free                       : 1038336 MiB
+    Device System Memory Usage     :  
+        Total                      : 624708 KB
+        Used                       : 201124 KB
+        Free                       : 423584 KB
+    Fast Alloc Memory              :  
+        Total                      : 0 KB
+        Used                       : 0 KB
+        Free                       : 0 KB
+    Power                          :  
+        Usage                      : 81 W
+        Cap                        : 450 W
+        Machine                    : 1320 W
+        Thermal Design Power       : 450 W
+        Max Power Cap              : 450.00 W
+        Min Power Cap              : 225.00 W
+    Initialized                    : On 
+    DDR ECC Err Count              : 0 
+        Corrected Err              : 0 
+            One Bit Err            : 0 
+            Mul One Bit Err        : 0 
+        Uncorrected Err            : 0 
+            Mul Bits Err           : 0 
+            Mul Mul Bits Err       : 0 
+    Parity Err Count               : 0 
+    SRAM ECC Err Count             : 0 
+    CRC Err Count                  : N/A 
+    PCI                            :  
+        Vendor ID                  : 0xcabc  
+        Device ID                  : 0x590  
+        Sub-Vendor ID              : 0xcabc  
+        Sub-System ID              : 0x8003  
+        Domain ID                  : 0000  
+        Bus num                    : 14  
+        Device                     : 00  
+        Function                   : 0  
+        Slot ID                    : 4 
+        Physical Slot              : Unknown  
+        Max Speed                  : 32 GT/s 
+        Max Width                  : x16 
+        Current Speed              : 16 GT/s 
+        Current Width              : x16 
+        Switch Link Speed          : Unknown 
+        NUMA node id               : 0 
+        PCIe Replay Counter        : 0 
+    Chassis                        :  
+        Part number                : MLU-X2000 
+        Vendor name                : Cambricon 
+        Product date               : 2024-05-07 
+        SN                         : 8015022418300000 
+        BMC IP                     : 12.4.13.6 
+    PSU 0                          :  
+        SN                         : DTHTCQ23090CB 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 1                          :  
+        SN                         : DTHTCQ23090CK 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 2                          :  
+        SN                         : DTHTCQ23090BA 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 3                          :  
+        SN                         : DTHTCQ23090BN 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 4                          :  
+        SN                         : DTHTCQ23090A9 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 5                          :  
+        SN                         : DTHTCQ23090CH 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    NVME SSD 0                     :  
+        SN                         : RS5U10A23B00L54S 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 1                     :  
+        SN                         : RS5U10A23B00L2Z2 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 2                     :  
+        SN                         : RS5U10A23B00L361 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 3                     :  
+        SN                         : RS5U10A23B00L36G 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 4                     :  
+        SN                         : RS5U10A23B00KN29 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 5                     :  
+        SN                         : RS5U10A23B00L5AZ 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 6                     :  
+        SN                         : RS5U10A23B00L0GC 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 7                     :  
+        SN                         : RS5U10A23B00KZME 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    InfiniBand 0                   :  
+        SN                         : MT2247J08818 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 1                   :  
+        SN                         : MT2247J09308 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 2                   :  
+        SN                         : MT2247J09210 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 3                   :  
+        SN                         : MT2247J09023 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    Retired Pages                  :  
+        Page Retirement            : On 
+        Single Bit ECC             : 0 
+        Double Bit ECC             : 0 
+        is Pending                 : No 
+        is Failed                  : No 
+    Row-Remapping                  :  
+        Correctable Rows           : 0 
+        Uncorrectable Rows         : 0 
+        Pending Rows               : 0 
+        Failed Rows                : 0 
+    Device Config                  :  
+        WatchDog Timer             : 30 s
+        Fast Alloc                 : 1 
+        Compress Memory            : N/A 
+        Liner Memory               : 2 
+        IPU LLC Data Allocated     : 0 
+        Pinned NUMA node           : 0 
+Card 2
+    Product Name                   : MLU590-M9C 
+    SN                             : 8003042415300189 
+    Motherboard SN                 : 8010002416300002 
+    UUID                           : 89013015-2404-0380-0000-000000000000 
+    Vendor                         : Cambricon 
+    Firmware                       : v1.5.0 
+    Driver                         : v5.10.35 
+    Compute Mode                   : Default 
+    Mode                           : FULL 
+    Health State                   :  
+        Device                     : Good 
+        Driver                     : Running 
+    Utilization                    :  
+        Image Codec 0              : 0 % 
+        Image Codec 1              : 0 % 
+        Image Codec 2              : 0 % 
+        Image Codec 3              : 0 % 
+        Image Codec 4              : 0 % 
+        Image Codec 5              : 0 % 
+        Video Decoder 0            : 0 % 
+        Video Decoder 1            : 0 % 
+        Video Decoder 2            : 0 % 
+        Video Decoder 3            : 0 % 
+        Video Decoder 4            : 0 % 
+        Video Decoder 5            : 0 % 
+        MLU Average                : 0 %
+        MLU 0-3                    : 0 % 0 % 0 % 0 % 
+        MLU 4-7                    : 0 % 0 % 0 % 0 % 
+        MLU 8-11                   : 0 % 0 % 0 % 0 % 
+        MLU 12-15                  : 0 % 0 % 0 % 0 % 
+        MLU 16-19                  : 0 % 0 % 0 % 0 % 
+        MLU 20-23                  : 0 % 0 % 0 % 0 % 
+        MLU 24-27                  : 0 % 0 % 0 % 0 % 
+        MLU 28-31                  : 0 % 0 % 0 % 0 % 
+        MLU 32-35                  : 0 % 0 % 0 % 0 % 
+        MLU 36-39                  : 0 % 0 % 0 % 0 % 
+        idle                       : 40 
+        busy                       : 0 
+        Tiny Core 0                : 0 % 
+        Tiny Core 1                : 0 % 
+        Tiny Core 2                : 0 % 
+        Tiny Core 3                : 0 % 
+        Tiny Core 4                : 0 % 
+        Tiny Core 5                : 0 % 
+        Tiny Core 6                : 0 % 
+        DEVICE CPU Chip            : 50 %
+        DEVICE CPU Core 0          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 1          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 2          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 3          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 4          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 5          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        CPU Sampling Interval      : 100 ms
+    Codec Turbo                    : N/A 
+    Fan Speed                      : 0 %
+    Chassis Fan Speed              :  
+        Chassis Fan 0              : 4560 rpm
+        Chassis Fan 1              : 4560 rpm
+        Chassis Fan 2              : 4560 rpm
+        Chassis Fan 3              : 4480 rpm
+        Chassis Fan 4              : 4560 rpm
+        Chassis Fan 5              : 4560 rpm
+        Chassis Fan 6              : 4560 rpm
+        Chassis Fan 7              : 4480 rpm
+        Chassis Fan 8              : 4480 rpm
+        Chassis Fan 9              : 4560 rpm
+        Chassis Fan 10             : 4560 rpm
+        Chassis Fan 11             : 4560 rpm
+        Chassis Fan 12             : 4560 rpm
+        Chassis Fan 13             : 4480 rpm
+        Chassis Fan 14             : 4640 rpm
+        Chassis Fan 15             : 4640 rpm
+        Chassis Fan 16             : 4560 rpm
+        Chassis Fan 17             : 4560 rpm
+        Chassis Fan 18             : 4640 rpm
+        Chassis Fan 19             : 4640 rpm
+        Chassis Fan 20             : 32200 rpm
+        Chassis Fan 21             : 29400 rpm
+        Chassis Fan 22             : 32400 rpm
+        Chassis Fan 23             : 30200 rpm
+        Chassis Fan 24             : 29600 rpm
+        Chassis Fan 25             : 30800 rpm
+        Chassis Fan 26             : 29800 rpm
+        Chassis Fan 27             : 31400 rpm
+    Performance Throttle Reason    :  
+        TDP                        : Not Active 
+        Power Setting              : Not Active 
+        Clock Setting              : Active 
+        Frequency Locked           : Not Active 
+        Power Brake                : Not Active 
+        Thermal Slowdown           : Not Active 
+    Temperature                    :  
+        Board                      : 33 C
+        Chip                       : 31 C
+        Memory                     : 46 C
+    Over Temperature               :  
+        PowerOff Counter           : 0 
+        PowerOff Temp              : N/A 
+        UnderClock Counter         : 0 
+        UnderClock Temp            : N/A 
+    Frequency                      :  
+        IPU                        : 1200 MHz
+        Default                    : 1600 MHz
+        Adjustment range           : 600-1600 MHz
+    Physical Memory Usage          :  
+        Total                      : 39761 MiB
+        Used                       : 0 MiB
+        Free                       : 39761 MiB
+    Channel Memory Usage           :  
+        Channel 0                  : 0 MiB
+    DDR Data Widths                : 5120 Bit
+    DDR BandWidth                  : 2048000 MB/s
+    DDR Transfer Rate              : 3200 Mbps
+    Virtual Memory Usage           :  
+        Total                      : 1048576 MiB
+        Used                       : 10240 MiB
+        Free                       : 1038336 MiB
+    Device System Memory Usage     :  
+        Total                      : 624708 KB
+        Used                       : 202704 KB
+        Free                       : 422004 KB
+    Fast Alloc Memory              :  
+        Total                      : 0 KB
+        Used                       : 0 KB
+        Free                       : 0 KB
+    Power                          :  
+        Usage                      : 80 W
+        Cap                        : 450 W
+        Machine                    : 1320 W
+        Thermal Design Power       : 450 W
+        Max Power Cap              : 450.00 W
+        Min Power Cap              : 225.00 W
+    Initialized                    : On 
+    DDR ECC Err Count              : 0 
+        Corrected Err              : 0 
+            One Bit Err            : 0 
+            Mul One Bit Err        : 0 
+        Uncorrected Err            : 0 
+            Mul Bits Err           : 0 
+            Mul Mul Bits Err       : 0 
+    Parity Err Count               : 0 
+    SRAM ECC Err Count             : 0 
+    CRC Err Count                  : N/A 
+    PCI                            :  
+        Vendor ID                  : 0xcabc  
+        Device ID                  : 0x590  
+        Sub-Vendor ID              : 0xcabc  
+        Sub-System ID              : 0x8003  
+        Domain ID                  : 0002  
+        Bus num                    : 0f  
+        Device                     : 00  
+        Function                   : 0  
+        Slot ID                    : 6 
+        Physical Slot              : Unknown  
+        Max Speed                  : 32 GT/s 
+        Max Width                  : x16 
+        Current Speed              : 16 GT/s 
+        Current Width              : x16 
+        Switch Link Speed          : Unknown 
+        NUMA node id               : 2 
+        PCIe Replay Counter        : 0 
+    Chassis                        :  
+        Part number                : MLU-X2000 
+        Vendor name                : Cambricon 
+        Product date               : 2024-05-07 
+        SN                         : 8015022418300000 
+        BMC IP                     : 12.4.13.6 
+    PSU 0                          :  
+        SN                         : DTHTCQ23090CB 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 1                          :  
+        SN                         : DTHTCQ23090CK 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 2                          :  
+        SN                         : DTHTCQ23090BA 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 3                          :  
+        SN                         : DTHTCQ23090BN 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 4                          :  
+        SN                         : DTHTCQ23090A9 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 5                          :  
+        SN                         : DTHTCQ23090CH 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    NVME SSD 0                     :  
+        SN                         : RS5U10A23B00L54S 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 1                     :  
+        SN                         : RS5U10A23B00L2Z2 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 2                     :  
+        SN                         : RS5U10A23B00L361 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 3                     :  
+        SN                         : RS5U10A23B00L36G 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 4                     :  
+        SN                         : RS5U10A23B00KN29 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 5                     :  
+        SN                         : RS5U10A23B00L5AZ 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 6                     :  
+        SN                         : RS5U10A23B00L0GC 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 7                     :  
+        SN                         : RS5U10A23B00KZME 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    InfiniBand 0                   :  
+        SN                         : MT2247J08818 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 1                   :  
+        SN                         : MT2247J09308 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 2                   :  
+        SN                         : MT2247J09210 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 3                   :  
+        SN                         : MT2247J09023 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    Retired Pages                  :  
+        Page Retirement            : On 
+        Single Bit ECC             : 0 
+        Double Bit ECC             : 0 
+        is Pending                 : No 
+        is Failed                  : No 
+    Row-Remapping                  :  
+        Correctable Rows           : 0 
+        Uncorrectable Rows         : 0 
+        Pending Rows               : 0 
+        Failed Rows                : 0 
+    Device Config                  :  
+        WatchDog Timer             : 30 s
+        Fast Alloc                 : 1 
+        Compress Memory            : N/A 
+        Liner Memory               : 2 
+        IPU LLC Data Allocated     : 0 
+        Pinned NUMA node           : 0 
+Card 3
+    Product Name                   : MLU590-M9C 
+    SN                             : 8003042415300198 
+    Motherboard SN                 : 8010002416300002 
+    UUID                           : 98013015-2404-0380-0000-000000000000 
+    Vendor                         : Cambricon 
+    Firmware                       : v1.5.0 
+    Driver                         : v5.10.35 
+    Compute Mode                   : Default 
+    Mode                           : FULL 
+    Health State                   :  
+        Device                     : Good 
+        Driver                     : Running 
+    Utilization                    :  
+        Image Codec 0              : 0 % 
+        Image Codec 1              : 0 % 
+        Image Codec 2              : 0 % 
+        Image Codec 3              : 0 % 
+        Image Codec 4              : 0 % 
+        Image Codec 5              : 0 % 
+        Video Decoder 0            : 0 % 
+        Video Decoder 1            : 0 % 
+        Video Decoder 2            : 0 % 
+        Video Decoder 3            : 0 % 
+        Video Decoder 4            : 0 % 
+        Video Decoder 5            : 0 % 
+        MLU Average                : 0 %
+        MLU 0-3                    : 0 % 0 % 0 % 0 % 
+        MLU 4-7                    : 0 % 0 % 0 % 0 % 
+        MLU 8-11                   : 0 % 0 % 0 % 0 % 
+        MLU 12-15                  : 0 % 0 % 0 % 0 % 
+        MLU 16-19                  : 0 % 0 % 0 % 0 % 
+        MLU 20-23                  : 0 % 0 % 0 % 0 % 
+        MLU 24-27                  : 0 % 0 % 0 % 0 % 
+        MLU 28-31                  : 0 % 0 % 0 % 0 % 
+        MLU 32-35                  : 0 % 0 % 0 % 0 % 
+        MLU 36-39                  : 0 % 0 % 0 % 0 % 
+        idle                       : 40 
+        busy                       : 0 
+        Tiny Core 0                : 0 % 
+        Tiny Core 1                : 0 % 
+        Tiny Core 2                : 0 % 
+        Tiny Core 3                : 0 % 
+        Tiny Core 4                : 0 % 
+        Tiny Core 5                : 0 % 
+        Tiny Core 6                : 0 % 
+        DEVICE CPU Chip            : 50 %
+        DEVICE CPU Core 0          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 1          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 2          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 3          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 4          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 5          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        CPU Sampling Interval      : 100 ms
+    Codec Turbo                    : N/A 
+    Fan Speed                      : 0 %
+    Chassis Fan Speed              :  
+        Chassis Fan 0              : 4560 rpm
+        Chassis Fan 1              : 4560 rpm
+        Chassis Fan 2              : 4560 rpm
+        Chassis Fan 3              : 4560 rpm
+        Chassis Fan 4              : 4560 rpm
+        Chassis Fan 5              : 4560 rpm
+        Chassis Fan 6              : 4560 rpm
+        Chassis Fan 7              : 4480 rpm
+        Chassis Fan 8              : 4480 rpm
+        Chassis Fan 9              : 4560 rpm
+        Chassis Fan 10             : 4560 rpm
+        Chassis Fan 11             : 4560 rpm
+        Chassis Fan 12             : 4560 rpm
+        Chassis Fan 13             : 4480 rpm
+        Chassis Fan 14             : 4640 rpm
+        Chassis Fan 15             : 4640 rpm
+        Chassis Fan 16             : 4560 rpm
+        Chassis Fan 17             : 4560 rpm
+        Chassis Fan 18             : 4640 rpm
+        Chassis Fan 19             : 4640 rpm
+        Chassis Fan 20             : 32200 rpm
+        Chassis Fan 21             : 29400 rpm
+        Chassis Fan 22             : 32400 rpm
+        Chassis Fan 23             : 30200 rpm
+        Chassis Fan 24             : 29600 rpm
+        Chassis Fan 25             : 30800 rpm
+        Chassis Fan 26             : 29800 rpm
+        Chassis Fan 27             : 31400 rpm
+    Performance Throttle Reason    :  
+        TDP                        : Not Active 
+        Power Setting              : Not Active 
+        Clock Setting              : Active 
+        Frequency Locked           : Not Active 
+        Power Brake                : Not Active 
+        Thermal Slowdown           : Not Active 
+    Temperature                    :  
+        Board                      : 28 C
+        Chip                       : 27 C
+        Memory                     : 43 C
+    Over Temperature               :  
+        PowerOff Counter           : 0 
+        PowerOff Temp              : N/A 
+        UnderClock Counter         : 0 
+        UnderClock Temp            : N/A 
+    Frequency                      :  
+        IPU                        : 1200 MHz
+        Default                    : 1600 MHz
+        Adjustment range           : 600-1600 MHz
+    Physical Memory Usage          :  
+        Total                      : 39761 MiB
+        Used                       : 0 MiB
+        Free                       : 39761 MiB
+    Channel Memory Usage           :  
+        Channel 0                  : 0 MiB
+    DDR Data Widths                : 5120 Bit
+    DDR BandWidth                  : 2048000 MB/s
+    DDR Transfer Rate              : 3200 Mbps
+    Virtual Memory Usage           :  
+        Total                      : 1048576 MiB
+        Used                       : 10240 MiB
+        Free                       : 1038336 MiB
+    Device System Memory Usage     :  
+        Total                      : 624708 KB
+        Used                       : 200064 KB
+        Free                       : 424644 KB
+    Fast Alloc Memory              :  
+        Total                      : 0 KB
+        Used                       : 0 KB
+        Free                       : 0 KB
+    Power                          :  
+        Usage                      : 78 W
+        Cap                        : 450 W
+        Machine                    : 1320 W
+        Thermal Design Power       : 450 W
+        Max Power Cap              : 450.00 W
+        Min Power Cap              : 225.00 W
+    Initialized                    : On 
+    DDR ECC Err Count              : 0 
+        Corrected Err              : 0 
+            One Bit Err            : 0 
+            Mul One Bit Err        : 0 
+        Uncorrected Err            : 0 
+            Mul Bits Err           : 0 
+            Mul Mul Bits Err       : 0 
+    Parity Err Count               : 0 
+    SRAM ECC Err Count             : 0 
+    CRC Err Count                  : N/A 
+    PCI                            :  
+        Vendor ID                  : 0xcabc  
+        Device ID                  : 0x590  
+        Sub-Vendor ID              : 0xcabc  
+        Sub-System ID              : 0x8003  
+        Domain ID                  : 0002  
+        Bus num                    : 14  
+        Device                     : 00  
+        Function                   : 0  
+        Slot ID                    : 7 
+        Physical Slot              : Unknown  
+        Max Speed                  : 32 GT/s 
+        Max Width                  : x16 
+        Current Speed              : 16 GT/s 
+        Current Width              : x16 
+        Switch Link Speed          : Unknown 
+        NUMA node id               : 2 
+        PCIe Replay Counter        : 0 
+    Chassis                        :  
+        Part number                : MLU-X2000 
+        Vendor name                : Cambricon 
+        Product date               : 2024-05-07 
+        SN                         : 8015022418300000 
+        BMC IP                     : 12.4.13.6 
+    PSU 0                          :  
+        SN                         : DTHTCQ23090CB 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 1                          :  
+        SN                         : DTHTCQ23090CK 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 2                          :  
+        SN                         : DTHTCQ23090BA 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 3                          :  
+        SN                         : DTHTCQ23090BN 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 4                          :  
+        SN                         : DTHTCQ23090A9 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 5                          :  
+        SN                         : DTHTCQ23090CH 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    NVME SSD 0                     :  
+        SN                         : RS5U10A23B00L54S 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 1                     :  
+        SN                         : RS5U10A23B00L2Z2 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 2                     :  
+        SN                         : RS5U10A23B00L361 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 3                     :  
+        SN                         : RS5U10A23B00L36G 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 4                     :  
+        SN                         : RS5U10A23B00KN29 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 5                     :  
+        SN                         : RS5U10A23B00L5AZ 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 6                     :  
+        SN                         : RS5U10A23B00L0GC 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 7                     :  
+        SN                         : RS5U10A23B00KZME 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    InfiniBand 0                   :  
+        SN                         : MT2247J08818 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 1                   :  
+        SN                         : MT2247J09308 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 2                   :  
+        SN                         : MT2247J09210 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 3                   :  
+        SN                         : MT2247J09023 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    Retired Pages                  :  
+        Page Retirement            : On 
+        Single Bit ECC             : 0 
+        Double Bit ECC             : 0 
+        is Pending                 : No 
+        is Failed                  : No 
+    Row-Remapping                  :  
+        Correctable Rows           : 0 
+        Uncorrectable Rows         : 0 
+        Pending Rows               : 0 
+        Failed Rows                : 0 
+    Device Config                  :  
+        WatchDog Timer             : 30 s
+        Fast Alloc                 : 1 
+        Compress Memory            : N/A 
+        Liner Memory               : 2 
+        IPU LLC Data Allocated     : 0 
+        Pinned NUMA node           : 0 
+Card 4
+    Product Name                   : MLU590-M9C 
+    SN                             : 8003042415300149 
+    Motherboard SN                 : 8010002416300002 
+    UUID                           : 49013015-2404-0380-0000-000000000000 
+    Vendor                         : Cambricon 
+    Firmware                       : v1.5.0 
+    Driver                         : v5.10.35 
+    Compute Mode                   : Default 
+    Mode                           : FULL 
+    Health State                   :  
+        Device                     : Good 
+        Driver                     : Running 
+    Utilization                    :  
+        Image Codec 0              : 0 % 
+        Image Codec 1              : 0 % 
+        Image Codec 2              : 0 % 
+        Image Codec 3              : 0 % 
+        Image Codec 4              : 0 % 
+        Image Codec 5              : 0 % 
+        Video Decoder 0            : 0 % 
+        Video Decoder 1            : 0 % 
+        Video Decoder 2            : 0 % 
+        Video Decoder 3            : 0 % 
+        Video Decoder 4            : 0 % 
+        Video Decoder 5            : 0 % 
+        MLU Average                : 0 %
+        MLU 0-3                    : 0 % 0 % 0 % 0 % 
+        MLU 4-7                    : 0 % 0 % 0 % 0 % 
+        MLU 8-11                   : 0 % 0 % 0 % 0 % 
+        MLU 12-15                  : 0 % 0 % 0 % 0 % 
+        MLU 16-19                  : 0 % 0 % 0 % 0 % 
+        MLU 20-23                  : 0 % 0 % 0 % 0 % 
+        MLU 24-27                  : 0 % 0 % 0 % 0 % 
+        MLU 28-31                  : 0 % 0 % 0 % 0 % 
+        MLU 32-35                  : 0 % 0 % 0 % 0 % 
+        MLU 36-39                  : 0 % 0 % 0 % 0 % 
+        idle                       : 40 
+        busy                       : 0 
+        Tiny Core 0                : 0 % 
+        Tiny Core 1                : 0 % 
+        Tiny Core 2                : 0 % 
+        Tiny Core 3                : 0 % 
+        Tiny Core 4                : 0 % 
+        Tiny Core 5                : 0 % 
+        Tiny Core 6                : 0 % 
+        DEVICE CPU Chip            : 50 %
+        DEVICE CPU Core 0          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 1          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 2          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 3          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 4          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 5          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        CPU Sampling Interval      : 100 ms
+    Codec Turbo                    : N/A 
+    Fan Speed                      : 0 %
+    Chassis Fan Speed              :  
+        Chassis Fan 0              : 4560 rpm
+        Chassis Fan 1              : 4560 rpm
+        Chassis Fan 2              : 4560 rpm
+        Chassis Fan 3              : 4560 rpm
+        Chassis Fan 4              : 4560 rpm
+        Chassis Fan 5              : 4560 rpm
+        Chassis Fan 6              : 4560 rpm
+        Chassis Fan 7              : 4480 rpm
+        Chassis Fan 8              : 4480 rpm
+        Chassis Fan 9              : 4560 rpm
+        Chassis Fan 10             : 4560 rpm
+        Chassis Fan 11             : 4560 rpm
+        Chassis Fan 12             : 4560 rpm
+        Chassis Fan 13             : 4480 rpm
+        Chassis Fan 14             : 4640 rpm
+        Chassis Fan 15             : 4640 rpm
+        Chassis Fan 16             : 4560 rpm
+        Chassis Fan 17             : 4560 rpm
+        Chassis Fan 18             : 4640 rpm
+        Chassis Fan 19             : 4640 rpm
+        Chassis Fan 20             : 32200 rpm
+        Chassis Fan 21             : 29400 rpm
+        Chassis Fan 22             : 32400 rpm
+        Chassis Fan 23             : 30200 rpm
+        Chassis Fan 24             : 29600 rpm
+        Chassis Fan 25             : 30800 rpm
+        Chassis Fan 26             : 29800 rpm
+        Chassis Fan 27             : 31400 rpm
+    Performance Throttle Reason    :  
+        TDP                        : Not Active 
+        Power Setting              : Not Active 
+        Clock Setting              : Active 
+        Frequency Locked           : Not Active 
+        Power Brake                : Not Active 
+        Thermal Slowdown           : Not Active 
+    Temperature                    :  
+        Board                      : 33 C
+        Chip                       : 32 C
+        Memory                     : 48 C
+    Over Temperature               :  
+        PowerOff Counter           : 0 
+        PowerOff Temp              : N/A 
+        UnderClock Counter         : 0 
+        UnderClock Temp            : N/A 
+    Frequency                      :  
+        IPU                        : 1200 MHz
+        Default                    : 1600 MHz
+        Adjustment range           : 600-1600 MHz
+    Physical Memory Usage          :  
+        Total                      : 39761 MiB
+        Used                       : 0 MiB
+        Free                       : 39761 MiB
+    Channel Memory Usage           :  
+        Channel 0                  : 0 MiB
+    DDR Data Widths                : 5120 Bit
+    DDR BandWidth                  : 2048000 MB/s
+    DDR Transfer Rate              : 3200 Mbps
+    Virtual Memory Usage           :  
+        Total                      : 1048576 MiB
+        Used                       : 10240 MiB
+        Free                       : 1038336 MiB
+    Device System Memory Usage     :  
+        Total                      : 624708 KB
+        Used                       : 199936 KB
+        Free                       : 424772 KB
+    Fast Alloc Memory              :  
+        Total                      : 0 KB
+        Used                       : 0 KB
+        Free                       : 0 KB
+    Power                          :  
+        Usage                      : 84 W
+        Cap                        : 450 W
+        Machine                    : 1320 W
+        Thermal Design Power       : 450 W
+        Max Power Cap              : 450.00 W
+        Min Power Cap              : 225.00 W
+    Initialized                    : On 
+    DDR ECC Err Count              : 0 
+        Corrected Err              : 0 
+            One Bit Err            : 0 
+            Mul One Bit Err        : 0 
+        Uncorrected Err            : 0 
+            Mul Bits Err           : 0 
+            Mul Mul Bits Err       : 0 
+    Parity Err Count               : 0 
+    SRAM ECC Err Count             : 0 
+    CRC Err Count                  : N/A 
+    PCI                            :  
+        Vendor ID                  : 0xcabc  
+        Device ID                  : 0x590  
+        Sub-Vendor ID              : 0xcabc  
+        Sub-System ID              : 0x8003  
+        Domain ID                  : 0005  
+        Bus num                    : 0f  
+        Device                     : 00  
+        Function                   : 0  
+        Slot ID                    : 2 
+        Physical Slot              : Unknown  
+        Max Speed                  : 32 GT/s 
+        Max Width                  : x16 
+        Current Speed              : 16 GT/s 
+        Current Width              : x16 
+        Switch Link Speed          : Unknown 
+        NUMA node id               : 5 
+        PCIe Replay Counter        : 0 
+    Chassis                        :  
+        Part number                : MLU-X2000 
+        Vendor name                : Cambricon 
+        Product date               : 2024-05-07 
+        SN                         : 8015022418300000 
+        BMC IP                     : 12.4.13.6 
+    PSU 0                          :  
+        SN                         : DTHTCQ23090CB 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 1                          :  
+        SN                         : DTHTCQ23090CK 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 2                          :  
+        SN                         : DTHTCQ23090BA 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 3                          :  
+        SN                         : DTHTCQ23090BN 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 4                          :  
+        SN                         : DTHTCQ23090A9 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 5                          :  
+        SN                         : DTHTCQ23090CH 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    NVME SSD 0                     :  
+        SN                         : RS5U10A23B00L54S 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 1                     :  
+        SN                         : RS5U10A23B00L2Z2 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 2                     :  
+        SN                         : RS5U10A23B00L361 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 3                     :  
+        SN                         : RS5U10A23B00L36G 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 4                     :  
+        SN                         : RS5U10A23B00KN29 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 5                     :  
+        SN                         : RS5U10A23B00L5AZ 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 6                     :  
+        SN                         : RS5U10A23B00L0GC 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 7                     :  
+        SN                         : RS5U10A23B00KZME 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    InfiniBand 0                   :  
+        SN                         : MT2247J08818 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 1                   :  
+        SN                         : MT2247J09308 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 2                   :  
+        SN                         : MT2247J09210 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 3                   :  
+        SN                         : MT2247J09023 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    Retired Pages                  :  
+        Page Retirement            : On 
+        Single Bit ECC             : 0 
+        Double Bit ECC             : 0 
+        is Pending                 : No 
+        is Failed                  : No 
+    Row-Remapping                  :  
+        Correctable Rows           : 0 
+        Uncorrectable Rows         : 0 
+        Pending Rows               : 0 
+        Failed Rows                : 0 
+    Device Config                  :  
+        WatchDog Timer             : 30 s
+        Fast Alloc                 : 1 
+        Compress Memory            : N/A 
+        Liner Memory               : 2 
+        IPU LLC Data Allocated     : 0 
+        Pinned NUMA node           : 0 
+Card 5
+    Product Name                   : MLU590-M9C 
+    SN                             : 8003042415300036 
+    Motherboard SN                 : 8010002416300002 
+    UUID                           : 36003015-2404-0380-0000-000000000000 
+    Vendor                         : Cambricon 
+    Firmware                       : v1.5.0 
+    Driver                         : v5.10.35 
+    Compute Mode                   : Default 
+    Mode                           : FULL 
+    Health State                   :  
+        Device                     : Good 
+        Driver                     : Running 
+    Utilization                    :  
+        Image Codec 0              : 0 % 
+        Image Codec 1              : 0 % 
+        Image Codec 2              : 0 % 
+        Image Codec 3              : 0 % 
+        Image Codec 4              : 0 % 
+        Image Codec 5              : 0 % 
+        Video Decoder 0            : 0 % 
+        Video Decoder 1            : 0 % 
+        Video Decoder 2            : 0 % 
+        Video Decoder 3            : 0 % 
+        Video Decoder 4            : 0 % 
+        Video Decoder 5            : 0 % 
+        MLU Average                : 0 %
+        MLU 0-3                    : 0 % 0 % 0 % 0 % 
+        MLU 4-7                    : 0 % 0 % 0 % 0 % 
+        MLU 8-11                   : 0 % 0 % 0 % 0 % 
+        MLU 12-15                  : 0 % 0 % 0 % 0 % 
+        MLU 16-19                  : 0 % 0 % 0 % 0 % 
+        MLU 20-23                  : 0 % 0 % 0 % 0 % 
+        MLU 24-27                  : 0 % 0 % 0 % 0 % 
+        MLU 28-31                  : 0 % 0 % 0 % 0 % 
+        MLU 32-35                  : 0 % 0 % 0 % 0 % 
+        MLU 36-39                  : 0 % 0 % 0 % 0 % 
+        idle                       : 40 
+        busy                       : 0 
+        Tiny Core 0                : 0 % 
+        Tiny Core 1                : 0 % 
+        Tiny Core 2                : 0 % 
+        Tiny Core 3                : 0 % 
+        Tiny Core 4                : 0 % 
+        Tiny Core 5                : 0 % 
+        Tiny Core 6                : 0 % 
+        DEVICE CPU Chip            : 50 %
+        DEVICE CPU Core 0          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 1          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 2          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 3          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 4          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 5          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        CPU Sampling Interval      : 100 ms
+    Codec Turbo                    : N/A 
+    Fan Speed                      : 0 %
+    Chassis Fan Speed              :  
+        Chassis Fan 0              : 4560 rpm
+        Chassis Fan 1              : 4560 rpm
+        Chassis Fan 2              : 4560 rpm
+        Chassis Fan 3              : 4560 rpm
+        Chassis Fan 4              : 4560 rpm
+        Chassis Fan 5              : 4560 rpm
+        Chassis Fan 6              : 4560 rpm
+        Chassis Fan 7              : 4480 rpm
+        Chassis Fan 8              : 4480 rpm
+        Chassis Fan 9              : 4560 rpm
+        Chassis Fan 10             : 4560 rpm
+        Chassis Fan 11             : 4560 rpm
+        Chassis Fan 12             : 4560 rpm
+        Chassis Fan 13             : 4480 rpm
+        Chassis Fan 14             : 4640 rpm
+        Chassis Fan 15             : 4640 rpm
+        Chassis Fan 16             : 4560 rpm
+        Chassis Fan 17             : 4560 rpm
+        Chassis Fan 18             : 4640 rpm
+        Chassis Fan 19             : 4640 rpm
+        Chassis Fan 20             : 32200 rpm
+        Chassis Fan 21             : 29400 rpm
+        Chassis Fan 22             : 32400 rpm
+        Chassis Fan 23             : 30200 rpm
+        Chassis Fan 24             : 29600 rpm
+        Chassis Fan 25             : 30800 rpm
+        Chassis Fan 26             : 29800 rpm
+        Chassis Fan 27             : 31400 rpm
+    Performance Throttle Reason    :  
+        TDP                        : Not Active 
+        Power Setting              : Not Active 
+        Clock Setting              : Active 
+        Frequency Locked           : Not Active 
+        Power Brake                : Not Active 
+        Thermal Slowdown           : Not Active 
+    Temperature                    :  
+        Board                      : 27 C
+        Chip                       : 28 C
+        Memory                     : 44 C
+    Over Temperature               :  
+        PowerOff Counter           : 0 
+        PowerOff Temp              : N/A 
+        UnderClock Counter         : 0 
+        UnderClock Temp            : N/A 
+    Frequency                      :  
+        IPU                        : 1200 MHz
+        Default                    : 1600 MHz
+        Adjustment range           : 600-1600 MHz
+    Physical Memory Usage          :  
+        Total                      : 39761 MiB
+        Used                       : 0 MiB
+        Free                       : 39761 MiB
+    Channel Memory Usage           :  
+        Channel 0                  : 0 MiB
+    DDR Data Widths                : 5120 Bit
+    DDR BandWidth                  : 2048000 MB/s
+    DDR Transfer Rate              : 3200 Mbps
+    Virtual Memory Usage           :  
+        Total                      : 1048576 MiB
+        Used                       : 10240 MiB
+        Free                       : 1038336 MiB
+    Device System Memory Usage     :  
+        Total                      : 624708 KB
+        Used                       : 201392 KB
+        Free                       : 423316 KB
+    Fast Alloc Memory              :  
+        Total                      : 0 KB
+        Used                       : 0 KB
+        Free                       : 0 KB
+    Power                          :  
+        Usage                      : 82 W
+        Cap                        : 450 W
+        Machine                    : 1320 W
+        Thermal Design Power       : 450 W
+        Max Power Cap              : 450.00 W
+        Min Power Cap              : 225.00 W
+    Initialized                    : On 
+    DDR ECC Err Count              : 0 
+        Corrected Err              : 0 
+            One Bit Err            : 0 
+            Mul One Bit Err        : 0 
+        Uncorrected Err            : 0 
+            Mul Bits Err           : 0 
+            Mul Mul Bits Err       : 0 
+    Parity Err Count               : 0 
+    SRAM ECC Err Count             : 0 
+    CRC Err Count                  : N/A 
+    PCI                            :  
+        Vendor ID                  : 0xcabc  
+        Device ID                  : 0x590  
+        Sub-Vendor ID              : 0xcabc  
+        Sub-System ID              : 0x8003  
+        Domain ID                  : 0005  
+        Bus num                    : 14  
+        Device                     : 00  
+        Function                   : 0  
+        Slot ID                    : 3 
+        Physical Slot              : Unknown  
+        Max Speed                  : 32 GT/s 
+        Max Width                  : x16 
+        Current Speed              : 16 GT/s 
+        Current Width              : x16 
+        Switch Link Speed          : Unknown 
+        NUMA node id               : 5 
+        PCIe Replay Counter        : 0 
+    Chassis                        :  
+        Part number                : MLU-X2000 
+        Vendor name                : Cambricon 
+        Product date               : 2024-05-07 
+        SN                         : 8015022418300000 
+        BMC IP                     : 12.4.13.6 
+    PSU 0                          :  
+        SN                         : DTHTCQ23090CB 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 1                          :  
+        SN                         : DTHTCQ23090CK 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 2                          :  
+        SN                         : DTHTCQ23090BA 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 3                          :  
+        SN                         : DTHTCQ23090BN 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 4                          :  
+        SN                         : DTHTCQ23090A9 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 5                          :  
+        SN                         : DTHTCQ23090CH 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    NVME SSD 0                     :  
+        SN                         : RS5U10A23B00L54S 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 1                     :  
+        SN                         : RS5U10A23B00L2Z2 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 2                     :  
+        SN                         : RS5U10A23B00L361 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 3                     :  
+        SN                         : RS5U10A23B00L36G 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 4                     :  
+        SN                         : RS5U10A23B00KN29 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 5                     :  
+        SN                         : RS5U10A23B00L5AZ 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 6                     :  
+        SN                         : RS5U10A23B00L0GC 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 7                     :  
+        SN                         : RS5U10A23B00KZME 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    InfiniBand 0                   :  
+        SN                         : MT2247J08818 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 1                   :  
+        SN                         : MT2247J09308 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 2                   :  
+        SN                         : MT2247J09210 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 3                   :  
+        SN                         : MT2247J09023 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    Retired Pages                  :  
+        Page Retirement            : On 
+        Single Bit ECC             : 0 
+        Double Bit ECC             : 0 
+        is Pending                 : No 
+        is Failed                  : No 
+    Row-Remapping                  :  
+        Correctable Rows           : 0 
+        Uncorrectable Rows         : 0 
+        Pending Rows               : 0 
+        Failed Rows                : 0 
+    Device Config                  :  
+        WatchDog Timer             : 30 s
+        Fast Alloc                 : 1 
+        Compress Memory            : N/A 
+        Liner Memory               : 2 
+        IPU LLC Data Allocated     : 0 
+        Pinned NUMA node           : 0 
+Card 6
+    Product Name                   : MLU590-M9C 
+    SN                             : 8003042415300056 
+    Motherboard SN                 : 8010002416300002 
+    UUID                           : 56003015-2404-0380-0000-000000000000 
+    Vendor                         : Cambricon 
+    Firmware                       : v1.5.0 
+    Driver                         : v5.10.35 
+    Compute Mode                   : Default 
+    Mode                           : FULL 
+    Health State                   :  
+        Device                     : Good 
+        Driver                     : Running 
+    Utilization                    :  
+        Image Codec 0              : 0 % 
+        Image Codec 1              : 0 % 
+        Image Codec 2              : 0 % 
+        Image Codec 3              : 0 % 
+        Image Codec 4              : 0 % 
+        Image Codec 5              : 0 % 
+        Video Decoder 0            : 0 % 
+        Video Decoder 1            : 0 % 
+        Video Decoder 2            : 0 % 
+        Video Decoder 3            : 0 % 
+        Video Decoder 4            : 0 % 
+        Video Decoder 5            : 0 % 
+        MLU Average                : 0 %
+        MLU 0-3                    : 0 % 0 % 0 % 0 % 
+        MLU 4-7                    : 0 % 0 % 0 % 0 % 
+        MLU 8-11                   : 0 % 0 % 0 % 0 % 
+        MLU 12-15                  : 0 % 0 % 0 % 0 % 
+        MLU 16-19                  : 0 % 0 % 0 % 0 % 
+        MLU 20-23                  : 0 % 0 % 0 % 0 % 
+        MLU 24-27                  : 0 % 0 % 0 % 0 % 
+        MLU 28-31                  : 0 % 0 % 0 % 0 % 
+        MLU 32-35                  : 0 % 0 % 0 % 0 % 
+        MLU 36-39                  : 0 % 0 % 0 % 0 % 
+        idle                       : 40 
+        busy                       : 0 
+        Tiny Core 0                : 0 % 
+        Tiny Core 1                : 0 % 
+        Tiny Core 2                : 0 % 
+        Tiny Core 3                : 0 % 
+        Tiny Core 4                : 0 % 
+        Tiny Core 5                : 0 % 
+        Tiny Core 6                : 0 % 
+        DEVICE CPU Chip            : 50 %
+        DEVICE CPU Core 0          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 1          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 2          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 3          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 4          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 5          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        CPU Sampling Interval      : 100 ms
+    Codec Turbo                    : N/A 
+    Fan Speed                      : 0 %
+    Chassis Fan Speed              :  
+        Chassis Fan 0              : 4560 rpm
+        Chassis Fan 1              : 4560 rpm
+        Chassis Fan 2              : 4560 rpm
+        Chassis Fan 3              : 4560 rpm
+        Chassis Fan 4              : 4560 rpm
+        Chassis Fan 5              : 4560 rpm
+        Chassis Fan 6              : 4560 rpm
+        Chassis Fan 7              : 4480 rpm
+        Chassis Fan 8              : 4480 rpm
+        Chassis Fan 9              : 4560 rpm
+        Chassis Fan 10             : 4560 rpm
+        Chassis Fan 11             : 4560 rpm
+        Chassis Fan 12             : 4560 rpm
+        Chassis Fan 13             : 4480 rpm
+        Chassis Fan 14             : 4640 rpm
+        Chassis Fan 15             : 4640 rpm
+        Chassis Fan 16             : 4560 rpm
+        Chassis Fan 17             : 4560 rpm
+        Chassis Fan 18             : 4640 rpm
+        Chassis Fan 19             : 4640 rpm
+        Chassis Fan 20             : 32200 rpm
+        Chassis Fan 21             : 29400 rpm
+        Chassis Fan 22             : 32400 rpm
+        Chassis Fan 23             : 30200 rpm
+        Chassis Fan 24             : 29600 rpm
+        Chassis Fan 25             : 30800 rpm
+        Chassis Fan 26             : 29800 rpm
+        Chassis Fan 27             : 31400 rpm
+    Performance Throttle Reason    :  
+        TDP                        : Not Active 
+        Power Setting              : Not Active 
+        Clock Setting              : Active 
+        Frequency Locked           : Not Active 
+        Power Brake                : Not Active 
+        Thermal Slowdown           : Not Active 
+    Temperature                    :  
+        Board                      : 33 C
+        Chip                       : 31 C
+        Memory                     : 48 C
+    Over Temperature               :  
+        PowerOff Counter           : 0 
+        PowerOff Temp              : N/A 
+        UnderClock Counter         : 0 
+        UnderClock Temp            : N/A 
+    Frequency                      :  
+        IPU                        : 1200 MHz
+        Default                    : 1600 MHz
+        Adjustment range           : 600-1600 MHz
+    Physical Memory Usage          :  
+        Total                      : 39761 MiB
+        Used                       : 0 MiB
+        Free                       : 39761 MiB
+    Channel Memory Usage           :  
+        Channel 0                  : 0 MiB
+    DDR Data Widths                : 5120 Bit
+    DDR BandWidth                  : 2048000 MB/s
+    DDR Transfer Rate              : 3200 Mbps
+    Virtual Memory Usage           :  
+        Total                      : 1048576 MiB
+        Used                       : 10240 MiB
+        Free                       : 1038336 MiB
+    Device System Memory Usage     :  
+        Total                      : 624708 KB
+        Used                       : 200044 KB
+        Free                       : 424664 KB
+    Fast Alloc Memory              :  
+        Total                      : 0 KB
+        Used                       : 0 KB
+        Free                       : 0 KB
+    Power                          :  
+        Usage                      : 80 W
+        Cap                        : 450 W
+        Machine                    : 1320 W
+        Thermal Design Power       : 450 W
+        Max Power Cap              : 450.00 W
+        Min Power Cap              : 225.00 W
+    Initialized                    : On 
+    DDR ECC Err Count              : 0 
+        Corrected Err              : 0 
+            One Bit Err            : 0 
+            Mul One Bit Err        : 0 
+        Uncorrected Err            : 0 
+            Mul Bits Err           : 0 
+            Mul Mul Bits Err       : 0 
+    Parity Err Count               : 0 
+    SRAM ECC Err Count             : 0 
+    CRC Err Count                  : N/A 
+    PCI                            :  
+        Vendor ID                  : 0xcabc  
+        Device ID                  : 0x590  
+        Sub-Vendor ID              : 0xcabc  
+        Sub-System ID              : 0x8003  
+        Domain ID                  : 0007  
+        Bus num                    : 0f  
+        Device                     : 00  
+        Function                   : 0  
+        Slot ID                    : 1 
+        Physical Slot              : Unknown  
+        Max Speed                  : 32 GT/s 
+        Max Width                  : x16 
+        Current Speed              : 16 GT/s 
+        Current Width              : x16 
+        Switch Link Speed          : Unknown 
+        NUMA node id               : 7 
+        PCIe Replay Counter        : 0 
+    Chassis                        :  
+        Part number                : MLU-X2000 
+        Vendor name                : Cambricon 
+        Product date               : 2024-05-07 
+        SN                         : 8015022418300000 
+        BMC IP                     : 12.4.13.6 
+    PSU 0                          :  
+        SN                         : DTHTCQ23090CB 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 1                          :  
+        SN                         : DTHTCQ23090CK 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 2                          :  
+        SN                         : DTHTCQ23090BA 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 3                          :  
+        SN                         : DTHTCQ23090BN 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 4                          :  
+        SN                         : DTHTCQ23090A9 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 5                          :  
+        SN                         : DTHTCQ23090CH 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    NVME SSD 0                     :  
+        SN                         : RS5U10A23B00L54S 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 1                     :  
+        SN                         : RS5U10A23B00L2Z2 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 2                     :  
+        SN                         : RS5U10A23B00L361 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 3                     :  
+        SN                         : RS5U10A23B00L36G 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 4                     :  
+        SN                         : RS5U10A23B00KN29 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 5                     :  
+        SN                         : RS5U10A23B00L5AZ 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 6                     :  
+        SN                         : RS5U10A23B00L0GC 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 7                     :  
+        SN                         : RS5U10A23B00KZME 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    InfiniBand 0                   :  
+        SN                         : MT2247J08818 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 1                   :  
+        SN                         : MT2247J09308 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 2                   :  
+        SN                         : MT2247J09210 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 3                   :  
+        SN                         : MT2247J09023 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    Retired Pages                  :  
+        Page Retirement            : On 
+        Single Bit ECC             : 0 
+        Double Bit ECC             : 0 
+        is Pending                 : No 
+        is Failed                  : No 
+    Row-Remapping                  :  
+        Correctable Rows           : 0 
+        Uncorrectable Rows         : 0 
+        Pending Rows               : 0 
+        Failed Rows                : 0 
+    Device Config                  :  
+        WatchDog Timer             : 30 s
+        Fast Alloc                 : 1 
+        Compress Memory            : N/A 
+        Liner Memory               : 2 
+        IPU LLC Data Allocated     : 0 
+        Pinned NUMA node           : 0 
+Card 7
+    Product Name                   : MLU590-M9C 
+    SN                             : 8003042415300002 
+    Motherboard SN                 : 8010002416300002 
+    UUID                           : 02003015-2404-0380-0000-000000000000 
+    Vendor                         : Cambricon 
+    Firmware                       : v1.5.0 
+    Driver                         : v5.10.35 
+    Compute Mode                   : Default 
+    Mode                           : FULL 
+    Health State                   :  
+        Device                     : Good 
+        Driver                     : Running 
+    Utilization                    :  
+        Image Codec 0              : 0 % 
+        Image Codec 1              : 0 % 
+        Image Codec 2              : 0 % 
+        Image Codec 3              : 0 % 
+        Image Codec 4              : 0 % 
+        Image Codec 5              : 0 % 
+        Video Decoder 0            : 0 % 
+        Video Decoder 1            : 0 % 
+        Video Decoder 2            : 0 % 
+        Video Decoder 3            : 0 % 
+        Video Decoder 4            : 0 % 
+        Video Decoder 5            : 0 % 
+        MLU Average                : 0 %
+        MLU 0-3                    : 0 % 0 % 0 % 0 % 
+        MLU 4-7                    : 0 % 0 % 0 % 0 % 
+        MLU 8-11                   : 0 % 0 % 0 % 0 % 
+        MLU 12-15                  : 0 % 0 % 0 % 0 % 
+        MLU 16-19                  : 0 % 0 % 0 % 0 % 
+        MLU 20-23                  : 0 % 0 % 0 % 0 % 
+        MLU 24-27                  : 0 % 0 % 0 % 0 % 
+        MLU 28-31                  : 0 % 0 % 0 % 0 % 
+        MLU 32-35                  : 0 % 0 % 0 % 0 % 
+        MLU 36-39                  : 0 % 0 % 0 % 0 % 
+        idle                       : 40 
+        busy                       : 0 
+        Tiny Core 0                : 0 % 
+        Tiny Core 1                : 0 % 
+        Tiny Core 2                : 0 % 
+        Tiny Core 3                : 0 % 
+        Tiny Core 4                : 0 % 
+        Tiny Core 5                : 0 % 
+        Tiny Core 6                : 0 % 
+        DEVICE CPU Chip            : 50 %
+        DEVICE CPU Core 0          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 1          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 2          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 3          : total 100 %, us   0 %, ni   0 %, sy 100 %, si   0 %, hi   0 %, id   0 %, wa   0 % 
+        DEVICE CPU Core 4          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        DEVICE CPU Core 5          : total   0 %, us   0 %, ni   0 %, sy   0 %, si   0 %, hi   0 %, id 100 %, wa   0 % 
+        CPU Sampling Interval      : 100 ms
+    Codec Turbo                    : N/A 
+    Fan Speed                      : 0 %
+    Chassis Fan Speed              :  
+        Chassis Fan 0              : 4560 rpm
+        Chassis Fan 1              : 4560 rpm
+        Chassis Fan 2              : 4560 rpm
+        Chassis Fan 3              : 4560 rpm
+        Chassis Fan 4              : 4560 rpm
+        Chassis Fan 5              : 4560 rpm
+        Chassis Fan 6              : 4560 rpm
+        Chassis Fan 7              : 4480 rpm
+        Chassis Fan 8              : 4480 rpm
+        Chassis Fan 9              : 4560 rpm
+        Chassis Fan 10             : 4560 rpm
+        Chassis Fan 11             : 4560 rpm
+        Chassis Fan 12             : 4560 rpm
+        Chassis Fan 13             : 4480 rpm
+        Chassis Fan 14             : 4640 rpm
+        Chassis Fan 15             : 4640 rpm
+        Chassis Fan 16             : 4560 rpm
+        Chassis Fan 17             : 4560 rpm
+        Chassis Fan 18             : 4640 rpm
+        Chassis Fan 19             : 4640 rpm
+        Chassis Fan 20             : 32200 rpm
+        Chassis Fan 21             : 29400 rpm
+        Chassis Fan 22             : 32400 rpm
+        Chassis Fan 23             : 30200 rpm
+        Chassis Fan 24             : 29600 rpm
+        Chassis Fan 25             : 30800 rpm
+        Chassis Fan 26             : 29800 rpm
+        Chassis Fan 27             : 31400 rpm
+    Performance Throttle Reason    :  
+        TDP                        : Not Active 
+        Power Setting              : Not Active 
+        Clock Setting              : Active 
+        Frequency Locked           : Not Active 
+        Power Brake                : Not Active 
+        Thermal Slowdown           : Not Active 
+    Temperature                    :  
+        Board                      : 28 C
+        Chip                       : 29 C
+        Memory                     : 46 C
+    Over Temperature               :  
+        PowerOff Counter           : 0 
+        PowerOff Temp              : N/A 
+        UnderClock Counter         : 0 
+        UnderClock Temp            : N/A 
+    Frequency                      :  
+        IPU                        : 1200 MHz
+        Default                    : 1600 MHz
+        Adjustment range           : 600-1600 MHz
+    Physical Memory Usage          :  
+        Total                      : 39761 MiB
+        Used                       : 0 MiB
+        Free                       : 39761 MiB
+    Channel Memory Usage           :  
+        Channel 0                  : 0 MiB
+    DDR Data Widths                : 5120 Bit
+    DDR BandWidth                  : 2048000 MB/s
+    DDR Transfer Rate              : 3200 Mbps
+    Virtual Memory Usage           :  
+        Total                      : 1048576 MiB
+        Used                       : 10240 MiB
+        Free                       : 1038336 MiB
+    Device System Memory Usage     :  
+        Total                      : 624708 KB
+        Used                       : 200220 KB
+        Free                       : 424488 KB
+    Fast Alloc Memory              :  
+        Total                      : 0 KB
+        Used                       : 0 KB
+        Free                       : 0 KB
+    Power                          :  
+        Usage                      : 80 W
+        Cap                        : 450 W
+        Machine                    : 1320 W
+        Thermal Design Power       : 450 W
+        Max Power Cap              : 450.00 W
+        Min Power Cap              : 225.00 W
+    Initialized                    : On 
+    DDR ECC Err Count              : 0 
+        Corrected Err              : 0 
+            One Bit Err            : 0 
+            Mul One Bit Err        : 0 
+        Uncorrected Err            : 0 
+            Mul Bits Err           : 0 
+            Mul Mul Bits Err       : 0 
+    Parity Err Count               : 0 
+    SRAM ECC Err Count             : 0 
+    CRC Err Count                  : N/A 
+    PCI                            :  
+        Vendor ID                  : 0xcabc  
+        Device ID                  : 0x590  
+        Sub-Vendor ID              : 0xcabc  
+        Sub-System ID              : 0x8003  
+        Domain ID                  : 0007  
+        Bus num                    : 14  
+        Device                     : 00  
+        Function                   : 0  
+        Slot ID                    : 0 
+        Physical Slot              : Unknown  
+        Max Speed                  : 32 GT/s 
+        Max Width                  : x16 
+        Current Speed              : 16 GT/s 
+        Current Width              : x16 
+        Switch Link Speed          : Unknown 
+        NUMA node id               : 7 
+        PCIe Replay Counter        : 0 
+    Chassis                        :  
+        Part number                : MLU-X2000 
+        Vendor name                : Cambricon 
+        Product date               : 2024-05-07 
+        SN                         : 8015022418300000 
+        BMC IP                     : 12.4.13.6 
+    PSU 0                          :  
+        SN                         : DTHTCQ23090CB 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 1                          :  
+        SN                         : DTHTCQ23090CK 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 2                          :  
+        SN                         : DTHTCQ23090BA 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 3                          :  
+        SN                         : DTHTCQ23090BN 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 4                          :  
+        SN                         : DTHTCQ23090A9 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    PSU 5                          :  
+        SN                         : DTHTCQ23090CH 
+        Model                      : ECD16010099 
+        Firmware version           : 00-1.5-1.2-1.3 
+        Manufacturer               : DELTA 
+    NVME SSD 0                     :  
+        SN                         : RS5U10A23B00L54S 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 1                     :  
+        SN                         : RS5U10A23B00L2Z2 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 2                     :  
+        SN                         : RS5U10A23B00L361 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 3                     :  
+        SN                         : RS5U10A23B00L36G 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 4                     :  
+        SN                         : RS5U10A23B00KN29 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 5                     :  
+        SN                         : RS5U10A23B00L5AZ 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 6                     :  
+        SN                         : RS5U10A23B00L0GC 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    NVME SSD 7                     :  
+        SN                         : RS5U10A23B00KZME 
+        Model                      : Roealsen 
+        Firmware version           : 5 
+        Manufacturer               : DAPUSTOR 
+    InfiniBand 0                   :  
+        SN                         : MT2247J08818 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 1                   :  
+        SN                         : MT2247J09308 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 2                   :  
+        SN                         : MT2247J09210 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    InfiniBand 3                   :  
+        SN                         : MT2247J09023 
+        Model                      : MCX653105A-HDAT 
+        Firmware version           : AG 
+        Manufacturer               : Mellanox 
+    Retired Pages                  :  
+        Page Retirement            : On 
+        Single Bit ECC             : 0 
+        Double Bit ECC             : 0 
+        is Pending                 : No 
+        is Failed                  : No 
+    Row-Remapping                  :  
+        Correctable Rows           : 0 
+        Uncorrectable Rows         : 0 
+        Pending Rows               : 0 
+        Failed Rows                : 0 
+    Device Config                  :  
+        WatchDog Timer             : 30 s
+        Fast Alloc                 : 1 
+        Compress Memory            : N/A 
+        Liner Memory               : 2 
+        IPU LLC Data Allocated     : 0 
+        Pinned NUMA node           : 0
+
+[工具路径与 Neuware]
+/usr/bin/cnmon
+/bin/cnmon
+/usr/local/neuware/bin/cncc
+/usr/local/neuware/bin/cncc
+/usr/local/neuware/bin/cncc
+/usr/local/gcc-11.4.0/bin/g++
+/usr/bin/g++
+/bin/g++
+/usr/local/gcc-11.4.0/bin/gcc
+/usr/bin/gcc
+/bin/gcc
+/usr/bin/cmake
+/bin/cmake
+/usr/bin/make
+/bin/make
+/usr/bin/python3
+/bin/python3
+crw-rw-rw- 1 root root 238,   0 Dec 16 04:39 /dev/cambricon_ctl
+crw-rw-rw- 1 root root 237,   0 Dec 16 04:39 /dev/cambricon_dev0
+crw-rw-rw- 1 root root 237,   1 Dec 16 04:39 /dev/cambricon_dev1
+crw-rw-rw- 1 root root 237,   2 Dec 16 04:39 /dev/cambricon_dev2
+crw-rw-rw- 1 root root 237,   3 Dec 16 04:39 /dev/cambricon_dev3
+crw-rw-rw- 1 root root 237,   4 Dec 16 04:39 /dev/cambricon_dev4
+crw-rw-rw- 1 root root 237,   5 Dec 16 04:39 /dev/cambricon_dev5
+crw-rw-rw- 1 root root 237,   6 Dec 16 04:39 /dev/cambricon_dev6
+crw-rw-rw- 1 root root 237,   7 Dec 16 04:39 /dev/cambricon_dev7
+crw-rw-rw- 1 root root  10, 124 Dec 16 04:39 /dev/cambricon_gdr
+crw-rw-rw- 1 root root 234,   0 Dec 16 04:39 /dev/cambricon_ipcm0
+crw-rw-rw- 1 root root 234,   1 Dec 16 04:39 /dev/cambricon_ipcm1
+crw-rw-rw- 1 root root 234,   2 Dec 16 04:39 /dev/cambricon_ipcm2
+crw-rw-rw- 1 root root 234,   3 Dec 16 04:39 /dev/cambricon_ipcm3
+crw-rw-rw- 1 root root 234,   4 Dec 16 04:39 /dev/cambricon_ipcm4
+crw-rw-rw- 1 root root 234,   5 Dec 16 04:39 /dev/cambricon_ipcm5
+crw-rw-rw- 1 root root 234,   6 Dec 16 04:39 /dev/cambricon_ipcm6
+crw-rw-rw- 1 root root 234,   7 Dec 16 04:39 /dev/cambricon_ipcm7
+Neuware Version 4.1.2
+lrwxrwxrwx 1 root root     16 Apr 21  2025 /usr/local/neuware/lib64/libcnrt.so -> libcnrt.so.7.1.1
+-rw-r--r-- 1 root root 813744 Apr 21  2025 /usr/local/neuware/lib64/libcnrt.so.7.1.1
+lrwxrwxrwx 1 root root     17 Apr 21  2025 /usr/local/neuware/lib64/libcnrtc.so -> libcnrtc.so.0.7.3
+-rw-r--r-- 1 root root  68064 Apr 21  2025 /usr/local/neuware/lib64/libcnrtc.so.0.7.3
+	libcnrtc.so (libc6,AArch64) => /usr/local/neuware/lib64/libcnrtc.so
+	libcnrt.so (libc6,AArch64) => /usr/local/neuware/lib64/libcnrt.so
+	libcndrv.so (libc6,AArch64) => /usr/local/neuware/lib64/libcndrv.so
+#define CNRT_MAJOR_VERSION 7
+#define CNRT_MINOR_VERSION 1
+
+[包清单]
+absl-py==2.3.0
+annotated-types==0.7.0
+apex @ file:///workspace/apex/dist/apex-0.1%2Bmlu0.8.0-cp310-cp310-linux_aarch64.whl
+astunparse==1.6.3
+attrs==25.3.0
+black==26.3.1
+cambricon-dali @ file:///home/share/pkg/cambricon_dali-0.13.0-py3-none-linux_aarch64.whl
+certifi==2025.6.15
+charset-normalizer==3.4.2
+clang-format==16.0.6
+click==8.3.3
+colorama==0.4.6
+contourpy==1.3.2
+cycler==0.12.1
+decorator==5.1.1
+deepspeed==0.15.2
+distlib==0.3.9
+einops==0.8.1
+exceptiongroup==1.3.0
+expecttest==0.3.0
+filelock==3.18.0
+# Editable install with no version control (flash-attn==2.4.3+mlu0.10.0.pt2.1)
+-e /workspace/flash-attention
+fonttools==4.63.0
+fsspec==2025.5.1
+gitdb==4.0.12
+GitPython==3.1.44
+GPy==1.13.2
+GPyOpt==1.2.6
+hjson==3.1.0
+hypothesis==6.135.14
+idna==3.10
+importlib_metadata==8.7.0
+# Editable install with no version control (InfiniCore==0.1.0)
+-e /root/InfiniCore
+Jinja2==3.1.6
+kiwisolver==1.5.0
+MarkupSafe==3.0.2
+matplotlib==3.10.9
+# Editable install with no version control (megatron_core==0.9.0+mlu0.7.0)
+-e /workspace/Megatron-LM
+mpmath==1.3.0
+msgpack==1.1.1
+mypy_extensions==1.1.0
+networkx==3.4.2
+ninja==1.11.1.4
+numpy==1.26.4
+packaging==25.0
+pandas==2.3.0
+paramz==0.9.6
+pathspec==1.1.1
+pillow==12.3.0
+pip==26.0.1
+platformdirs==4.3.8
+psutil==7.0.0
+py-cpuinfo==9.0.0
+pybind11==2.13.6
+pydantic==2.11.7
+pydantic_core==2.33.2
+pyparsing==3.3.2
+python-dateutil==2.9.0.post0
+pytokens==0.4.1
+pytz==2025.2
+PyYAML==5.3.1
+requests==2.32.4
+ruff==0.15.11
+scipy==1.12.0
+setuptools==65.5.0
+six==1.17.0
+smmap==5.0.2
+sortedcontainers==2.4.0
+sympy==1.14.0
+tomli==2.4.1
+torch @ file:///torch/src/pytorch/dist/torch-2.1.0-cp310-cp310-linux_aarch64.whl
+torch-mlu @ file:///torch/src/torch_mlu/dist/torch_mlu-1.25.3%2Btorch2.1.0-cp310-cp310-linux_aarch64.whl
+tqdm==4.67.1
+transformer-engine @ file:///workspace/TransformerEngine/dist/transformer_engine-1.9.0%2Bmlu0.7.0.pt2.1-cp310-cp310-linux_aarch64.whl
+triton @ file:///home/share/pkg/triton-3.0.0%2Bmlu1.4.1-cp310-cp310-linux_aarch64.whl
+types-dataclasses==0.6.6
+typing-inspection==0.4.1
+typing_extensions==4.14.0
+tzdata==2025.2
+urllib3==2.5.0
+virtualenv==20.31.2
+wheel==0.45.1
+# Editable install with no version control (xformers==0.0.24+mlu0.6.0.pt2.1)
+-e /workspace/xformers
+zipp==3.23.0

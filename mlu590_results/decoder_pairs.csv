@@ -1,0 +1,4 @@
+shape,bo_equals_default,db_default_over_bo,xr_default_over_bo,default_db_over_xr,bo_db_over_xr,fastest,reason
+Large,False,1.040380701,1.128210405,0.9356137451,1.014598946,mlu_tile_sram_xreuse_bo,
+Small,False,0.9692090209,0.9914875581,0.9940827559,1.016933048,mlu_blas_style,
+Medium,True,0.963592673,0.9790690947,0.9722669706,0.9878827116,mlu_tile_nram_db,

@@ -1,0 +1,153 @@
+--- a/src/utils/handle.cpp
++++ b/src/utils/handle.cpp
+@@ -38,12 +38,12 @@
+ 
+ #if defined(HAVE_MLU)
+     // cnrtSetDevice((*handle)->device_id);
+-    cnrtInit(0);
+-    cnrtDev_t dev;
+-    cnrtGetDeviceHandle(&dev, (*handle)->device_id);
+-    cnrtSetCurrentDevice(dev);
++    if (cnrtSetDevice((*handle)->device_id) != cnrtSuccess) {
++        free(*handle);
++        return DN_ERROR_INTERNAL_ERROR;
++    }
+     // if (cnrtQueueCreate(&((*handle)->mlu_queue)) != CNRT_RET_SUCCESS) {
+-    if (cnrtCreateQueue(&((*handle)->mlu_queue)) != CNRT_RET_SUCCESS) {
++    if (cnrtQueueCreate(&((*handle)->mlu_queue)) != cnrtSuccess) {
+         free(*handle);
+         return DN_ERROR_INTERNAL_ERROR;
+     }
+@@ -67,7 +67,7 @@
+ #if defined(HAVE_MLU)
+     if (handle->owns_stream && handle->mlu_queue) {
+         // cnrtQueueDestroy(handle->mlu_queue);
+-        cnrtDestroyQueue(handle->mlu_queue);
++        cnrtQueueDestroy(handle->mlu_queue);
+     }
+ #elif defined(HAVE_METAX)
+     if (handle->owns_stream && handle->metax_stream) {
+@@ -87,7 +87,7 @@
+ 
+ #if defined(HAVE_MLU)
+     // if (cnrtSetDevice(device) != CNRT_RET_SUCCESS) {
+-    if (cnrtSetCurrentDevice(device) != CNRT_RET_SUCCESS) {
++    if (cnrtSetDevice(device) != cnrtSuccess) {
+         return DN_ERROR_INTERNAL_ERROR;
+     }
+ #elif defined(HAVE_METAX)
+@@ -115,7 +115,7 @@
+ #if defined(HAVE_MLU)
+         if (handle->mlu_queue)
+             // cnrtQueueDestroy(handle->mlu_queue);
+-            cnrtDestroyQueue(handle->mlu_queue);
++            cnrtQueueDestroy(handle->mlu_queue);
+ #elif defined(HAVE_METAX)
+         if (handle->metax_stream)
+             metaxStreamDestroy(handle->metax_stream);
+@@ -147,7 +147,7 @@
+ 
+ #if defined(HAVE_MLU)
+     // if (cnrtQueueSync(handle->mlu_queue) != CNRT_RET_SUCCESS) {
+-    if (cnrtSyncQueue(handle->mlu_queue) != CNRT_RET_SUCCESS) {
++    if (cnrtQueueSync(handle->mlu_queue) != cnrtSuccess) {
+         return DN_ERROR_EXECUTION_FAILED;
+     }
+ #elif defined(HAVE_METAX)
+--- a/src/utils/memory.cpp
++++ b/src/utils/memory.cpp
+@@ -12,7 +12,7 @@
+         return DN_ERROR_INVALID_VALUE;
+ 
+ #if defined(HAVE_MLU)
+-    if (cnrtMalloc(ptr, size) != CNRT_RET_SUCCESS) {
++    if (cnrtMalloc(ptr, size) != cnrtSuccess) {
+         return DN_ERROR_ALLOC_FAILED;
+     }
+ #elif defined(HAVE_METAX)
+@@ -28,7 +28,7 @@
+         return DN_ERROR_INVALID_VALUE;
+ 
+ #if defined(HAVE_MLU)
+-    if (cnrtFree(ptr) != CNRT_RET_SUCCESS) {
++    if (cnrtFree(ptr) != cnrtSuccess) {
+         return DN_ERROR_INTERNAL_ERROR;
+     }
+ #elif defined(HAVE_METAX)
+@@ -44,7 +44,7 @@
+         return DN_ERROR_INVALID_VALUE;
+ 
+ #if defined(HAVE_MLU)
+-    if (cnrtMemset(ptr, value, size) != CNRT_RET_SUCCESS) {
++    if (cnrtMemset(ptr, value, size) != cnrtSuccess) {
+         return DN_ERROR_ALLOC_FAILED;
+     }
+ #elif defined(HAVE_METAX)
+@@ -66,8 +66,8 @@
+ #if defined(HAVE_MLU)
+     cnrtQueue_t queue = (cnrtQueue_t)stream;
+     // if (cnrtMemcpyAsync(dst, const_cast<void *>(src), size, queue, cnrtMemcpyHostToDev) !=
+-    if (cnrtMemcpyAsync(dst, const_cast<void *>(src), size, queue, CNRT_MEM_TRANS_DIR_HOST2DEV) !=
+-        CNRT_RET_SUCCESS) {
++    if (cnrtMemcpyAsync(dst, const_cast<void *>(src), size, queue, cnrtMemcpyHostToDev) !=
++        cnrtSuccess) {
+         return DN_ERROR_EXECUTION_FAILED;
+     }
+     // if (cnrtMemcpy(dst, const_cast<void *>(src), size, CNRT_MEM_TRANS_DIR_HOST2DEV) != CNRT_RET_SUCCESS) {
+@@ -95,7 +95,7 @@
+ #if defined(HAVE_MLU)
+     cnrtQueue_t queue = (cnrtQueue_t)stream;
+     // if (cnrtMemcpyAsync(dst, src, size, queue, cnrtMemcpyHostToDev) != CNRT_RET_SUCCESS) {
+-    if (cnrtMemcpyAsync(dst, src, size, queue, CNRT_MEM_TRANS_DIR_DEV2HOST) != CNRT_RET_SUCCESS) {
++    if (cnrtMemcpyAsync(dst, src, size, queue, cnrtMemcpyDevToHost) != cnrtSuccess) {
+         return DN_ERROR_EXECUTION_FAILED;
+     }
+     // if (cnrtMemcpy(dst, src, size, CNRT_MEM_TRANS_DIR_DEV2HOST) != CNRT_RET_SUCCESS) {
+--- a/src/gemv.cpp
++++ b/src/gemv.cpp
+@@ -8,7 +8,7 @@
+ #define CNRT_CHECK(expr)                                                                               \
+     do {                                                                                               \
+         cnrtRet_t _ret = (expr);                                                                       \
+-        if (_ret != CNRT_RET_SUCCESS) {                                                                \
++        if (_ret != cnrtSuccess) {                                                                \
+             std::fprintf(stderr, "CNRT error %d at %s:%d\\n", static_cast<int>(_ret), __FILE__,       \
+                          __LINE__);                                                                    \
+             return DN_ERROR_EXECUTION_FAILED;                                                          \
+@@ -168,20 +168,20 @@
+     // mlu_BLAS_sGEMV(c_trans, m, n, *alpha, d_A, actual_lda, d_x, incx, *beta, d_y, incy, stream);
+     // mlu_BLAS_sGEMV_union1(c_trans, m, n, *alpha, d_A, actual_lda, d_x, incx, *beta, d_y, incy, stream);
+     cnrtNotifier_t start, end; // 创建计时器
+-    CNRT_CHECK(cnrtCreateNotifier(&start));
+-    CNRT_CHECK(cnrtCreateNotifier(&end));
++    CNRT_CHECK(cnrtNotifierCreate(&start));
++    CNRT_CHECK(cnrtNotifierCreate(&end));
+ 
+     CNRT_CHECK(cnrtPlaceNotifier(start, (cnrtQueue_t)stream));
+     mlu_BLAS_sGEMV(handle,c_trans, m, n, *alpha, d_A, actual_lda, d_x, incx, *beta, d_y, incy, stream);
+     CNRT_CHECK(cnrtPlaceNotifier(end, (cnrtQueue_t)stream));
+ 
+-    cnrtSyncQueue((cnrtQueue_t)stream); // 等待设备执行完成
++    cnrtQueueSync((cnrtQueue_t)stream); // 等待设备执行完成
+ 
+     CNRT_CHECK(cnrtNotifierDuration(start, end, &duration)); // 计算运行时间
+     float duration_ms = duration / 1000.0f;
+     dnSetKernelDuration(handle, duration_ms); // 设置内核执行时间
+-    CNRT_CHECK(cnrtDestroyNotifier(&start));
+-    CNRT_CHECK(cnrtDestroyNotifier(&end));
++    CNRT_CHECK(cnrtNotifierDestroy(start));
++    CNRT_CHECK(cnrtNotifierDestroy(end));
+ #elif defined(HAVE_METAX)
+     metaX_BLAS_sGEMV(c_trans, m, n, *alpha, d_A, actual_lda, d_x, incx, *beta, d_y, incy, stream);
+ #endif
+--- a/src/kernels/mlu/gemv.mlu
++++ b/src/kernels/mlu/gemv.mlu
+@@ -972,7 +972,7 @@
+     cnrtQueue_t queue = (cnrtQueue_t)stream;
+ 
+     cnrtDim3_t k_dim;
+-    cnrtFunctionType_t k_type = CNRT_FUNC_TYPE_UNION1; 
++    cnrtFunctionType_t k_type = cnrtFuncTypeUnion1; 
+     
+     k_dim.x = MLU_CORE_DIM;
+     k_dim.y = MLU_CLUSTER_NUM;

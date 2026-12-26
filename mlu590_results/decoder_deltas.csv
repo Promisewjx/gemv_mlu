@@ -1,0 +1,7 @@
+shape,implementation,delta_ms_per_token,delta_gemv_ms_per_token,delta_attention_ms_per_token,delta_other_ms_per_token
+Large,tile_sram_db,-0.32453,-0.3322,0.00442,0.003238
+Large,tile_sram_xreuse,-1.01557,-1.04867,0.02808,0.004917
+Small,tile_sram_db,0.08865,-0.0155,0.105492,-0.0012969
+Small,tile_sram_xreuse,0.0241,-0.03285,0.059019,-0.0020418
+Medium,tile_sram_db,0.15666,0.08701,0.071179,-0.0012465
+Medium,tile_sram_xreuse,0.09117,0.09127,0.002853,-0.0024945

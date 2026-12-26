@@ -1,0 +1,14 @@
+/usr/bin/cmake -S/tmp/gemv590.O8s3ymz3/search_cnrt7 -B/tmp/gemv590.O8s3ymz3/search_cnrt7/build --check-build-system CMakeFiles/Makefile.cmake 0
+make  -f CMakeFiles/Makefile2 test_gemv
+make[1]: Entering directory '/tmp/gemv590.O8s3ymz3/search_cnrt7/build'
+/usr/bin/cmake -S/tmp/gemv590.O8s3ymz3/search_cnrt7 -B/tmp/gemv590.O8s3ymz3/search_cnrt7/build --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /tmp/gemv590.O8s3ymz3/search_cnrt7/build/CMakeFiles 7
+make  -f CMakeFiles/Makefile2 CMakeFiles/test_gemv.dir/all
+make[2]: Entering directory '/tmp/gemv590.O8s3ymz3/search_cnrt7/build'
+make  -f CMakeFiles/GEMV.dir/build.make CMakeFiles/GEMV.dir/depend
+make[3]: Entering directory '/tmp/gemv590.O8s3ymz3/search_cnrt7/build'
+[ 14%] Compiling MLU kernel src/kernels/mlu/gemv.mlu with cncc
+/usr/local/neuware/bin/cncc -c /tmp/gemv590.O8s3ymz3/search_cnrt7/src/kernels/mlu/gemv.mlu -o /tmp/gemv590.O8s3ymz3/search_cnrt7/build/src_kernels_mlu_gemv.o -I/tmp/gemv590.O8s3ymz3/search_cnrt7/include -I/usr/local/neuware/include --bang-mlu-arch=mtp_592 -DNRAM_CHUNK_FLOATS=1024 -DTILE_SRAM_BLOCK_ROWS=8 -DUNROLL_FACTOR=1 -O2
+make[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/search_cnrt7/build'
+make[2]: Leaving directory '/tmp/gemv590.O8s3ymz3/search_cnrt7/build'
+make[1]: Leaving directory '/tmp/gemv590.O8s3ymz3/search_cnrt7/build'

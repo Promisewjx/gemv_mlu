@@ -1,0 +1,7 @@
+python3 -B reproduce/check.py --prepack
+Wed Dec 23 04:15:40 UTC 2026
+required measurements complete /tmp/gemv590_verify._mn77v2s/out
+Byte-identical regenerated artifacts 25
+00_env_info.txt SUMMARY_REPORT.md build_audit.csv command_issues.csv commands.csv decoder_deltas.csv decoder_failed_verification.csv decoder_measured.csv decoder_missing.csv decoder_pairs.csv decoder_speedup.svg device_samples.csv gemv_cases.csv gemv_observations.csv gemv_runs.csv gemv_summary.csv migration.svg paired_cases.csv paired_summary.csv run_status.csv search_audit.csv search_decoder.csv search_gemv_cases.csv summary_metrics.json throughput.csv
+exit_code=0
+Wed Dec 23 04:15:41 UTC 2026

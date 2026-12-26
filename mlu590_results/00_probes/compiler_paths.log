@@ -1,0 +1,74 @@
+/usr/local/gcc-11.4.0/bin/c++
+/usr/local/gcc-11.4.0/bin/c++
+c++ (GCC) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/local/gcc-11.4.0/bin/g++
+/usr/local/gcc-11.4.0/bin/g++
+g++ (GCC) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/bin/c++
+/usr/bin/c++
+c++ (GCC) 8.5.0 20210514 (Anolis 8.5.0-18.0.4)
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/local/gcc-11.4.0/bin/g++
+/usr/local/gcc-11.4.0/bin/g++
+g++ (GCC) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/local/gcc-11.4.0/bin/gcc
+/usr/local/gcc-11.4.0/bin/gcc
+gcc (GCC) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+/usr/bin/cc
+/usr/bin/gcc
+cc (GCC) 8.5.0 20210514 (Anolis 8.5.0-18.0.4)
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+cndrv-3.1.2-1.an8.aarch64
+cndev-6.5.15-1.an8.aarch64
+cncodec3-2.1.1-1.an8.aarch64
+cnlicense-1.2.0-1.an8.aarch64
+cntoolkit-cloud-4.1.2-1.an8.aarch64
+cntopo-1.7.2-1.an8.aarch64
+cntoolkit-4.1.2-1.an8.aarch64
+cnbin-2.1.2-1.an8.aarch64
+cnpapi-4.1.1-1.an8.aarch64
+cnrtc-0.7.3-1.an8.aarch64
+cnsanitizer-0.9.2-1.an8.aarch64
+cngdb-4.1.1-1.an8.aarch64
+cncl-1.25.0-1.an8.aarch64
+cnlight-1.2.1-1.aarch64
+cnas-5.1.2-1.an8.aarch64
+cncc-5.1.2-1.an8.aarch64
+cnpx-1.4.0-1.an8.aarch64
+cnnlextra-2.1.0-1.an8.aarch64
+cnrt-7.1.1-1.an8.aarch64
+cnperf-6.1.2-1.an8.aarch64
+cnjpeg-0.2.0-1.an8.aarch64
+cnnl-2.0.3-1.an8.aarch64
+NAME="Anolis OS"
+VERSION="8.8"
+ID="anolis"
+ID_LIKE="rhel fedora centos"
+VERSION_ID="8.8"
+PLATFORM_ID="platform:an8"
+PRETTY_NAME="Anolis OS 8.8"
+ANSI_COLOR="0;31"
+HOME_URL="https://openanolis.cn/"
+

@@ -7,8 +7,12 @@
 #include <random>
 #include <map>
 
-#include <cnrt.h>
+#include "utils/mlu_compat.h"
 #include "GemvLibrary.h"
+
+#ifndef MLU_ARCH_STR
+#define MLU_ARCH_STR "270"
+#endif
 
 // 解析命令行参数
 std::map<std::string, std::string> parse_args(int argc, char* argv[]) {
@@ -49,9 +53,11 @@ int main(int argc, char* argv[]) {
     std::string include_path = project_root + "/include";
     std::string output_so_path = "./gemv_kernel.so";
 
+    std::string mlu_arch = args.count("--mlu_arch") ? args["--mlu_arch"] : std::string(MLU_ARCH_STR);
     std::string compile_cmd = std::string(CNCC_COMPILER_PATH) + " " + kernel_path + " -o " + output_so_path + " --shared";
     compile_cmd += " -fPIC";
-    compile_cmd += " --bang-mlu-arch=mtp_270";
+    compile_cmd += " --bang-mlu-arch=mtp_" + mlu_arch;
+    compile_cmd += " -DGEMV_MLU_ARCH=" + mlu_arch;
     compile_cmd += " -I" + include_path;
     compile_cmd += " -DSRAM_BLOCK_ROWS=" + std::to_string(sram_block_rows);
     compile_cmd += " -DNRAM_CHUNK_FLOATS=" + std::to_string(nram_chunk_floats);
@@ -83,9 +89,9 @@ int main(int argc, char* argv[]) {
 
     // === 5. 初始化MLU设备和数据 ===
     // 底层初始化
-    cnrtInit(0);
+    gemv_cnrt_set_device(0);
     cnrtQueue_t queue;
-    cnrtCreateQueue(&queue);
+    gemv_cnrt_queue_create(&queue);
 
     DnHandle_t dn_handle;
     dnCreate(&dn_handle);                 
@@ -111,9 +117,9 @@ int main(int argc, char* argv[]) {
     cnrtMalloc((void**)&d_x, x_size * sizeof(float));
     cnrtMalloc((void**)&d_y, y_size * sizeof(float));
 
-    cnrtMemcpy(d_A, h_A, a_size * sizeof(float), CNRT_MEM_TRANS_DIR_HOST2DEV);
-    cnrtMemcpy(d_x, h_x, x_size * sizeof(float), CNRT_MEM_TRANS_DIR_HOST2DEV);
-    cnrtMemcpy(d_y, h_y, y_size * sizeof(float), CNRT_MEM_TRANS_DIR_HOST2DEV);
+    gemv_cnrt_memcpy_h2d_sync(d_A, h_A, a_size * sizeof(float));
+    gemv_cnrt_memcpy_h2d_sync(d_x, h_x, x_size * sizeof(float));
+    gemv_cnrt_memcpy_h2d_sync(d_y, h_y, y_size * sizeof(float));
 
 
     // === 6. 执行与计时 ===
@@ -123,14 +129,14 @@ int main(int argc, char* argv[]) {
     // 正式计时
     const int iterations = 10;
     cnrtNotifier_t start, end;
-    cnrtCreateNotifier(&start);
-    cnrtCreateNotifier(&end);
+    gemv_cnrt_notifier_create(&start);
+    gemv_cnrt_notifier_create(&end);
     cnrtPlaceNotifier(start, queue);
     for (int i = 0; i < iterations; ++i) {
         mlu_sgemv(dn_handle, trans, m, n, alpha, d_A, lda, d_x, incx, beta, d_y, incy, queue);
     }
     cnrtPlaceNotifier(end, queue);
-    cnrtSyncQueue(queue);
+    gemv_cnrt_queue_sync(queue);
 
     float time_ms;
     cnrtNotifierDuration(start, end, &time_ms);
@@ -145,8 +151,8 @@ int main(int argc, char* argv[]) {
     cnrtFree(d_A); cnrtFree(d_x); cnrtFree(d_y);
     delete[] h_A; delete[] h_x; delete[] h_y;
     dnDestroy(dn_handle); // 使用你的API销毁句柄
-    cnrtDestroyQueue(queue);
-    cnrtDestroyNotifier(&start);
-    cnrtDestroyNotifier(&end);
+    gemv_cnrt_queue_destroy(queue);
+    gemv_cnrt_notifier_destroy(&start);
+    gemv_cnrt_notifier_destroy(&end);
     return 0;
 }

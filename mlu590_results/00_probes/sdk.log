@@ -1,0 +1,66 @@
+*** LICENSE AGREEMENT ***
+By using this software you agree to fully comply with the terms and
+conditions of the EULA (End User License Agreement). The EULA is located
+at /usr/local/neuware/EULA-CN.pdf. If you do not agree to the terms and
+conditions of the EULA, do not use the software.
+total 5204
+drwxr-xr-x  2 root root    4096 Jun 24  2025 .
+drwxr-xr-x 10 root root     195 Jun 24  2025 ..
+-rw-r--r--  1 root root  277031 Apr 21  2025 cn_api.h
+-rw-r--r--  1 root root   49499 Jan 15  2025 cncl.h
+-rw-r--r--  1 root root   23566 Apr 21  2025 cncodec_v3_common.h
+-rw-r--r--  1 root root   19943 Apr 21  2025 cncodec_v3_dec.h
+-rw-r--r--  1 root root   54993 Apr 21  2025 cncodec_v3_enc.h
+-rw-r--r--  1 root root  208534 Apr 21  2025 cndev.h
+-rw-r--r--  1 root root   15119 Apr 21  2025 cnjpeg.h
+-rw-r--r--  1 root root    1937 Mar 13  2025 cnlight.h
+-rw-r--r--  1 root root    3730 Mar 13  2025 cnlight_annotated_traceme.h
+-rw-r--r--  1 root root    2090 Mar 13  2025 cnlight_common.h
+-rw-r--r--  1 root root    2434 Mar 13  2025 cnlight_event.h
+-rwxr-xr-x  1 root root    3245 Mar 13  2025 cnlight_graph.h
+-rw-r--r--  1 root root    8038 Mar 13  2025 cnlight_node.h
+-rw-r--r--  1 root root    2856 Mar 13  2025 cnlight_scoped_annotation.h
+-rw-r--r--  1 root root    4344 Mar 13  2025 cnlight_traceme.h
+-rw-r--r--  1 root root    3064 Mar 13  2025 cnlight_traceme_encode.h
+-rw-r--r--  1 root root    4798 Mar 13  2025 cnlight_tracer.h
+-rw-r--r--  1 root root    2374 Mar 13  2025 cnlight_types.h
+-rw-r--r--  1 root root 2305389 Mar 21  2025 cnnl.h
+-rw-r--r--  1 root root  782361 Mar 26  2025 cnnl_extra.h
+-rw-r--r--  1 root root    1663 Apr 21  2025 cnpapi.h
+-rw-r--r--  1 root root   33127 Apr 21  2025 cnpapi_activity_api.h
+-rw-r--r--  1 root root    4042 Apr 21  2025 cnpapi_callback_api.h
+-rw-r--r--  1 root root    2911 Apr 21  2025 cnpapi_callback_api_types.h
+-rw-r--r--  1 root root    1248 Apr 21  2025 cnpapi_checkpoint_api.h
+-rw-r--r--  1 root root    1461 Apr 21  2025 cnpapi_cncl_id.h
+-rw-r--r--  1 root root    1816 Apr 21  2025 cnpapi_cncodec_v3_id.h
+-rw-r--r--  1 root root   12515 Apr 21  2025 cnpapi_cndrv_id.h
+-rw-r--r--  1 root root    2570 Apr 21  2025 cnpapi_cnjpeg_id.h
+-rw-r--r--  1 root root   23908 Apr 21  2025 cnpapi_cnnl_extra_id.h
+-rw-r--r--  1 root root   56876 Apr 21  2025 cnpapi_cnnl_id.h
+-rw-r--r--  1 root root    1430 Apr 21  2025 cnpapi_cnpx_id.h
+-rw-r--r--  1 root root   19626 Apr 21  2025 cnpapi_cnrt_id.h
+-rw-r--r--  1 root root    3532 Apr 21  2025 cnpapi_generated_cncl_params.h
+-rw-r--r--  1 root root    3974 Apr 21  2025 cnpapi_generated_cncodec_v3_params.h
+-rw-r--r--  1 root root   26412 Apr 21  2025 cnpapi_generated_cndrv_params.h
+-rw-r--r--  1 root root    6630 Apr 21  2025 cnpapi_generated_cnjpeg_params.h
+-rw-r--r--  1 root root   78681 Apr 21  2025 cnpapi_generated_cnnl_extra_params.h
+-rw-r--r--  1 root root  178693 Apr 21  2025 cnpapi_generated_cnnl_params.h
+-rw-r--r--  1 root root    2910 Apr 21  2025 cnpapi_generated_cnpx_params.h
+-rw-r--r--  1 root root   20606 Apr 21  2025 cnpapi_generated_cnrt_params.h
+-rw-r--r--  1 root root   18691 Apr 21  2025 cnpapi_pmu_api.h
+-rw-r--r--  1 root root    8461 Apr 21  2025 cnpapi_pmu_api_host.h
+-rw-r--r--  1 root root    1637 Apr 21  2025 cnpapi_types.h
+-rw-r--r--  1 root root    1209 Apr 21  2025 cnperf_api.h
+-rw-r--r--  1 root root    3729 Apr 21  2025 cnperf_api_parser.h
+-rw-r--r--  1 root root     724 Apr 21  2025 cnperf_api_record_data.h
+-rw-r--r--  1 root root    3919 Apr 21  2025 cnperf_api_types.h
+-rw-r--r--  1 root root    6646 Apr 21  2025 cnpx.h
+-rw-r--r--  1 root root   12014 Apr 21  2025 cnpx_internal_defs.h
+-rw-r--r--  1 root root    4133 Apr 21  2025 cnpx_internal_types.h
+-rw-r--r--  1 root root    5140 Apr 21  2025 cnpx_macro_utils.h
+-rw-r--r--  1 root root    9303 Apr 21  2025 cnpx_payload.h
+-rw-r--r--  1 root root    8083 Apr 21  2025 cnpx_payload_helper.h
+-rw-r--r--  1 root root  233794 Apr 21  2025 cnrt.h
+-rw-r--r--  1 root root   10162 Apr 21  2025 cnrtc.h
+-rw-r--r--  1 root root   31072 Dec  5  2024 cntopo.h
+-rw-r--r--  1 root root  596770 Mar  4  2025 mlu_op.h

@@ -1,0 +1,2 @@
+device 0 PCI=0000:0f:00.0
+reference_copy and explicit_wait: 16 rounds each, 16384 int32/round PASS

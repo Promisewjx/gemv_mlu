@@ -6,11 +6,13 @@ import csv
 import datetime
 import math
 import os
+import random
 import subprocess
 from pathlib import Path
 
 from GPyOpt.methods import BayesianOptimization
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 DEFAULT_SHAPES = ((256, 1024), (512, 2048), (1024, 4096))
@@ -37,6 +39,7 @@ def parse_args():
     parser.add_argument("--warmup", type=int, default=10)
     parser.add_argument("--layers", type=int, default=1)
     parser.add_argument("--seed", type=int, default=20260925)
+    parser.add_argument("--optimizer-seed", type=int, default=None)
     parser.add_argument("--mlu-arch", default="270")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--build-dir", default="build/bo_decoder")
@@ -143,7 +146,7 @@ class DecoderTuner:
             text=True,
         )
         subprocess.run(
-            ["cmake", "--build", str(self.build_dir), f"-j{self.args.jobs}"],
+            ["cmake", "--build", str(self.build_dir), f"-j{self.args.jobs}", "--target", "decoder_decode"],
             check=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -250,6 +253,9 @@ def main():
     rows_domain = parse_int_list(args.rows_domain)
     unroll_domain = parse_int_list(args.unroll_domain)
     tuner = DecoderTuner(args, shapes)
+    if args.optimizer_seed is not None:
+        random.seed(args.optimizer_seed)
+        np.random.seed(args.optimizer_seed)
     optimizer = BayesianOptimization(
         f=tuner.evaluate,
         domain=[

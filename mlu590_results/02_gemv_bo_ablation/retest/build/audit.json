@@ -1,0 +1,17 @@
+{
+  "cache": {
+    "MLU_ARCH": "592",
+    "HAVE_MLU": "ON",
+    "CMAKE_CXX_FLAGS": "-O2",
+    "GEMV_ENABLE_CNBLAS": "OFF",
+    "GEMV_NRAM_CHUNK_FLOATS": "256",
+    "GEMV_TILE_SRAM_BLOCK_ROWS": "32",
+    "GEMV_UNROLL_FACTOR": "2"
+  },
+  "build_path": "/tmp/gemv590.O8s3ymz3/real/retest",
+  "cncc_rule": "/usr/local/neuware/bin/cncc -c /tmp/gemv590.O8s3ymz3/adapted/src/kernels/mlu/gemv.mlu -o /tmp/gemv590.O8s3ymz3/real/retest/src_kernels_mlu_gemv.o -I/tmp/gemv590.O8s3ymz3/adapted/include -I/usr/local/neuware/include --bang-mlu-arch=mtp_592 -DNRAM_CHUNK_FLOATS=256 -DTILE_SRAM_BLOCK_ROWS=32 -DUNROLL_FACTOR=2 -O2",
+  "actual_cncc": [
+    "/usr/local/neuware/bin/cncc -c /tmp/gemv590.O8s3ymz3/adapted/src/kernels/mlu/gemv.mlu -o /tmp/gemv590.O8s3ymz3/real/retest/src_kernels_mlu_gemv.o -I/tmp/gemv590.O8s3ymz3/adapted/include -I/usr/local/neuware/include --bang-mlu-arch=mtp_592 -DNRAM_CHUNK_FLOATS=256 -DTILE_SRAM_BLOCK_ROWS=32 -DUNROLL_FACTOR=2 -O2"
+  ],
+  "object_sha256": "24f15a24ee25a2da523be946d8758ef1cc2de1e4b198eebd0fac19f7456f82ba"
+}

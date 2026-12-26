@@ -24,6 +24,7 @@ A Cambricon MLU implementation and benchmark suite for single-precision GEMV (`s
 │   └── utils/                  # Memory and handle helpers
 ├── tests/test_gemv.cpp         # Correctness and timing tests
 ├── autotuner/                  # Benchmark and tuning scripts
+├── mlu590_results/             # Verified MLU590-M9C benchmarks, logs, and offline reproduction suite
 └── CMakeLists.txt
 ```
 
@@ -32,9 +33,14 @@ A Cambricon MLU implementation and benchmark suite for single-precision GEMV (`s
 ```bash
 mkdir -p build
 cd build
+# For Cambricon MLU270 (mtp_270, CNRT 4.x):
 cmake -DHAVE_MLU=ON -DMLU_ARCH=270 ..
+# Or for Cambricon MLU590 (mtp_592, Neuware 4.x / CNRT 7.x):
+# cmake -DHAVE_MLU=ON -DMLU_ARCH=592 ..
 make -j
 ```
+
+Cross-generational SDK and ISA differences between MLU270 (`CNRT 4.x`, `__sync_copy_*`) and MLU590 (`CNRT 7.x`, `__sync_io` / `__sync_move`) are handled automatically at compile time via `include/utils/mlu_compat.h` and `GEMV_MLU_ARCH`.
 
 Useful compile-time parameters:
 
@@ -533,3 +539,59 @@ The current phase-one prototype does not claim a true prefill GEMM result: this 
 contains GEMV kernels but no GEMM implementation. The report therefore measures the decode
 path directly and records the prefill comparison as a limitation. A true prefill-vs-decode
 comparison requires adding or linking a GEMM path in a follow-up step.
+
+## Cross-Generational Cambricon MLU590-M9C Results
+
+Full cross-generational benchmarks and reproducible audit logs on a Phytium S5000C + **Cambricon MLU590-M9C** server (`40 GB` HBM2e, `2.0 TB/s` peak bandwidth, Driver `5.10.35`, Neuware `4.1.2`, `CNRT 7.1.1`, `cncc 5.1.2 --bang-mlu-arch=mtp_592 -O2`) under an isomorphic `UNION1` `(4, 4, 1)` 16-core logical grid are archived under [`mlu590_results/`](mlu590_results/SUMMARY_REPORT.md).
+
+### Build & Autotune on MLU590
+
+```bash
+cmake -S . -B build -DHAVE_MLU=ON -DMLU_ARCH=592 -DBUILD_TESTS=ON -DBUILD_APPS=ON
+cmake --build build -j
+
+# Run 33-case GEMV microbenchmark BO on MLU590
+python3 autotuner/tune_gemv.py --mlu-arch 592 --iterations 50 --repeat 1
+
+# Run per-shape Decoder BO on MLU590
+MPLCONFIGDIR=/tmp/mplconfig python3 autotuner/tune_decoder.py \
+  --mlu-arch 592 --iterations 20 --repeat 1 --tokens 100 --warmup 10 --shapes 1024:4096
+```
+
+### MLU590 33-Case GEMV Microbenchmark (3-Repeat Average, 11/11 Configs 33/33 PASS)
+
+`default` uses `(256, 16, 1)`, `bo` uses the local discrete BO selection `(256, 32, 2)`, and `legacy` evaluates the MLU270 optimal configuration `(1024, 16, 2)` on the same MLU590 card:
+
+| Configuration `(Bk, Br, U)` | Pass | GMean (ms) | Speedup vs. `baseline` | Speedup vs. `default/db` | Unit-Stride (vs. `db`) | Non-Unit-Stride (vs. `db`) | Max Speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `default/baseline (256,16,1)` | 33/33 | 2.5056 | 1.0000x | 0.0950x | 0.0519x | 0.1805x | 1.0000x |
+| `default/tile_nram (256,16,1)` | 33/33 | 0.3236 | 7.7426x | 0.7355x | 0.9363x | 0.5691x | 141.0539x |
+| `default/tile_nram_db (256,16,1)` | 33/33 | 0.2998 | 8.3576x | 0.7939x | 1.0681x | 0.5793x | 197.2941x |
+| `default/tile_sram (256,16,1)` | 33/33 | 0.2565 | 9.7667x | 0.9278x | 0.8785x | 0.9831x | 126.9351x |
+| `default/tile_sram_db (256,16,1)` | 33/33 | 0.2380 | 10.5272x | 1.0000x | 1.0000x | 1.0000x | 172.6691x |
+| `default/blas_style (256,16,1)` | 33/33 | 0.2441 | 10.2654x | 0.9751x | 0.9635x | 0.9877x | 171.9416x |
+| `default/tile_sram_xreuse (256,16,1)` | 33/33 | 0.2044 | 12.2584x | 1.1644x | 0.9427x | 1.4574x | 160.8425x |
+| `bo/tile_sram_db (256,32,2)` | 33/33 | 0.2094 | 11.9655x | 1.1366x | 1.0524x | 1.2335x | 180.0905x |
+| `bo/tile_sram_xreuse (256,32,2)` | 33/33 | 0.1834 | **13.6604x** | **1.2976x** | 0.9826x | **1.7438x** | 160.2449x |
+| `legacy/tile_sram_db (1024,16,2)` | 33/33 | 0.2018 | 12.4173x | 1.1795x | **1.2651x** | 1.0950x | **290.8148x** |
+| `legacy/tile_sram_xreuse (1024,16,2)` | 33/33 | **0.1710** | **14.6496x** | **1.3916x** | 1.2466x | 1.5642x | 280.4286x |
+
+- On `2000x2000` unit-stride matrices, `legacy/tile_sram_db` and `legacy/tile_sram_xreuse` reach **38.67 GB/s (19.31 GFLOP/s)** and **36.23 GB/s (18.09 GFLOP/s)** logical effective bandwidth under the 16-core `UNION1` logical grid.
+- Unit-stride and non-unit-stride workloads exhibit opposite tiling preferences under HBM2e: large reduction chunks (`Bk=1024`) maximize contiguous HBM2e burst efficiency and reduce `__sync_all()` frequency by 75%, whereas tall row blocks (`Br=32`) double shared-SRAM row reuse (`Rx: 16 -> 32`) and boost non-unit-stride performance to **1.7438x** (`+74.38%`) over default `tile_sram_db`.
+
+### MLU590 Single-Token 1000-Step Decoder Evaluation (`tokens=1000, warmup=20, repeat=3`, 27/27 PASS)
+
+| Shape (`H:I`) | Baseline (`ms/tok`) | Default `tile_sram_db` (`ms/tok` / Speedup) | Best Backend & `(Bk, Br, U)` | Best `ms/token` | End-to-End Speedup | GEMV % / Attn % / Other % |
+|---|---:|---:|---|---:|---:|---:|
+| Small (`256:1024`) | 27.1133 | 2.7904 / 9.7165x | `mlu_blas_style (256,16,1)` | **2.7852** | **9.7346x** | 88.45% / 10.31% / 1.23% |
+| Medium (`512:2048`) | 102.6010 | 4.1463 / 24.7451x | `mlu_tile_nram_db (256,16,1)` | **4.0612** | **25.2636x** | 85.29% / 13.25% / 1.44% |
+| Large (`1024:4096`) | 404.9390 | 8.3613 / 48.4302x | `mlu_tile_sram_xreuse_bo (1024,16,8)` | **7.9211** | **51.1214x** | 84.40% / 14.24% / 1.35% |
+
+*(Note: On Large `1024:4096`, `mlu_tile_sram_db_bo (1024,16,8)` achieves `8.0368 ms/token` / `50.3859x`, and the GEMV projection wall-clock sub-path drops from `403.60 ms/token` to `6.685 ms/token`, delivering a **60.37x** sub-path speedup.)*
+
+### Offline Checksum & Byte-Identical Report Verification
+
+```bash
+cd mlu590_results
+python3 -B reproduce/check.py
+```

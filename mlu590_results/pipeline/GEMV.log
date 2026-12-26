@@ -1,0 +1,194 @@
+configure 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+terminal 0
+after_0 0
+search audit {'budget': 50, 'initial': 5, 'acquisitions': 6, 'history_count': 11, 'unique': 9, 'cached': 0, 'build_attempts': 11, 'build_failures': 0, 'penalties': 0, 'benchmark_starts': 11, 'valid_measurements': 11, 'early': True, 'stop': 'distance <= eps', 'best': {'eval': 3, 'params': [256, 32, 2], 'objective': 0.238523928}, 'reason': None}
+configure 0
+build 0
+sha256 0
+ldd 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+tile_sram_db_run1_0 0
+tile_sram_db_run1 0
+tile_sram_db_run1 rc 0 pass 33 valid timing 33 []
+tile_sram_db_run2_0 0
+tile_sram_db_run2_1 0
+tile_sram_db_run2 0
+tile_sram_db_run2 rc 0 pass 33 valid timing 33 []
+tile_sram_db_run3_0 0
+tile_sram_db_run3_1 0
+tile_sram_db_run3 0
+tile_sram_db_run3 rc 0 pass 33 valid timing 33 []
+tile_sram_xreuse_run1_0 0
+tile_sram_xreuse_run1_1 0
+tile_sram_xreuse_run1 0
+tile_sram_xreuse_run1 rc 0 pass 33 valid timing 33 []
+tile_sram_xreuse_run2_0 0
+tile_sram_xreuse_run2_1 0
+tile_sram_xreuse_run2 0
+tile_sram_xreuse_run2 rc 0 pass 33 valid timing 33 []
+tile_sram_xreuse_run3_0 0
+tile_sram_xreuse_run3_1 0
+tile_sram_xreuse_run3 0
+tile_sram_xreuse_run3 rc 0 pass 33 valid timing 33 []
+after_0 0
+after_1 0
+configure 0
+build 0
+sha256 0
+ldd 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+tile_sram_db_run1_0 0
+tile_sram_db_run1 0
+tile_sram_db_run1 rc 0 pass 33 valid timing 33 []
+tile_sram_db_run2_0 0
+tile_sram_db_run2_1 0
+tile_sram_db_run2 0
+tile_sram_db_run2 rc 0 pass 33 valid timing 33 []
+tile_sram_db_run3_0 0
+tile_sram_db_run3_1 0
+tile_sram_db_run3 0
+tile_sram_db_run3 rc 0 pass 33 valid timing 33 []
+tile_sram_xreuse_run1_0 0
+tile_sram_xreuse_run1_1 0
+tile_sram_xreuse_run1 0
+tile_sram_xreuse_run1 rc 0 pass 33 valid timing 33 []
+tile_sram_xreuse_run2_0 0
+tile_sram_xreuse_run2_1 0
+tile_sram_xreuse_run2 0
+tile_sram_xreuse_run2 rc 0 pass 33 valid timing 33 []
+tile_sram_xreuse_run3_0 0
+tile_sram_xreuse_run3_1 0
+tile_sram_xreuse_run3 0
+tile_sram_xreuse_run3 rc 0 pass 33 valid timing 33 []
+after_0 0
+after_1 0
+configure 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+terminal 0
+after_0 0
+search audit {'budget': 20, 'initial': 5, 'acquisitions': 20, 'history_count': 25, 'unique': 24, 'cached': 1, 'build_attempts': 24, 'build_failures': 0, 'penalties': 0, 'benchmark_starts': 24, 'valid_measurements': 24, 'early': False, 'stop': 'budget', 'best': {'eval': 18, 'params': [1024, 16, 8], 'objective': 9.36491}, 'reason': None}
+configure 0
+build 0
+sha256 0
+ldd 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+default 0
+after_0 0
+after_1 0
+[{'backend': 'mlu_baseline', 'verify': 'PASS', 'ms_per_token': 404.939, 'repeats': [404.9621, 404.9237, 404.9297], 'gemv_pct': 99.6669, 'attention_pct': 0.305784, 'other_pct': 0.0272354}, {'backend': 'mlu_tile_nram', 'verify': 'PASS', 'ms_per_token': 8.94477, 'repeats': [8.9349, 8.9458, 8.9536], 'gemv_pct': 86.6724, 'attention_pct': 12.1894, 'other_pct': 1.13716}, {'backend': 'mlu_tile_nram_db', 'verify': 'PASS', 'ms_per_token': 8.29564, 'repeats': [8.3058, 8.2955, 8.2856], 'gemv_pct': 85.4565, 'attention_pct': 13.3116, 'other_pct': 1.23073}, {'backend': 'mlu_tile_sram', 'verify': 'PASS', 'ms_per_token': 9.08353, 'repeats': [9.0868, 9.0885, 9.0752], 'gemv_pct': 86.6708, 'attention_pct': 12.2067, 'other_pct': 1.12146}, {'backend': 'mlu_tile_sram_db', 'verify': 'PASS', 'ms_per_token': 8.36129, 'repeats': [8.3765, 8.3675, 8.3399], 'gemv_pct': 85.46, 'attention_pct': 13.3156, 'other_pct': 1.22307}, {'backend': 'mlu_tile_sram_xreuse', 'verify': 'PASS', 'ms_per_token': 8.93669, 'repeats': [8.935, 8.9391, 8.9359], 'gemv_pct': 86.546, 'attention_pct': 12.3088, 'other_pct': 1.14402}, {'backend': 'mlu_blas_style', 'verify': 'PASS', 'ms_per_token': 8.37075, 'repeats': [8.3803, 8.3584, 8.3736], 'gemv_pct': 85.5795, 'attention_pct': 13.1986, 'other_pct': 1.22083}]
+configure 0
+build 0
+sha256 0
+ldd 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+tile_sram_db_bo 0
+after_0 0
+after_1 0
+[{'backend': 'mlu_tile_sram_db', 'verify': 'PASS', 'ms_per_token': 8.03676, 'repeats': [8.5445, 7.7719, 7.7939], 'gemv_pct': 84.7774, 'attention_pct': 13.9083, 'other_pct': 1.31275}]
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+tile_sram_xreuse_bo 0
+after_0 0
+after_1 0
+[{'backend': 'mlu_tile_sram_xreuse', 'verify': 'PASS', 'ms_per_token': 7.92112, 'repeats': [7.9382, 7.9149, 7.9102], 'gemv_pct': 84.4032, 'attention_pct': 14.2415, 'other_pct': 1.35277}]
+configure 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+terminal 0
+after_0 0
+search audit {'budget': 20, 'initial': 5, 'acquisitions': 5, 'history_count': 10, 'unique': 7, 'cached': 3, 'build_attempts': 7, 'build_failures': 0, 'penalties': 0, 'benchmark_starts': 7, 'valid_measurements': 7, 'early': True, 'stop': 'distance <= eps', 'best': {'eval': 7, 'params': [256, 16, 2], 'objective': 2.3609}, 'reason': None}
+configure 0
+build 0
+sha256 0
+ldd 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+default 0
+after_0 0
+after_1 0
+[{'backend': 'mlu_baseline', 'verify': 'PASS', 'ms_per_token': 27.1133, 'repeats': [27.1111, 27.1217, 27.1072], 'gemv_pct': 98.749, 'attention_pct': 1.11428, 'other_pct': 0.134999}, {'backend': 'mlu_tile_nram', 'verify': 'PASS', 'ms_per_token': 2.80779, 'repeats': [2.8059, 2.8047, 2.8128], 'gemv_pct': 88.0275, 'attention_pct': 10.7391, 'other_pct': 1.2206}, {'backend': 'mlu_tile_nram_db', 'verify': 'PASS', 'ms_per_token': 2.80507, 'repeats': [2.809, 2.8022, 2.804], 'gemv_pct': 88.1299, 'attention_pct': 10.6018, 'other_pct': 1.25356}, {'backend': 'mlu_tile_sram', 'verify': 'PASS', 'ms_per_token': 2.79433, 'repeats': [2.8008, 2.7944, 2.7878], 'gemv_pct': 88.4804, 'attention_pct': 10.2793, 'other_pct': 1.22578}, {'backend': 'mlu_tile_sram_db', 'verify': 'PASS', 'ms_per_token': 2.79044, 'repeats': [2.7773, 2.7868, 2.8072], 'gemv_pct': 88.3879, 'attention_pct': 10.3301, 'other_pct': 1.26987}, {'backend': 'mlu_tile_sram_xreuse', 'verify': 'PASS', 'ms_per_token': 2.80705, 'repeats': [2.807, 2.8079, 2.8063], 'gemv_pct': 88.3172, 'attention_pct': 10.4507, 'other_pct': 1.21977}, {'backend': 'mlu_blas_style', 'verify': 'PASS', 'ms_per_token': 2.78524, 'repeats': [2.7893, 2.7868, 2.7796], 'gemv_pct': 88.4486, 'attention_pct': 10.3075, 'other_pct': 1.23103}]
+configure 0
+build 0
+sha256 0
+ldd 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+tile_sram_db_bo 0
+after_0 0
+after_1 0
+[{'backend': 'mlu_tile_sram_db', 'verify': 'PASS', 'ms_per_token': 2.87909, 'repeats': [2.8156, 2.9643, 2.8573], 'gemv_pct': 85.1278, 'attention_pct': 13.6761, 'other_pct': 1.18572}]
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+tile_sram_xreuse_bo 0
+after_0 0
+after_1 0
+[{'backend': 'mlu_tile_sram_xreuse', 'verify': 'PASS', 'ms_per_token': 2.83115, 'repeats': [2.8016, 2.8948, 2.7971], 'gemv_pct': 86.4053, 'attention_pct': 12.4464, 'other_pct': 1.13727}]
+configure 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+terminal 0
+after_0 0
+search audit {'budget': 20, 'initial': 5, 'acquisitions': 20, 'history_count': 25, 'unique': 24, 'cached': 1, 'build_attempts': 24, 'build_failures': 0, 'penalties': 0, 'benchmark_starts': 24, 'valid_measurements': 24, 'early': False, 'stop': 'budget', 'best': {'eval': 3, 'params': [256, 16, 1], 'objective': 3.47588}, 'reason': None}
+configure 0
+build 0
+sha256 0
+ldd 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+default 0
+after_0 0
+after_1 0
+[{'backend': 'mlu_baseline', 'verify': 'PASS', 'ms_per_token': 102.601, 'repeats': [102.5973, 102.5833, 102.6219], 'gemv_pct': 99.3814, 'attention_pct': 0.556544, 'other_pct': 0.0615126}, {'backend': 'mlu_tile_nram', 'verify': 'PASS', 'ms_per_token': 4.20025, 'repeats': [4.2021, 4.1898, 4.2089], 'gemv_pct': 85.8116, 'attention_pct': 12.7974, 'other_pct': 1.37803}, {'backend': 'mlu_tile_nram_db', 'verify': 'PASS', 'ms_per_token': 4.06122, 'repeats': [4.047, 4.0584, 4.0784], 'gemv_pct': 85.2907, 'attention_pct': 13.2518, 'other_pct': 1.44128}, {'backend': 'mlu_tile_sram', 'verify': 'PASS', 'ms_per_token': 4.27434, 'repeats': [4.2566, 4.2871, 4.2793], 'gemv_pct': 86.0066, 'attention_pct': 12.6369, 'other_pct': 1.34146}, {'backend': 'mlu_tile_sram_db', 'verify': 'PASS', 'ms_per_token': 4.14632, 'repeats': [4.1498, 4.1483, 4.1409], 'gemv_pct': 85.5065, 'attention_pct': 13.0709, 'other_pct': 1.40962}, {'backend': 'mlu_tile_sram_xreuse', 'verify': 'PASS', 'ms_per_token': 4.26459, 'repeats': [4.2769, 4.261, 4.2559], 'gemv_pct': 85.9669, 'attention_pct': 12.6491, 'other_pct': 1.37119}, {'backend': 'mlu_blas_style', 'verify': 'PASS', 'ms_per_token': 4.15318, 'repeats': [4.1365, 4.1761, 4.1469], 'gemv_pct': 85.6733, 'attention_pct': 12.9343, 'other_pct': 1.37939}]
+configure 0
+build 0
+sha256 0
+ldd 0
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+tile_sram_db_bo 0
+after_0 0
+after_1 0
+[{'backend': 'mlu_tile_sram_db', 'verify': 'PASS', 'ms_per_token': 4.30298, 'repeats': [4.4822, 4.2613, 4.1655], 'gemv_pct': 84.4155, 'attention_pct': 14.2492, 'other_pct': 1.32933}]
+pre_0 0
+pre_1 0
+pre_2 0
+pci_probe 0
+tile_sram_xreuse_bo 0
+after_0 0
+after_1 0
+[{'backend': 'mlu_tile_sram_xreuse', 'verify': 'PASS', 'ms_per_token': 4.35576, 'repeats': [4.5326, 4.2731, 4.2616], 'gemv_pct': 86.2629, 'attention_pct': 12.4499, 'other_pct': 1.28522}]

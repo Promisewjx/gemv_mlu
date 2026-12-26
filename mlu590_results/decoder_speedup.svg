@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="608" viewBox="0 0 1060 608" role="img">
+<title>单层 Decoder 的端到端加速比</title><desc>相对同形状默认 mlu_baseline，数值越大越快。每轮从空缓存开始计时 1000 步，共三轮。</desc>
+<rect width="1060" height="608" fill="white"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#162e46">
+<text x="32.00" y="43.00" font-size="25" text-anchor="start" fill="#162e46" font-weight="700">单层 Decoder 的端到端加速比</text>
+<text x="32.00" y="75.00" font-size="16" text-anchor="start" fill="#425970" font-weight="400">相对同形状默认 mlu_baseline，数值越大越快。每轮从空缓存开始计时 1000 步，共三轮。</text>
+<text x="202.00" y="119.00" font-size="18" text-anchor="start" fill="#162e46" font-weight="700">Large</text>
+<text x="32.00" y="158.00" font-size="16" text-anchor="start" fill="#162e46" font-weight="400">baseline</text>
+<rect x="202.00" y="142.00" width="3.80" height="22.00" fill="#345597"/>
+<text x="211.80" y="158.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">1.00×</text>
+<text x="32.00" y="205.00" font-size="16" text-anchor="start" fill="#162e46" font-weight="400">tile_nram</text>
+<rect x="202.00" y="189.00" width="171.86" height="22.00" fill="#345597"/>
+<text x="379.86" y="205.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">45.27×</text>
+<text x="32.00" y="252.00" font-size="16" text-anchor="start" fill="#162e46" font-weight="400">tile_nram_db</text>
+<rect x="202.00" y="236.00" width="185.31" height="22.00" fill="#345597"/>
+<text x="393.31" y="252.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">48.81×</text>
+<text x="32.00" y="299.00" font-size="16" text-anchor="start" fill="#162e46" font-weight="400">tile_sram</text>
+<rect x="202.00" y="283.00" width="169.23" height="22.00" fill="#345597"/>
+<text x="377.23" y="299.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">44.58×</text>
+<text x="32.00" y="346.00" font-size="16" text-anchor="start" fill="#162e46" font-weight="600">db</text>
+<rect x="202.00" y="330.00" width="183.85" height="22.00" fill="#345597"/>
+<text x="391.85" y="346.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">48.43×</text>
+<text x="32.00" y="393.00" font-size="16" text-anchor="start" fill="#162e46" font-weight="600">xreuse</text>
+<rect x="202.00" y="377.00" width="172.01" height="22.00" fill="#345597"/>
+<text x="380.01" y="393.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">45.31×</text>
+<text x="32.00" y="440.00" font-size="16" text-anchor="start" fill="#162e46" font-weight="400">blas_style</text>
+<rect x="202.00" y="424.00" width="183.64" height="22.00" fill="#345597"/>
+<text x="391.64" y="440.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">48.38×</text>
+<text x="32.00" y="487.00" font-size="16" text-anchor="start" fill="#162e46" font-weight="600">db · BO</text>
+<rect x="202.00" y="471.00" width="191.28" height="22.00" fill="#87a9d6"/>
+<text x="399.28" y="487.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">50.39×</text>
+<text x="32.00" y="534.00" font-size="16" text-anchor="start" fill="#162e46" font-weight="600">xreuse · BO</text>
+<rect x="202.00" y="518.00" width="194.07" height="22.00" fill="#87a9d6"/>
+<text x="402.07" y="534.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">51.12×</text>
+<path d="M202.00 132.00 L202.00 551.00" stroke="#c2cdd5" stroke-width="1" fill="none"/>
+<text x="483.00" y="119.00" font-size="18" text-anchor="start" fill="#162e46" font-weight="700">Small</text>
+<rect x="483.00" y="142.00" width="3.80" height="22.00" fill="#096859"/>
+<text x="492.80" y="158.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">1.00×</text>
+<rect x="483.00" y="189.00" width="36.66" height="22.00" fill="#096859"/>
+<text x="525.66" y="205.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">9.66×</text>
+<rect x="483.00" y="236.00" width="36.69" height="22.00" fill="#096859"/>
+<text x="525.69" y="252.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">9.67×</text>
+<rect x="483.00" y="283.00" width="36.83" height="22.00" fill="#096859"/>
+<text x="525.83" y="299.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">9.70×</text>
+<rect x="483.00" y="330.00" width="36.89" height="22.00" fill="#096859"/>
+<text x="525.89" y="346.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">9.72×</text>
+<rect x="483.00" y="377.00" width="36.67" height="22.00" fill="#096859"/>
+<text x="525.67" y="393.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">9.66×</text>
+<rect x="483.00" y="424.00" width="36.95" height="22.00" fill="#096859"/>
+<text x="525.95" y="440.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">9.73×</text>
+<rect x="483.00" y="471.00" width="35.75" height="22.00" fill="#58a896"/>
+<text x="524.75" y="487.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">9.42×</text>
+<rect x="483.00" y="518.00" width="36.36" height="22.00" fill="#58a896"/>
+<text x="525.36" y="534.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">9.58×</text>
+<path d="M483.00 132.00 L483.00 551.00" stroke="#c2cdd5" stroke-width="1" fill="none"/>
+<text x="764.00" y="119.00" font-size="18" text-anchor="start" fill="#162e46" font-weight="700">Medium</text>
+<rect x="764.00" y="142.00" width="3.80" height="22.00" fill="#b55125"/>
+<text x="773.80" y="158.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">1.00×</text>
+<rect x="764.00" y="189.00" width="92.73" height="22.00" fill="#b55125"/>
+<text x="862.73" y="205.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">24.43×</text>
+<rect x="764.00" y="236.00" width="95.91" height="22.00" fill="#b55125"/>
+<text x="865.91" y="252.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">25.26×</text>
+<rect x="764.00" y="283.00" width="91.12" height="22.00" fill="#b55125"/>
+<text x="861.12" y="299.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">24.00×</text>
+<rect x="764.00" y="330.00" width="93.94" height="22.00" fill="#b55125"/>
+<text x="863.94" y="346.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">24.75×</text>
+<rect x="764.00" y="377.00" width="91.33" height="22.00" fill="#b55125"/>
+<text x="861.33" y="393.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">24.06×</text>
+<rect x="764.00" y="424.00" width="93.78" height="22.00" fill="#b55125"/>
+<text x="863.78" y="440.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">24.70×</text>
+<rect x="764.00" y="471.00" width="90.52" height="22.00" fill="#e5a275"/>
+<text x="860.52" y="487.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">23.84×</text>
+<rect x="764.00" y="518.00" width="89.42" height="22.00" fill="#e5a275"/>
+<text x="859.42" y="534.00" font-size="15" text-anchor="start" fill="#162e46" font-weight="500">23.56×</text>
+<path d="M764.00 132.00 L764.00 551.00" stroke="#c2cdd5" stroke-width="1" fill="none"/>
+<path d="M32.00 458.00 L1028.00 458.00" stroke="#a8b8c7" stroke-width="1" fill="none"/>
+<text x="32.00" y="585.00" font-size="15" text-anchor="start" fill="#52667b" font-weight="400">各列共用线性刻度。浅色两行为按形状重调后的 db 和沿用该参数的 xreuse。</text>
+</g>
+</svg>

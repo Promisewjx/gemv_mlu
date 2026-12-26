@@ -1,0 +1,48 @@
+Change Dir: '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile -j4 decoder_decode
+/usr/bin/cmake -S/tmp/gemv590.O8s3ymz3/adapted -B/tmp/gemv590.O8s3ymz3/real/Medium_default --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/gmake  -f CMakeFiles/Makefile2 decoder_decode
+gmake[1]: Entering directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+/usr/bin/cmake -S/tmp/gemv590.O8s3ymz3/adapted -B/tmp/gemv590.O8s3ymz3/real/Medium_default --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /tmp/gemv590.O8s3ymz3/real/Medium_default/CMakeFiles 7
+/usr/bin/gmake  -f CMakeFiles/Makefile2 CMakeFiles/decoder_decode.dir/all
+gmake[2]: Entering directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+/usr/bin/gmake  -f CMakeFiles/GEMV.dir/build.make CMakeFiles/GEMV.dir/depend
+gmake[3]: Entering directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+[ 14%] Compiling MLU kernel src/kernels/mlu/gemv.mlu with cncc
+/usr/local/neuware/bin/cncc -c /tmp/gemv590.O8s3ymz3/adapted/src/kernels/mlu/gemv.mlu -o /tmp/gemv590.O8s3ymz3/real/Medium_default/src_kernels_mlu_gemv.o -I/tmp/gemv590.O8s3ymz3/adapted/include -I/usr/local/neuware/include --bang-mlu-arch=mtp_592 -DNRAM_CHUNK_FLOATS=256 -DTILE_SRAM_BLOCK_ROWS=16 -DUNROLL_FACTOR=1 -O2
+cd /tmp/gemv590.O8s3ymz3/real/Medium_default && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/gemv590.O8s3ymz3/adapted /tmp/gemv590.O8s3ymz3/adapted /tmp/gemv590.O8s3ymz3/real/Medium_default /tmp/gemv590.O8s3ymz3/real/Medium_default /tmp/gemv590.O8s3ymz3/real/Medium_default/CMakeFiles/GEMV.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+/usr/bin/gmake  -f CMakeFiles/GEMV.dir/build.make CMakeFiles/GEMV.dir/build
+gmake[3]: Entering directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+[ 28%] Building CXX object CMakeFiles/GEMV.dir/src/gemv.cpp.o
+/usr/bin/c++ -DHAVE_MLU -I/tmp/gemv590.O8s3ymz3/adapted/include -I/usr/local/neuware/include -O2 -std=gnu++11 -fPIC -MD -MT CMakeFiles/GEMV.dir/src/gemv.cpp.o -MF CMakeFiles/GEMV.dir/src/gemv.cpp.o.d -o CMakeFiles/GEMV.dir/src/gemv.cpp.o -c /tmp/gemv590.O8s3ymz3/adapted/src/gemv.cpp
+[ 42%] Building CXX object CMakeFiles/GEMV.dir/src/utils/memory.cpp.o
+[ 57%] Building CXX object CMakeFiles/GEMV.dir/src/utils/handle.cpp.o
+/usr/bin/c++ -DHAVE_MLU -I/tmp/gemv590.O8s3ymz3/adapted/include -I/usr/local/neuware/include -O2 -std=gnu++11 -fPIC -MD -MT CMakeFiles/GEMV.dir/src/utils/memory.cpp.o -MF CMakeFiles/GEMV.dir/src/utils/memory.cpp.o.d -o CMakeFiles/GEMV.dir/src/utils/memory.cpp.o -c /tmp/gemv590.O8s3ymz3/adapted/src/utils/memory.cpp
+/usr/bin/c++ -DHAVE_MLU -I/tmp/gemv590.O8s3ymz3/adapted/include -I/usr/local/neuware/include -O2 -std=gnu++11 -fPIC -MD -MT CMakeFiles/GEMV.dir/src/utils/handle.cpp.o -MF CMakeFiles/GEMV.dir/src/utils/handle.cpp.o.d -o CMakeFiles/GEMV.dir/src/utils/handle.cpp.o -c /tmp/gemv590.O8s3ymz3/adapted/src/utils/handle.cpp
+[ 71%] Linking CXX static library lib/libGEMV.a
+/usr/bin/cmake -P CMakeFiles/GEMV.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/GEMV.dir/link.txt --verbose=1
+/usr/bin/ar qc lib/libGEMV.a CMakeFiles/GEMV.dir/src/gemv.cpp.o CMakeFiles/GEMV.dir/src/utils/memory.cpp.o CMakeFiles/GEMV.dir/src/utils/handle.cpp.o src_kernels_mlu_gemv.o
+/usr/bin/ranlib lib/libGEMV.a
+gmake[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+[ 71%] Built target GEMV
+/usr/bin/gmake  -f CMakeFiles/decoder_decode.dir/build.make CMakeFiles/decoder_decode.dir/depend
+gmake[3]: Entering directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+cd /tmp/gemv590.O8s3ymz3/real/Medium_default && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/gemv590.O8s3ymz3/adapted /tmp/gemv590.O8s3ymz3/adapted /tmp/gemv590.O8s3ymz3/real/Medium_default /tmp/gemv590.O8s3ymz3/real/Medium_default /tmp/gemv590.O8s3ymz3/real/Medium_default/CMakeFiles/decoder_decode.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+/usr/bin/gmake  -f CMakeFiles/decoder_decode.dir/build.make CMakeFiles/decoder_decode.dir/build
+gmake[3]: Entering directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+[ 85%] Building CXX object CMakeFiles/decoder_decode.dir/src/app/decoder_decode.cpp.o
+/usr/bin/c++ -DGEMV_BUILD_NRAM_CHUNK_FLOATS=256 -DGEMV_BUILD_TILE_SRAM_BLOCK_ROWS=16 -DGEMV_BUILD_UNROLL_FACTOR=1 -DGEMV_MLU_ARCH=592 -DHAVE_MLU -I/tmp/gemv590.O8s3ymz3/adapted/include -I/usr/local/neuware/include -O2 -std=gnu++11 -fPIE -MD -MT CMakeFiles/decoder_decode.dir/src/app/decoder_decode.cpp.o -MF CMakeFiles/decoder_decode.dir/src/app/decoder_decode.cpp.o.d -o CMakeFiles/decoder_decode.dir/src/app/decoder_decode.cpp.o -c /tmp/gemv590.O8s3ymz3/adapted/src/app/decoder_decode.cpp
+[100%] Linking CXX executable bin/decoder_decode
+/usr/bin/cmake -E cmake_link_script CMakeFiles/decoder_decode.dir/link.txt --verbose=1
+/usr/bin/c++ -O2  -no-pie CMakeFiles/decoder_decode.dir/src/app/decoder_decode.cpp.o -o bin/decoder_decode   -L/usr/local/neuware/lib64  -Wl,-rpath,/usr/local/neuware/lib64 lib/libGEMV.a -lcnrt 
+gmake[3]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+[100%] Built target decoder_decode
+gmake[2]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+/usr/bin/cmake -E cmake_progress_start /tmp/gemv590.O8s3ymz3/real/Medium_default/CMakeFiles 0
+gmake[1]: Leaving directory '/tmp/gemv590.O8s3ymz3/real/Medium_default'
+

@@ -2,13 +2,13 @@
 #include <cstdio>
 
 #if defined(HAVE_MLU)
-#include <cnrt.h>
+#include "utils/mlu_compat.h"
 
 #ifndef CNRT_CHECK
 #define CNRT_CHECK(expr)                                                                               \
     do {                                                                                               \
         cnrtRet_t _ret = (expr);                                                                       \
-        if (_ret != CNRT_RET_SUCCESS) {                                                                \
+        if (_ret != GEMV_CNRT_SUCCESS) {                                                               \
             std::fprintf(stderr, "CNRT error %d at %s:%d\\n", static_cast<int>(_ret), __FILE__,       \
                          __LINE__);                                                                    \
             return DN_ERROR_EXECUTION_FAILED;                                                          \
@@ -168,20 +168,20 @@ DnStatus_t BLAS_sGEMV(DnHandle_t handle, DnOperation_t trans, int m, int n, cons
     // mlu_BLAS_sGEMV(c_trans, m, n, *alpha, d_A, actual_lda, d_x, incx, *beta, d_y, incy, stream);
     // mlu_BLAS_sGEMV_union1(c_trans, m, n, *alpha, d_A, actual_lda, d_x, incx, *beta, d_y, incy, stream);
     cnrtNotifier_t start, end; // 创建计时器
-    CNRT_CHECK(cnrtCreateNotifier(&start));
-    CNRT_CHECK(cnrtCreateNotifier(&end));
+    CNRT_CHECK(gemv_cnrt_notifier_create(&start));
+    CNRT_CHECK(gemv_cnrt_notifier_create(&end));
 
     CNRT_CHECK(cnrtPlaceNotifier(start, (cnrtQueue_t)stream));
     mlu_BLAS_sGEMV(handle,c_trans, m, n, *alpha, d_A, actual_lda, d_x, incx, *beta, d_y, incy, stream);
     CNRT_CHECK(cnrtPlaceNotifier(end, (cnrtQueue_t)stream));
 
-    cnrtSyncQueue((cnrtQueue_t)stream); // 等待设备执行完成
+    CNRT_CHECK(gemv_cnrt_queue_sync((cnrtQueue_t)stream)); // 等待设备执行完成
 
     CNRT_CHECK(cnrtNotifierDuration(start, end, &duration)); // 计算运行时间
     float duration_ms = duration / 1000.0f;
     dnSetKernelDuration(handle, duration_ms); // 设置内核执行时间
-    CNRT_CHECK(cnrtDestroyNotifier(&start));
-    CNRT_CHECK(cnrtDestroyNotifier(&end));
+    CNRT_CHECK(gemv_cnrt_notifier_destroy(&start));
+    CNRT_CHECK(gemv_cnrt_notifier_destroy(&end));
 #elif defined(HAVE_METAX)
     metaX_BLAS_sGEMV(c_trans, m, n, *alpha, d_A, actual_lda, d_x, incx, *beta, d_y, incy, stream);
 #endif

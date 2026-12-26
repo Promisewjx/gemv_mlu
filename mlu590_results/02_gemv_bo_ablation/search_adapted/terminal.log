@@ -1,0 +1,103 @@
+optimizer seeds: Python=20260613 NumPy=20260613
+
+[eval 1] NRAM_CHUNK_FLOATS=128, TILE_SRAM_BLOCK_ROWS=8, UNROLL_FACTOR=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 1] gmean_time_ms=0.363067, cases=32, excluded=[33]
+
+[eval 2] NRAM_CHUNK_FLOATS=128, TILE_SRAM_BLOCK_ROWS=4, UNROLL_FACTOR=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 2] gmean_time_ms=0.531611, cases=32, excluded=[33]
+
+[eval 3] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=32, UNROLL_FACTOR=2
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 3] gmean_time_ms=0.238524, cases=32, excluded=[33]
+
+[eval 4] NRAM_CHUNK_FLOATS=64, TILE_SRAM_BLOCK_ROWS=16, UNROLL_FACTOR=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 4] gmean_time_ms=0.364619, cases=32, excluded=[33]
+
+[eval 5] NRAM_CHUNK_FLOATS=64, TILE_SRAM_BLOCK_ROWS=8, UNROLL_FACTOR=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 5] gmean_time_ms=0.427514, cases=32, excluded=[33]
+--- Starting Bayesian Optimization for 50 iterations ---
+Objective: minimize gmean_time_ms for GEMV_IMPL=tile_sram_db
+Excluded cases from objective: [33]
+initial_observations 5
+
+[eval 6] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=32, UNROLL_FACTOR=2
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 6] gmean_time_ms=0.239053, cases=32, excluded=[33]
+num acquisition: 1, time elapsed: 11.02s
+
+[eval 7] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=32, UNROLL_FACTOR=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 7] gmean_time_ms=0.247552, cases=32, excluded=[33]
+num acquisition: 2, time elapsed: 21.72s
+
+[eval 8] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=32, UNROLL_FACTOR=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 8] gmean_time_ms=0.248888, cases=32, excluded=[33]
+num acquisition: 3, time elapsed: 31.16s
+
+[eval 9] NRAM_CHUNK_FLOATS=128, TILE_SRAM_BLOCK_ROWS=16, UNROLL_FACTOR=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 9] gmean_time_ms=0.316930, cases=32, excluded=[33]
+num acquisition: 4, time elapsed: 40.24s
+
+[eval 10] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=32, UNROLL_FACTOR=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 10] gmean_time_ms=0.242872, cases=32, excluded=[33]
+num acquisition: 5, time elapsed: 55.35s
+
+[eval 11] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=32, UNROLL_FACTOR=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 11] gmean_time_ms=0.243004, cases=32, excluded=[33]
+num acquisition: 6, time elapsed: 59.82s
+acquisitions 6 eps 1e-08 last_distance 0.0
+--- Bayesian Optimization Finished ---
+
+=============================================
+           Optimization Results
+=============================================
+Best objective gmean_time_ms: 0.238524
+Best Parameters Found:
+  - NRAM_CHUNK_FLOATS: 256
+  - TILE_SRAM_BLOCK_ROWS: 32
+  - UNROLL_FACTOR: 2
+History CSV: /root/gemv_mlu/mlu590_results/02_gemv_bo_ablation/search_adapted/history.csv
+=============================================
+
+Convergence plot saved to: /root/gemv_mlu/mlu590_results/02_gemv_bo_ablation/search_adapted/gemv_tile_sram_db_bo_20261223_032609.pdf

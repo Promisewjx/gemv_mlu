@@ -2,7 +2,7 @@
 #include "utils/platform.h"
 
 #if defined(HAVE_MLU)
-#include <cnrt.h>
+#include "utils/mlu_compat.h"
 #elif defined(HAVE_METAX)
 #include <metax_runtime.h>
 #endif
@@ -12,7 +12,7 @@ DnStatus_t device_malloc(DnHandle_t handle, void **ptr, size_t size) {
         return DN_ERROR_INVALID_VALUE;
 
 #if defined(HAVE_MLU)
-    if (cnrtMalloc(ptr, size) != CNRT_RET_SUCCESS) {
+    if (cnrtMalloc(ptr, size) != GEMV_CNRT_SUCCESS) {
         return DN_ERROR_ALLOC_FAILED;
     }
 #elif defined(HAVE_METAX)
@@ -28,7 +28,7 @@ DnStatus_t device_free(DnHandle_t handle, void *ptr) {
         return DN_ERROR_INVALID_VALUE;
 
 #if defined(HAVE_MLU)
-    if (cnrtFree(ptr) != CNRT_RET_SUCCESS) {
+    if (cnrtFree(ptr) != GEMV_CNRT_SUCCESS) {
         return DN_ERROR_INTERNAL_ERROR;
     }
 #elif defined(HAVE_METAX)
@@ -44,7 +44,7 @@ DnStatus_t device_memset(DnHandle_t handle, void *ptr, int value, size_t size) {
         return DN_ERROR_INVALID_VALUE;
 
 #if defined(HAVE_MLU)
-    if (cnrtMemset(ptr, value, size) != CNRT_RET_SUCCESS) {
+    if (cnrtMemset(ptr, value, size) != GEMV_CNRT_SUCCESS) {
         return DN_ERROR_ALLOC_FAILED;
     }
 #elif defined(HAVE_METAX)
@@ -65,9 +65,8 @@ DnStatus_t host_to_device_memcpy(DnHandle_t handle, void *dst, const void *src, 
 
 #if defined(HAVE_MLU)
     cnrtQueue_t queue = (cnrtQueue_t)stream;
-    // if (cnrtMemcpyAsync(dst, const_cast<void *>(src), size, queue, cnrtMemcpyHostToDev) !=
-    if (cnrtMemcpyAsync(dst, const_cast<void *>(src), size, queue, CNRT_MEM_TRANS_DIR_HOST2DEV) !=
-        CNRT_RET_SUCCESS) {
+    if (cnrtMemcpyAsync(dst, const_cast<void *>(src), size, queue, GEMV_MEMCPY_H2D) !=
+        GEMV_CNRT_SUCCESS) {
         return DN_ERROR_EXECUTION_FAILED;
     }
     // if (cnrtMemcpy(dst, const_cast<void *>(src), size, CNRT_MEM_TRANS_DIR_HOST2DEV) != CNRT_RET_SUCCESS) {
@@ -94,8 +93,7 @@ DnStatus_t device_to_host_memcpy(DnHandle_t handle, void *dst, void *src, size_t
 
 #if defined(HAVE_MLU)
     cnrtQueue_t queue = (cnrtQueue_t)stream;
-    // if (cnrtMemcpyAsync(dst, src, size, queue, cnrtMemcpyHostToDev) != CNRT_RET_SUCCESS) {
-    if (cnrtMemcpyAsync(dst, src, size, queue, CNRT_MEM_TRANS_DIR_DEV2HOST) != CNRT_RET_SUCCESS) {
+    if (cnrtMemcpyAsync(dst, src, size, queue, GEMV_MEMCPY_D2H) != GEMV_CNRT_SUCCESS) {
         return DN_ERROR_EXECUTION_FAILED;
     }
     // if (cnrtMemcpy(dst, src, size, CNRT_MEM_TRANS_DIR_DEV2HOST) != CNRT_RET_SUCCESS) {

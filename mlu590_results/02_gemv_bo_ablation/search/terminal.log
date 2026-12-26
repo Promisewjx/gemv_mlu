@@ -1,0 +1,105 @@
+optimizer seeds: Python=20260613 NumPy=20260613
+
+[eval 1] NRAM_CHUNK_FLOATS=128, TILE_SRAM_BLOCK_ROWS=8, UNROLL_FACTOR=4
+configure 0
+build 2
+[eval 1] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+
+[eval 2] NRAM_CHUNK_FLOATS=128, TILE_SRAM_BLOCK_ROWS=4, UNROLL_FACTOR=1
+configure 0
+build 2
+[eval 2] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+
+[eval 3] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=32, UNROLL_FACTOR=2
+configure 0
+build 2
+[eval 3] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+
+[eval 4] NRAM_CHUNK_FLOATS=64, TILE_SRAM_BLOCK_ROWS=16, UNROLL_FACTOR=1
+configure 0
+build 2
+[eval 4] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+
+[eval 5] NRAM_CHUNK_FLOATS=64, TILE_SRAM_BLOCK_ROWS=8, UNROLL_FACTOR=4
+configure 0
+build 2
+[eval 5] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+--- Starting Bayesian Optimization for 50 iterations ---
+Objective: minimize gmean_time_ms for GEMV_IMPL=tile_sram_db
+Excluded cases from objective: [33]
+initial_observations 5
+
+[eval 6] NRAM_CHUNK_FLOATS=1024, TILE_SRAM_BLOCK_ROWS=8, UNROLL_FACTOR=1
+configure 0
+build 2
+[eval 6] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 1, time elapsed: 4.13s
+
+[eval 7] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=8, UNROLL_FACTOR=8
+configure 0
+build 2
+[eval 7] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 2, time elapsed: 8.21s
+
+[eval 8] NRAM_CHUNK_FLOATS=128, TILE_SRAM_BLOCK_ROWS=16, UNROLL_FACTOR=8
+configure 0
+build 2
+[eval 8] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 3, time elapsed: 12.29s
+
+[eval 9] NRAM_CHUNK_FLOATS=512, TILE_SRAM_BLOCK_ROWS=4, UNROLL_FACTOR=8
+configure 0
+build 2
+[eval 9] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 4, time elapsed: 17.58s
+
+[eval 10] NRAM_CHUNK_FLOATS=1024, TILE_SRAM_BLOCK_ROWS=16, UNROLL_FACTOR=1
+configure 0
+build 2
+[eval 10] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 5, time elapsed: 23.03s
+
+[eval 11] NRAM_CHUNK_FLOATS=128, TILE_SRAM_BLOCK_ROWS=16, UNROLL_FACTOR=2
+configure 0
+build 2
+[eval 11] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 6, time elapsed: 28.40s
+
+[eval 12] NRAM_CHUNK_FLOATS=512, TILE_SRAM_BLOCK_ROWS=16, UNROLL_FACTOR=8
+configure 0
+build 2
+[eval 12] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 7, time elapsed: 33.75s
+
+[eval 13] NRAM_CHUNK_FLOATS=64, TILE_SRAM_BLOCK_ROWS=32, UNROLL_FACTOR=1
+configure 0
+build 2
+[eval 13] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 8, time elapsed: 39.13s
+
+[eval 14] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=4, UNROLL_FACTOR=4
+configure 0
+build 2
+[eval 14] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 9, time elapsed: 44.57s
+
+[eval 15] NRAM_CHUNK_FLOATS=256, TILE_SRAM_BLOCK_ROWS=4, UNROLL_FACTOR=4
+configure 0
+build 2
+[eval 15] ERROR: Command '['make', '-j4', 'test_gemv']' returned non-zero exit status 2.
+num acquisition: 10, time elapsed: 49.52s
+acquisitions 10 eps 1e-08 last_distance 0.0
+--- Bayesian Optimization Finished ---
+
+=============================================
+           Optimization Results
+=============================================
+Best objective gmean_time_ms: 1000000.000000
+Best Parameters Found:
+  - NRAM_CHUNK_FLOATS: 128
+  - TILE_SRAM_BLOCK_ROWS: 8
+  - UNROLL_FACTOR: 4
+History CSV: /root/gemv_mlu/mlu590_results/02_gemv_bo_ablation/search/history.csv
+=============================================
+
+Convergence plot saved to: /root/gemv_mlu/mlu590_results/02_gemv_bo_ablation/search/gemv_tile_sram_db_bo_20261223_031442.pdf

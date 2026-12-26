@@ -1,0 +1,107 @@
+Usage:
+    cnmon <command> [options]
+
+To see command's options, please use:
+    cnmon <command> -h
+
+The following command is available:
+  help,-h,--help              Show this help and exit
+  all                         Default command, show info as table
+     -r, --refresh              auto refresh, the default refresh rate is 500ms
+                                if you want to refresh in place, use 'watch -n 0.5 cnmon'
+     -t, --time=<int>           refresh time, the unit is milliseconds
+     -c, --card=<str>           show card X, example 0,1,2 or 0
+     -p, --process=<str>        only show process information containing keywords
+     -e, --extra                show extra information
+     -l, --list                 show a list of MLU
+  info                        Show info as list
+     -r, --refresh              auto refresh, the refresh rate is 500ms
+     -c, --card=<str>           show card X's info, example 0,1,2 or 0
+     -t, --type                 only show card type
+     -f, --fan                  only show card fan
+     -p, --power                only show card power
+     -e, --temp                 only show card temperature
+     -m, --memory               only show card memory
+     -b, --bandwidth            only show card bandwidth
+     -u, --util                 only show card utilization
+     -q, --frequency            only show card frequency
+     -j, --json                 export data to json file
+     -g, --global               show global memory
+  version                     Show the version of cnmon
+  set                         Change parameters of MLU
+     -c, --card=<int>           only set card X, REQUIRED
+     -d, --default              only set card X to the default state
+     -f, --frequency=<int>      only set card X's frequency(MHz). Requires administrator privileges
+     -b, --bandwidth=<int>      only set card X's bandwidth(GiB/s), the number range is 1-32
+     -m, --mode=<str>           only set card X's mode, optional mode: 1H8 1H16 1H8mini
+     -l, --local_memory=<int>   only set card X's local memory(MiB), the number range is 1-512
+     -p, --power_capping=<flt>  only set card X's power capping. Requires administrator privileges
+     -i, --cpu_util_interval=<int>
+                                only set card X's device CPU sampling frequency, the number range is 10-10000 ms,
+                                the initial number is 100ms. Requires administrator privileges
+     -r, --page_retirement=<str>
+                                only set card X's page retirement, optional mode: ON OFF
+                                Requires administrator privileges
+     -o, --port=<int>           only set card X's port X, set port mode REQUIRED
+     -e, --port_mode=<str>      only set card X's port mode, optional mode: MLULINK/MLULINKOVERROCE
+                                Requires administrator privileges
+     -a, --power_capping_mode=<int>
+                                only set card X's power capping mode,
+                                optional mode: 0(Temporary) 1(Permanent) 2(Disable_power_capping). The default mode is 0
+                                Requires administrator privileges
+     -g, --ecc_config=<str>     set ECC support, optional mode: 0/DISABLE 1/ENABLE
+                                Requires administrator privileges
+     -s, --sriov_mode=<str>     only set card X's SRIOV mode: 0/OFF 1/ON. Requires administrator privileges
+     -mim, --mim_mode=<str>     only set card X's MIM mode: 0/OFF 1/ON. Requires administrator privileges
+     -smlu, --smlu_mode=<str>   only set card X's sMLU mode: 0/OFF 1/ON. Requires administrator privileges
+     -t, --watchdog_timer=<unsigned long long>
+                                only set card X's core watch dog timer, the number range is 0-1023 s with 1GHz
+                                the initial number is 30s with 1GHz. Requires administrator privileges
+     -fa, --fast_alloc=<str>    only set card X's fast alloc, optional mode: 0/OFF 1/ON. Requires administrator privileges
+     -cp, --compress_memory=<str>
+                                only set card X's compress memory, optional mode: 0/OFF 1/ON. Requires administrator privileges
+     -lm, --liner_memory=<str>  only set card X's liner memory, optional mode: 0/OFF 2/ON. Requires administrator privileges
+     -llc, --llc_data_cache=<str>
+                                only set card X's IPU LLC data cache, optional mode: 0/OFF 1/ON. Requires administrator privileges
+     -cm, --compute_mode=<int>  only set card X's compute mode, optional mode: 0(DEFAULT) 1(EXCLUSIVE). Requires administrator privileges
+     -sc, --stop_codec          only set card X's stop codec
+     -n, --numa_node            only set card X's host memory with pinned NUMA node, optional mode: 0/OFF 1/ON. Requires administrator privileges
+  topo                        Display topological information about the system
+     -m, --matrix               display the MLU topological information matrix
+     -p, --pci                  display the MLU topological information matrix (PCI Only)
+     -b, --bridge               display the MLU topological P2P bridge information
+  mlulink                     Show MLU-Link info
+     -c, --card=<str>           show card X's info,  example 0,1,2 or 0
+     -s, --status               only show card MLU-Link status
+     -v, --version              only show card MLU-Link version
+     -p, --speed                only show card MLU-Link speed
+     -a, --capability           only show card MLU-Link capability
+     -o, --counter              only show card MLU-Link counter
+     -m, --mode                 only show card MLU-Link port mode
+     -r, --resetcounters        reset all counters to zero
+     -n, --connect              only show MLU-Link port connection info
+  mlulinkoverroce             Configure MLULinkOverRoCE ip address
+     -c, --card=<int>           only use card X
+     -n, --devicenode           get device number and configure roce by devicenode
+  mim                         Show MLU Instance info
+     -c, --card=<int>           only show card X's info, REQUIRED
+     -cmi, --create             create MLU instance for the given profile ID or profile name. Requires administrator privileges
+     -dmi, --destroy            destroy MLU instance for the given instance ID or instance name. Requires administrator privileges
+     -n, --name                 create or destroy MLU instance for the given instance Name. Requires administrator privileges and with using cmi
+     -lmip, --profiles          list supported MLU instance profiles
+     -lmi, --listmi             list MLU instance
+  smlu                        Show MLU Instance info
+     -c, --card=<int>           only show card X's info, REQUIRED
+     -cmi, --create             create MLU instance for the given profile ID or profile name. Requires administrator privileges
+     -dmi, --destroy            destroy MLU instance for the given instance ID or instance name. Requires administrator privileges
+     -n, --name                 create or destroy MLU instance for the given instance Name. Requires administrator privileges and with using cmi
+     -cp, --create_profile      create profile. Requires administrator privileges
+     -dp, --destroy_profile     destroy profile. Requires administrator privileges
+     -lmip, --profiles          list supported MLU instance profiles
+     -lmi, --listmi             list MLU instance. Requires administrator privileges
+     -umi, --updatemi           update MLU instance for the given instance ID or instance name. Requires administrator privileges
+     -mlu, --mlu_util           set utilization percentage of profile or instance. Requires administrator privileges and with using cp or umi
+     -mem, --memory_size        set memory size (MB) of profile or instance. Requires administrator privileges and with using cp or umi
+  reset                       Trigger reset of the MLU
+     -c, --card=<str>           reset card X, example 0,1,2 or 0. Requires administrator privileges.
+     -d, --device_configs       reset card X's device configs to default. Requires administrator privileges.

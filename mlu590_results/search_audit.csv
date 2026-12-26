@@ -1,0 +1,162 @@
+attempt,workload,eval,Bk,Br,U,cache_of,build_rc,cncc,benchmark_started,checked_cases,case33_pass,penalty,objective,valid,reason,directory
+search,GEMV,1,128,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_001
+search,GEMV,2,128,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_002
+search,GEMV,3,256,32,2,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_003
+search,GEMV,4,64,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_004
+search,GEMV,5,64,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_005
+search,GEMV,6,1024,8,1,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_006
+search,GEMV,7,256,8,8,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_007
+search,GEMV,8,128,16,8,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_008
+search,GEMV,9,512,4,8,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_009
+search,GEMV,10,1024,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_010
+search,GEMV,11,128,16,2,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_011
+search,GEMV,12,512,16,8,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_012
+search,GEMV,13,64,32,1,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_013
+search,GEMV,14,256,4,4,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_014
+search,GEMV,15,256,4,4,,2,1,False,,,True,,False,compile: missing BANG C sync,02_gemv_bo_ablation/search/commands/eval_015
+search,Large,1,128,8,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_001
+search,Large,2,128,4,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_002
+search,Large,3,256,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_003
+search,Large,4,64,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_004
+search,Large,5,64,16,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_005
+search,Large,6,1024,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_006
+search,Large,7,512,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_007
+search,Large,8,64,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_008
+search,Large,9,1024,16,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_009
+search,Large,10,512,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_010
+search,Large,11,1024,4,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_011
+search,Large,12,1024,4,8,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_012
+search,Large,13,1024,16,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_013
+search,Large,14,64,4,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_014
+search,Large,15,512,16,1,10,,,False,,,True,,False,cache of eval 10,
+search,Large,16,256,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_016
+search,Large,17,128,8,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_017
+search,Large,18,128,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_018
+search,Large,19,128,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_019
+search,Large,20,64,4,8,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_020
+search,Large,21,64,8,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_021
+search,Large,22,256,16,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_022
+search,Large,23,128,8,1,1,,,False,,,True,,False,cache of eval 1,
+search,Large,24,64,4,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_024
+search,Large,25,1024,8,8,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Large/search/commands/eval_025
+search,Small,1,128,8,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_001
+search,Small,2,128,4,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_002
+search,Small,3,256,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_003
+search,Small,4,64,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_004
+search,Small,5,64,16,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_005
+search,Small,6,1024,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_006
+search,Small,7,512,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_007
+search,Small,8,64,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_008
+search,Small,9,1024,16,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_009
+search,Small,10,512,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_010
+search,Small,11,1024,4,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_011
+search,Small,12,1024,4,8,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_012
+search,Small,13,1024,16,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_013
+search,Small,14,64,4,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_014
+search,Small,15,512,16,1,10,,,False,,,True,,False,cache of eval 10,
+search,Small,16,256,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_016
+search,Small,17,128,8,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_017
+search,Small,18,128,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_018
+search,Small,19,128,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_019
+search,Small,20,64,4,8,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_020
+search,Small,21,64,8,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_021
+search,Small,22,256,16,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_022
+search,Small,23,128,8,1,1,,,False,,,True,,False,cache of eval 1,
+search,Small,24,64,4,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_024
+search,Small,25,1024,8,8,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Small/search/commands/eval_025
+search,Medium,1,128,8,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_001
+search,Medium,2,128,4,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_002
+search,Medium,3,256,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_003
+search,Medium,4,64,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_004
+search,Medium,5,64,16,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_005
+search,Medium,6,1024,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_006
+search,Medium,7,512,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_007
+search,Medium,8,64,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_008
+search,Medium,9,1024,16,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_009
+search,Medium,10,512,16,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_010
+search,Medium,11,1024,4,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_011
+search,Medium,12,1024,4,8,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_012
+search,Medium,13,1024,16,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_013
+search,Medium,14,64,4,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_014
+search,Medium,15,512,16,1,10,,,False,,,True,,False,cache of eval 10,
+search,Medium,16,256,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_016
+search,Medium,17,128,8,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_017
+search,Medium,18,128,8,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_018
+search,Medium,19,128,4,1,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_019
+search,Medium,20,64,4,8,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_020
+search,Medium,21,64,8,2,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_021
+search,Medium,22,256,16,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_022
+search,Medium,23,128,8,1,1,,,False,,,True,,False,cache of eval 1,
+search,Medium,24,64,4,4,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_024
+search,Medium,25,1024,8,8,,2,1,False,,,True,,False,compile: missing BANG C sync,03_decoder/Medium/search/commands/eval_025
+search_adapted,GEMV,1,128,8,4,,0,1,True,33,True,False,0.363066708,True,,02_gemv_bo_ablation/search_adapted/commands/eval_001
+search_adapted,GEMV,2,128,4,1,,0,1,True,33,True,False,0.531611377,True,,02_gemv_bo_ablation/search_adapted/commands/eval_002
+search_adapted,GEMV,3,256,32,2,,0,1,True,33,True,False,0.238523928,True,,02_gemv_bo_ablation/search_adapted/commands/eval_003
+search_adapted,GEMV,4,64,16,1,,0,1,True,33,True,False,0.364619283,True,,02_gemv_bo_ablation/search_adapted/commands/eval_004
+search_adapted,GEMV,5,64,8,4,,0,1,True,33,True,False,0.4275142,True,,02_gemv_bo_ablation/search_adapted/commands/eval_005
+search_adapted,GEMV,6,256,32,2,,0,1,True,33,True,False,0.23905342,True,,02_gemv_bo_ablation/search_adapted/commands/eval_006
+search_adapted,GEMV,7,256,32,1,,0,1,True,33,True,False,0.247552131,True,,02_gemv_bo_ablation/search_adapted/commands/eval_007
+search_adapted,GEMV,8,256,32,8,,0,1,True,33,True,False,0.248887541,True,,02_gemv_bo_ablation/search_adapted/commands/eval_008
+search_adapted,GEMV,9,128,16,8,,0,1,True,33,True,False,0.316929812,True,,02_gemv_bo_ablation/search_adapted/commands/eval_009
+search_adapted,GEMV,10,256,32,4,,0,1,True,33,True,False,0.242872018,True,,02_gemv_bo_ablation/search_adapted/commands/eval_010
+search_adapted,GEMV,11,256,32,4,,0,0,True,33,True,False,0.243003695,True,,02_gemv_bo_ablation/search_adapted/commands/eval_011
+search_adapted,Large,1,128,8,1,,0,1,True,,,False,11.7325,True,,03_decoder/Large/search_adapted/commands/eval_001
+search_adapted,Large,2,128,4,2,,0,1,True,,,False,13.2992,True,,03_decoder/Large/search_adapted/commands/eval_002
+search_adapted,Large,3,256,16,1,,0,1,True,,,False,10.1429,True,,03_decoder/Large/search_adapted/commands/eval_003
+search_adapted,Large,4,64,8,4,,0,1,True,,,False,13.8725,True,,03_decoder/Large/search_adapted/commands/eval_004
+search_adapted,Large,5,64,16,4,,0,1,True,,,False,12.6284,True,,03_decoder/Large/search_adapted/commands/eval_005
+search_adapted,Large,6,256,16,1,3,,,False,,,False,,False,cache of eval 3,
+search_adapted,Large,7,256,16,2,,0,1,True,,,False,10.0739,True,,03_decoder/Large/search_adapted/commands/eval_007
+search_adapted,Large,8,256,8,4,,0,1,True,,,False,10.4445,True,,03_decoder/Large/search_adapted/commands/eval_008
+search_adapted,Large,9,256,16,8,,0,1,True,,,False,9.95877,True,,03_decoder/Large/search_adapted/commands/eval_009
+search_adapted,Large,10,128,16,1,,0,1,True,,,False,10.9035,True,,03_decoder/Large/search_adapted/commands/eval_010
+search_adapted,Large,11,1024,4,4,,0,1,True,,,False,9.70105,True,,03_decoder/Large/search_adapted/commands/eval_011
+search_adapted,Large,12,1024,16,4,,0,1,True,,,False,9.38007,True,,03_decoder/Large/search_adapted/commands/eval_012
+search_adapted,Large,13,1024,8,8,,0,1,True,,,False,9.582,True,,03_decoder/Large/search_adapted/commands/eval_013
+search_adapted,Large,14,1024,8,1,,0,1,True,,,False,9.56469,True,,03_decoder/Large/search_adapted/commands/eval_014
+search_adapted,Large,15,512,16,1,,0,1,True,,,False,9.60723,True,,03_decoder/Large/search_adapted/commands/eval_015
+search_adapted,Large,16,512,4,4,,0,1,True,,,False,10.2789,True,,03_decoder/Large/search_adapted/commands/eval_016
+search_adapted,Large,17,512,16,8,,0,1,True,,,False,9.56109,True,,03_decoder/Large/search_adapted/commands/eval_017
+search_adapted,Large,18,1024,16,8,,0,1,True,,,False,9.36491,True,,03_decoder/Large/search_adapted/commands/eval_018
+search_adapted,Large,19,1024,16,1,,0,1,True,,,False,9.41318,True,,03_decoder/Large/search_adapted/commands/eval_019
+search_adapted,Large,20,512,8,8,,0,1,True,,,False,9.84263,True,,03_decoder/Large/search_adapted/commands/eval_020
+search_adapted,Large,21,512,8,1,,0,1,True,,,False,9.78191,True,,03_decoder/Large/search_adapted/commands/eval_021
+search_adapted,Large,22,256,4,8,,0,1,True,,,False,11.147,True,,03_decoder/Large/search_adapted/commands/eval_022
+search_adapted,Large,23,1024,4,8,,0,1,True,,,False,9.78889,True,,03_decoder/Large/search_adapted/commands/eval_023
+search_adapted,Large,24,128,16,8,,0,1,True,,,False,10.9101,True,,03_decoder/Large/search_adapted/commands/eval_024
+search_adapted,Large,25,512,16,4,,0,1,True,,,False,9.59407,True,,03_decoder/Large/search_adapted/commands/eval_025
+search_adapted,Small,1,128,8,1,,0,1,True,,,False,2.44715,True,,03_decoder/Small/search_adapted/commands/eval_001
+search_adapted,Small,2,128,4,2,,0,1,True,,,False,2.52226,True,,03_decoder/Small/search_adapted/commands/eval_002
+search_adapted,Small,3,256,16,1,,0,1,True,,,False,2.37127,True,,03_decoder/Small/search_adapted/commands/eval_003
+search_adapted,Small,4,64,8,4,,0,1,True,,,False,2.58387,True,,03_decoder/Small/search_adapted/commands/eval_004
+search_adapted,Small,5,64,16,4,,0,1,True,,,False,2.50673,True,,03_decoder/Small/search_adapted/commands/eval_005
+search_adapted,Small,6,256,16,1,3,,,False,,,False,,False,cache of eval 3,
+search_adapted,Small,7,256,16,2,,0,1,True,,,False,2.3609,True,,03_decoder/Small/search_adapted/commands/eval_007
+search_adapted,Small,8,256,16,8,,0,1,True,,,False,2.64625,True,,03_decoder/Small/search_adapted/commands/eval_008
+search_adapted,Small,9,256,16,2,7,,,False,,,False,,False,cache of eval 7,
+search_adapted,Small,10,256,16,2,7,,,False,,,False,,False,cache of eval 7,
+search_adapted,Medium,1,128,8,1,,0,1,True,,,False,3.89108,True,,03_decoder/Medium/search_adapted/commands/eval_001
+search_adapted,Medium,2,128,4,2,,0,1,True,,,False,4.3078,True,,03_decoder/Medium/search_adapted/commands/eval_002
+search_adapted,Medium,3,256,16,1,,0,1,True,,,False,3.47588,True,,03_decoder/Medium/search_adapted/commands/eval_003
+search_adapted,Medium,4,64,8,4,,0,1,True,,,False,4.48452,True,,03_decoder/Medium/search_adapted/commands/eval_004
+search_adapted,Medium,5,64,16,4,,0,1,True,,,False,4.12761,True,,03_decoder/Medium/search_adapted/commands/eval_005
+search_adapted,Medium,6,256,16,1,3,,,False,,,False,,False,cache of eval 3,
+search_adapted,Medium,7,256,16,2,,0,1,True,,,False,4.1371,True,,03_decoder/Medium/search_adapted/commands/eval_007
+search_adapted,Medium,8,128,8,2,,0,1,True,,,False,4.6457,True,,03_decoder/Medium/search_adapted/commands/eval_008
+search_adapted,Medium,9,1024,16,2,,0,1,True,,,False,4.00569,True,,03_decoder/Medium/search_adapted/commands/eval_009
+search_adapted,Medium,10,512,16,1,,0,1,True,,,False,4.12509,True,,03_decoder/Medium/search_adapted/commands/eval_010
+search_adapted,Medium,11,1024,4,4,,0,1,True,,,False,4.30279,True,,03_decoder/Medium/search_adapted/commands/eval_011
+search_adapted,Medium,12,1024,4,8,,0,1,True,,,False,4.31282,True,,03_decoder/Medium/search_adapted/commands/eval_012
+search_adapted,Medium,13,1024,16,4,,0,1,True,,,False,4.14628,True,,03_decoder/Medium/search_adapted/commands/eval_013
+search_adapted,Medium,14,1024,16,1,,0,1,True,,,False,4.12251,True,,03_decoder/Medium/search_adapted/commands/eval_014
+search_adapted,Medium,15,512,4,1,,0,1,True,,,False,4.31284,True,,03_decoder/Medium/search_adapted/commands/eval_015
+search_adapted,Medium,16,256,4,1,,0,1,True,,,False,4.59687,True,,03_decoder/Medium/search_adapted/commands/eval_016
+search_adapted,Medium,17,256,4,4,,0,1,True,,,False,4.51621,True,,03_decoder/Medium/search_adapted/commands/eval_017
+search_adapted,Medium,18,512,16,2,,0,1,True,,,False,4.19458,True,,03_decoder/Medium/search_adapted/commands/eval_018
+search_adapted,Medium,19,128,4,1,,0,1,True,,,False,4.99106,True,,03_decoder/Medium/search_adapted/commands/eval_019
+search_adapted,Medium,20,64,16,2,,0,1,True,,,False,4.78454,True,,03_decoder/Medium/search_adapted/commands/eval_020
+search_adapted,Medium,21,256,16,4,,0,1,True,,,False,4.30414,True,,03_decoder/Medium/search_adapted/commands/eval_021
+search_adapted,Medium,22,512,16,4,,0,1,True,,,False,4.17418,True,,03_decoder/Medium/search_adapted/commands/eval_022
+search_adapted,Medium,23,64,16,8,,0,1,True,,,False,4.88325,True,,03_decoder/Medium/search_adapted/commands/eval_023
+search_adapted,Medium,24,1024,16,8,,0,1,True,,,False,4.17211,True,,03_decoder/Medium/search_adapted/commands/eval_024
+search_adapted,Medium,25,512,16,8,,0,1,True,,,False,4.17936,True,,03_decoder/Medium/search_adapted/commands/eval_025

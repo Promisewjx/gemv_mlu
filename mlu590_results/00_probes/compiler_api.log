@@ -1,0 +1,181 @@
+                          ::[cnt]"r"(coreDim));
+    }
+  }
+}
+
+static __mlu_func__ __mlu_builtin__ void __sync_cluster_wait(uint32_t id,
+                                                             uint32_t count) {
+  __mlvm_barrier_local_wait(id, count);
+}
+static __mlu_func__ __mlu_builtin__ void __sync_cluster_arrive(uint32_t id,
+                                                               uint32_t count) {
+  __mlvm_barrier_local_arrive(id, count);
+}
+
+// -----------------------------------------------------------------------------
+// Bang C builtin function: sync compute or memcpy inside one thread or union
+// -----------------------------------------------------------------------------
+static __mlu_func__ __mlu_builtin__ void __sync() {
+  __mlvm_sync();
+}
+
+static __mlu_func__ __mlu_builtin__ void __sync_io() {
+  __mlvm_sync_io();
+}
+
+static __mlu_func__ __mlu_builtin__ void __sync_move() {
+  __mlvm_sync_move();
+}
+
+static __mlu_func__ __mlu_builtin__ void __sync_compute() {
+  __mlvm_sync_compute();
+}
+
+static __mlu_func__ __mlu_builtin__ void __sync_io_move_compute(bool ioproducer = true,
+                                                                bool moveproducer = true,
+                                                                bool computeproducer = true,
+97:    __memcpy_async(ping_input, input_start, span_load_size, GDRAM2NRAM);                                   \
+98:    __sync_io();                                                                                           \
+101:    __memcpy_async(ping_input + span_load_size, input_start + span_load_size, span_load_size, GDRAM2NRAM); \
+103:    __sync_io_move_compute();                                                                              \
+111:                   span_load_size, GDRAM2NRAM);                                                            \
+115:    __sync_io_move_compute();                                                                              \
+125:                   rem * sizeof(DType_in), GDRAM2NRAM);                                                    \
+132:  __sync_io_move_compute();                                                                                \
+185:    __memcpy_async(ping_input0, input0_start, span_load_size, GDRAM2NRAM);                                 \
+186:    __memcpy_async(ping_input1, input1_start, span_load_size, GDRAM2NRAM);                                 \
+187:    __sync_io();                                                                                           \
+190:    __memcpy_async(ping_input0 + span_load_size, input0_start + span_load_size, span_load_size, GDRAM2NRAM);   \
+191:    __memcpy_async(ping_input1 + span_load_size, input1_start + span_load_size, span_load_size, GDRAM2NRAM);   \
+193:    __sync_io_move_compute();                                                                              \
+201:                   span_load_size, GDRAM2NRAM);                                                            \
+204:                   span_load_size, GDRAM2NRAM);                                                            \
+209:    __sync_io_move_compute();                                                                              \
+219:                   rem * sizeof(DType_in), GDRAM2NRAM);                                                    \
+222:                   rem * sizeof(DType_in), GDRAM2NRAM);                                                    \
+230:  __sync_io_move_compute();                                                                                \
+322:                   nram_load_size, SRAM2NRAM);                                                      \
+332:                   nram_load_size, SRAM2NRAM);                                                      \
+347:                   nram_load_size, SRAM2NRAM);                                                      \
+366:                   nram_load_size, SRAM2NRAM);                                                      \
+388:                   core_rem_num * sizeof(DType_in), SRAM2NRAM);                                     \
+468:                   nram_load_size, SRAM2NRAM);                                                      \
+471:                   nram_load_size, SRAM2NRAM);                                                      \
+484:                   nram_load_size, SRAM2NRAM);                                                      \
+487:                   nram_load_size, SRAM2NRAM);                                                      \
+506:                   nram_load_size, SRAM2NRAM);                                                      \
+509:                   nram_load_size, SRAM2NRAM);                                                      \
+532:                   nram_load_size, SRAM2NRAM);                                                      \
+535:                   nram_load_size, SRAM2NRAM);                                                      \
+561:                   core_rem_num * sizeof(DType_in), SRAM2NRAM);                                     \
+564:                   core_rem_num * sizeof(DType_in), SRAM2NRAM);                                     \
+663:                   nram_load_size, SRAM2NRAM);                                                      \
+675:                   nram_load_size, SRAM2NRAM);                                                      \
+690:                   nram_load_size, SRAM2NRAM);                                                      \
+709:                   nram_load_size, SRAM2NRAM);                                                      \
+733:                   nram_load_size, SRAM2NRAM);                                                      \
+760:                   core_rem_num*sizeof(DType_in), SRAM2NRAM);                                       \
+862:                   nram_load_size, SRAM2NRAM);                                                      \
+865:                   nram_load_size, SRAM2NRAM);                                                      \
+881:                   nram_load_size, SRAM2NRAM);                                                      \
+884:                   nram_load_size, SRAM2NRAM);                                                      \
+903:                   nram_load_size, SRAM2NRAM);                                                      \
+906:                   nram_load_size, SRAM2NRAM);                                                      \
+929:                   nram_load_size, SRAM2NRAM);                                                      \
+932:                   nram_load_size, SRAM2NRAM);                                                      \
+960:                   nram_load_size, SRAM2NRAM);                                                      \
+963:                   nram_load_size, SRAM2NRAM);                                                      \
+994:                   core_rem_num*sizeof(DType_in), SRAM2NRAM);                                       \
+997:                   core_rem_num*sizeof(DType_in), SRAM2NRAM);                                       \
+59:  cnrtSuccess = 0,
+168:  cnrtFuncTypeUnion1 = 4,
+176:  cnrtFuncTypeUnion16 = 64,
+1251:      if (cnrtSuccess == cnrtFree(d)) {
+1357:     assert(res == cnrtSuccess);
+1359:     assert(res == cnrtSuccess && value == 4096);
+2870:cnrtRet_t cnrtMemset(void *ptr, int value, size_t bytes);
+2892:cnrtRet_t cnrtMemsetAsync(void *ptr, int value, size_t bytes,
+3857:     if (ret != cnrtSuccess) return ret;
+3860:     if (ret != cnrtSuccess) return ret;
+3863:     if (ret != cnrtSuccess || status != cnrtQueueCaptureStatusActive) return ret;
+3871:     if (ret != cnrtSuccess) return ret;
+3875:     assert(ret == cnrtSuccess);
+3883:     if (ret != cnrtSuccess) return ret;
+3890:     assert(ret == cnrtSuccess);
+3896:     if (ret != cnrtSuccess) return ret;
+3900:     if (ret != cnrtSuccess) return ret;
+3909:     if (ret != cnrtSuccess) return ret;
+3912:     if (ret != cnrtSuccess) return ret;
+3916:     if (ret != cnrtSuccess) return ret;
+4329:      // Ensure the origin host thread error code is cnrtSuccess.
+4681:      assert(res = cnrtSuccess);
+33:#ifndef UNROLL_FACTOR
+34:#define UNROLL_FACTOR 1 
+63:            __sync_copy_dram_to_nram();
+69:        __sync_copy_dram_to_nram();
+141:                __sync_copy_dram_to_nram();
+233:                __sync_copy_dram_to_nram();
+286:                    __sync_copy_dram_to_nram();
+292:            __sync_copy_dram_to_nram();
+366:            __sync_copy_dram_to_nram();
+375:                __sync_copy_sram_to_nram();
+497:            __sync_copy_dram_to_nram();
+506:                __sync_copy_sram_to_nram();
+519:                #if UNROLL_FACTOR == 4
+526:                #elif UNROLL_FACTOR == 2
+547:            __sync_copy_dram_to_nram();
+655:            __sync_copy_sram_to_nram();
+664:                __sync_copy_sram_to_nram();
+677:                #if UNROLL_FACTOR == 4
+684:                #elif UNROLL_FACTOR == 2
+705:            __sync_copy_dram_to_nram();
+799:            __sync_copy_dram_to_nram();
+804:                __sync_copy_sram_to_nram();
+816:                #if UNROLL_FACTOR == 4
+823:                #elif UNROLL_FACTOR == 2
+865:            __sync_copy_dram_to_nram();
+870:                __sync_copy_sram_to_nram();
+882:                #if UNROLL_FACTOR == 4
+889:                #elif UNROLL_FACTOR == 2
+918:            __sync_copy_dram_to_nram();
+923:                __sync_copy_sram_to_nram();
+935:                #if UNROLL_FACTOR == 4
+942:                #elif UNROLL_FACTOR == 2
+961:            __sync_copy_dram_to_nram();
+974:    cnrtDim3_t k_dim;
+975:    cnrtFunctionType_t k_type = CNRT_FUNC_TYPE_UNION1; 
+977:    k_dim.x = MLU_CORE_DIM;
+978:    k_dim.y = MLU_CLUSTER_NUM;
+979:    k_dim.z = 1;
+992:        mlu_sgemv_kernel_baseline<<<k_dim, k_type, queue>>>(
+996:        mlu_sgemv_kernel_tile_nram<<<k_dim, k_type, queue>>>(
+1000:        mlu_sgemv_kernel_tile_nram_db<<<k_dim, k_type, queue>>>(
+1004:        mlu_sgemv_kernel_tile_sram<<<k_dim, k_type, queue>>>(
+1008:        mlu_sgemv_kernel_tile_sram_db<<<k_dim, k_type, queue>>>(
+1012:        mlu_sgemv_kernel_tile_sram_xreuse<<<k_dim, k_type, queue>>>(
+1016:        mlu_sgemv_kernel_blas_style<<<k_dim, k_type, queue>>>(
+1020:        mlu_sgemv_kernel_blas_style<<<k_dim, k_type, queue>>>(
+#pragma once
+
+// #if defined(HAVE_MLU)
+
+#define MLU_CLUSTER_NUM (4)
+#define MLU_CORE_DIM (4)
+#define MLU_CORE_NUM (MLU_CLUSTER_NUM * MLU_CORE_DIM)
+
+#define MAX_NRAM_SIZE (384 * 1024)   // 384KB, initialization value
+#define MAX_SRAM_SIZE (1920 * 1024)  // 1920KB,initialization value
+
+#define REM_FOR_STACK (128 * 1024)   // 128KB reserved for cncc
+
+#define BINARY_NRAM_SIZE (MAX_NRAM_SIZE + REM_FOR_STACK - 112 * 1024)
+#define BINARY_SRAM_SIZE (MLU_CORE_DIM * BINARY_NRAM_SIZE)
+
+// threshold of bytes to be processed by each core
+// according to the actual measurement results
+#define MLU_ALIGN_SIZE 128
+
+#define BINARY_ALIGN_NUM 64
+
+// #endif
+

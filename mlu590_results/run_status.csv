@@ -1,0 +1,11 @@
+stage,item,status,evidence
+0,"MLU590 binding, minimum BANG C, CNRT and sync tests",success,00_probes/
+0,original project,failed,00_probes/original/build.stderr
+0-3,"CNRT only, BANG C sync names unavailable",failed,cnrt_only/ and search/
+1,seven default kernels,success,gemv_runs.csv
+2,adapted GEMV BO and paired tests,success,search_audit.csv and paired_cases.csv
+2,MLU270 / MLU590 hardware ratio,skipped,no same-protocol MLU270 measurements
+3,optional cnBLAS Large,blocked,04_optional_cnblas/configure.stderr
+3,Large BO and 1000-token evaluation,success,03_decoder/Large/formal/
+3,Small BO and 1000-token evaluation,success,03_decoder/Small/formal/
+3,Medium BO and 1000-token evaluation,success,03_decoder/Medium/formal/

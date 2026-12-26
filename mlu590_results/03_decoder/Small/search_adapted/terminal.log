@@ -1,0 +1,63 @@
+optimizer seeds: Python=20260613 NumPy=20260613
+[eval 1] NRAM=128, ROWS=8, UNROLL=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 1] objective=2.447150, shape_times=[2.44715]
+[eval 2] NRAM=128, ROWS=4, UNROLL=2
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 2] objective=2.522260, shape_times=[2.52226]
+[eval 3] NRAM=256, ROWS=16, UNROLL=1
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 3] objective=2.371270, shape_times=[2.37127]
+[eval 4] NRAM=64, ROWS=8, UNROLL=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 4] objective=2.583870, shape_times=[2.58387]
+[eval 5] NRAM=64, ROWS=16, UNROLL=4
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 5] objective=2.506730, shape_times=[2.50673]
+initial_observations 5
+[eval 6] NRAM=256, ROWS=16, UNROLL=1
+[eval 6] cached objective=2.371270
+num acquisition: 1, time elapsed: 0.72s
+[eval 7] NRAM=256, ROWS=16, UNROLL=2
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 7] objective=2.360900, shape_times=[2.3609]
+num acquisition: 2, time elapsed: 10.63s
+[eval 8] NRAM=256, ROWS=16, UNROLL=8
+configure 0
+build 0
+before_0 0
+benchmark 0
+[eval 8] objective=2.646250, shape_times=[2.64625]
+num acquisition: 3, time elapsed: 22.53s
+[eval 9] NRAM=256, ROWS=16, UNROLL=2
+[eval 9] cached objective=2.360900
+num acquisition: 4, time elapsed: 23.99s
+[eval 10] NRAM=256, ROWS=16, UNROLL=2
+[eval 10] cached objective=2.360900
+num acquisition: 5, time elapsed: 25.47s
+acquisitions 5 eps 1e-08 last_distance 0.0
+Best decoder configuration:
+  NRAM_CHUNK_FLOATS=256
+  TILE_SRAM_BLOCK_ROWS=16
+  UNROLL_FACTOR=2
+Best objective gmean_ms_per_token=2.360900
+History CSV: /root/gemv_mlu/mlu590_results/03_decoder/Small/search_adapted/history.csv
+Convergence plot: /root/gemv_mlu/mlu590_results/03_decoder/Small/search_adapted/decoder_bo_convergence_20261223_035905.pdf

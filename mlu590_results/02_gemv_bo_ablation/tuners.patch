@@ -1,0 +1,114 @@
+--- a/autotuner/tune_gemv.py
++++ b/autotuner/tune_gemv.py
+@@ -6,6 +6,9 @@
+ import os
+ import re
+ import subprocess
++import random
++import numpy as np
++from capture import captured
+ from pathlib import Path
+ 
+ import GPyOpt
+@@ -123,9 +126,9 @@
+             f"-DGEMV_TILE_SRAM_BLOCK_ROWS={tile_rows}",
+             f"-DGEMV_UNROLL_FACTOR={unroll}",
+         ]
+-        make_cmd = ["make", "-j4"]
+-        subprocess.run(cmake_cmd, cwd=self.build_dir, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+-        subprocess.run(make_cmd, cwd=self.build_dir, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
++        make_cmd = ["make", "-j4", "test_gemv"]
++        captured(self, cmake_cmd, cwd=self.build_dir, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
++        captured(self, make_cmd, cwd=self.build_dir, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+ 
+     def run_once(self, eval_id, repeat_id):
+         cmd = [str(self.test_bin)]
+@@ -133,7 +136,7 @@
+             cmd.append("quick")
+         env = os.environ.copy()
+         env["GEMV_IMPL"] = "tile_sram_db"
+-        proc = subprocess.run(cmd, cwd=self.build_dir, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
++        proc = captured(self, cmd, cwd=self.build_dir, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+         log_path = self.log_dir / f"eval_{eval_id:03d}_r{repeat_id}.log"
+         log_path.write_text(proc.stdout, encoding="utf-8")
+         if proc.returncode != 0:
+@@ -228,6 +231,9 @@
+         {"name": "unroll_factor", "type": "discrete", "domain": [1, 2, 4, 8]},
+     ]
+ 
++    random.seed(20260613)
++    np.random.seed(20260613)
++    print("optimizer seeds: Python=20260613 NumPy=20260613")
+     optimizer = BayesianOptimization(
+         f=tuner.evaluate,
+         domain=domain,
+@@ -241,7 +247,9 @@
+     print(f"--- Starting Bayesian Optimization for {args.iterations} iterations ---")
+     print(f"Objective: minimize gmean_time_ms for GEMV_IMPL=tile_sram_db")
+     print(f"Excluded cases from objective: {sorted(tuner.exclude_cases)}")
++    print("initial_observations", len(optimizer.X))
+     optimizer.run_optimization(max_iter=args.iterations, verbosity=True)
++    print("acquisitions",optimizer.num_acquisitions,"eps",optimizer.eps,"last_distance",optimizer._distance_last_evaluations())
+     print("--- Bayesian Optimization Finished ---")
+ 
+     best_params = {
+--- a/autotuner/tune_decoder.py
++++ b/autotuner/tune_decoder.py
+@@ -7,6 +7,9 @@
+ import math
+ import os
+ import subprocess
++import random
++import numpy as np
++from capture import captured
+ from pathlib import Path
+ 
+ from GPyOpt.methods import BayesianOptimization
+@@ -135,15 +138,15 @@
+             f"-DGEMV_TILE_SRAM_BLOCK_ROWS={rows}",
+             f"-DGEMV_UNROLL_FACTOR={unroll}",
+         ]
+-        subprocess.run(
++        captured(self, 
+             configure,
+             check=True,
+             stdout=subprocess.PIPE,
+             stderr=subprocess.STDOUT,
+             text=True,
+         )
+-        subprocess.run(
+-            ["cmake", "--build", str(self.build_dir), f"-j{self.args.jobs}"],
++        captured(self, 
++            ["cmake", "--build", str(self.build_dir), f"-j{self.args.jobs}", "--target", "decoder_decode"],
+             check=True,
+             stdout=subprocess.PIPE,
+             stderr=subprocess.STDOUT,
+@@ -202,7 +205,7 @@
+                     command = [item for item in command if item]
+                     environment = os.environ.copy()
+                     environment["GEMV_IMPL"] = "tile_sram_db"
+-                    subprocess.run(
++                    captured(self, 
+                         command,
+                         cwd=self.root,
+                         env=environment,
+@@ -250,6 +253,9 @@
+     rows_domain = parse_int_list(args.rows_domain)
+     unroll_domain = parse_int_list(args.unroll_domain)
+     tuner = DecoderTuner(args, shapes)
++    random.seed(20260613)
++    np.random.seed(20260613)
++    print("optimizer seeds: Python=20260613 NumPy=20260613")
+     optimizer = BayesianOptimization(
+         f=tuner.evaluate,
+         domain=[
+@@ -263,7 +269,9 @@
+         exact_feval=False,
+         maximize=False,
+     )
++    print("initial_observations", len(optimizer.X))
+     optimizer.run_optimization(max_iter=args.iterations, verbosity=True)
++    print("acquisitions",optimizer.num_acquisitions,"eps",optimizer.eps,"last_distance",optimizer._distance_last_evaluations())
+ 
+     best = {
+         "NRAM_CHUNK_FLOATS": int(optimizer.x_opt[0]),

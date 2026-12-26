@@ -1,0 +1,53 @@
+src/utils/handle.cpp: In function ‘DnStatus_t dnCreate(DnHandle**)’:
+src/utils/handle.cpp:41:5: error: ‘cnrtInit’ was not declared in this scope; did you mean ‘cnrtInt’?
+   41 |     cnrtInit(0);
+      |     ^~~~~~~~
+      |     cnrtInt
+src/utils/handle.cpp:42:5: error: ‘cnrtDev_t’ was not declared in this scope; did you mean ‘cnrtRet_t’?
+   42 |     cnrtDev_t dev;
+      |     ^~~~~~~~~
+      |     cnrtRet_t
+src/utils/handle.cpp:43:26: error: ‘dev’ was not declared in this scope; did you mean ‘div’?
+   43 |     cnrtGetDeviceHandle(&dev, (*handle)->device_id);
+      |                          ^~~
+      |                          div
+src/utils/handle.cpp:43:5: error: ‘cnrtGetDeviceHandle’ was not declared in this scope; did you mean ‘cnrtGetDeviceFlag’?
+   43 |     cnrtGetDeviceHandle(&dev, (*handle)->device_id);
+      |     ^~~~~~~~~~~~~~~~~~~
+      |     cnrtGetDeviceFlag
+src/utils/handle.cpp:44:5: error: ‘cnrtSetCurrentDevice’ was not declared in this scope; did you mean ‘cnrtSetDevice’?
+   44 |     cnrtSetCurrentDevice(dev);
+      |     ^~~~~~~~~~~~~~~~~~~~
+      |     cnrtSetDevice
+src/utils/handle.cpp:46:9: error: ‘cnrtCreateQueue’ was not declared in this scope; did you mean ‘cnrtErrorQueue’?
+   46 |     if (cnrtCreateQueue(&((*handle)->mlu_queue)) != CNRT_RET_SUCCESS) {
+      |         ^~~~~~~~~~~~~~~
+      |         cnrtErrorQueue
+src/utils/handle.cpp:46:53: error: ‘CNRT_RET_SUCCESS’ was not declared in this scope
+   46 |     if (cnrtCreateQueue(&((*handle)->mlu_queue)) != CNRT_RET_SUCCESS) {
+      |                                                     ^~~~~~~~~~~~~~~~
+src/utils/handle.cpp: In function ‘DnStatus_t dnDestroy(DnHandle_t)’:
+src/utils/handle.cpp:70:9: error: ‘cnrtDestroyQueue’ was not declared in this scope; did you mean ‘cnrtErrorQueue’?
+   70 |         cnrtDestroyQueue(handle->mlu_queue);
+      |         ^~~~~~~~~~~~~~~~
+      |         cnrtErrorQueue
+src/utils/handle.cpp: In function ‘DnStatus_t dnSetDevice(DnHandle_t, int)’:
+src/utils/handle.cpp:90:9: error: ‘cnrtSetCurrentDevice’ was not declared in this scope; did you mean ‘cnrtSetDevice’?
+   90 |     if (cnrtSetCurrentDevice(device) != CNRT_RET_SUCCESS) {
+      |         ^~~~~~~~~~~~~~~~~~~~
+      |         cnrtSetDevice
+src/utils/handle.cpp:90:41: error: ‘CNRT_RET_SUCCESS’ was not declared in this scope
+   90 |     if (cnrtSetCurrentDevice(device) != CNRT_RET_SUCCESS) {
+      |                                         ^~~~~~~~~~~~~~~~
+src/utils/handle.cpp: In function ‘DnStatus_t dnSetStream(DnHandle_t, void*)’:
+src/utils/handle.cpp:118:13: error: ‘cnrtDestroyQueue’ was not declared in this scope; did you mean ‘cnrtErrorQueue’?
+  118 |             cnrtDestroyQueue(handle->mlu_queue);
+      |             ^~~~~~~~~~~~~~~~
+      |             cnrtErrorQueue
+src/utils/handle.cpp: In function ‘DnStatus_t dnSynchronize(DnHandle_t)’:
+src/utils/handle.cpp:150:9: error: ‘cnrtSyncQueue’ was not declared in this scope
+  150 |     if (cnrtSyncQueue(handle->mlu_queue) != CNRT_RET_SUCCESS) {
+      |         ^~~~~~~~~~~~~
+src/utils/handle.cpp:150:45: error: ‘CNRT_RET_SUCCESS’ was not declared in this scope
+  150 |     if (cnrtSyncQueue(handle->mlu_queue) != CNRT_RET_SUCCESS) {
+      |                                             ^~~~~~~~~~~~~~~~

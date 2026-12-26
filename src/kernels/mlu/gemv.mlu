@@ -7,8 +7,18 @@
 #include <cstdio> 
 
 #include "GemvLibrary.h"
+#include "utils/mlu_compat.h"
 #include "utils/hardware_macro.h"
 #include "utils/aux_kernel.h"
+
+#if (defined(__BANG_ARCH__) && (__BANG_ARCH__ >= 500)) || \
+    (defined(GEMV_MLU_ARCH) && (GEMV_MLU_ARCH >= 500))
+#define GEMV_SYNC_DRAM_TO_NRAM() __sync_io()
+#define GEMV_SYNC_SRAM_TO_NRAM() __sync_move()
+#else
+#define GEMV_SYNC_DRAM_TO_NRAM() __sync_copy_dram_to_nram()
+#define GEMV_SYNC_SRAM_TO_NRAM() __sync_copy_sram_to_nram()
+#endif
 
 #ifndef SRAM_BLOCK_ROWS
 #define SRAM_BLOCK_ROWS 64
@@ -60,13 +70,13 @@ __mlu_entry__ void mlu_sgemv_kernel_baseline(
 
             __memcpy(&a_val, A + row * lda + k, sizeof(float), GDRAM2NRAM);
             __memcpy(&x_val, x + k * incx, sizeof(float), GDRAM2NRAM);
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
             dot_product += a_val * x_val;
         }
 
         __nram__ float nram_y;
         __memcpy(&nram_y, y + row * incy, sizeof(float), GDRAM2NRAM);
-        __sync_copy_dram_to_nram();
+        GEMV_SYNC_DRAM_TO_NRAM();
         nram_y = alpha * dot_product + beta * nram_y;
         __memcpy(y + row * incy, &nram_y, sizeof(float), NRAM2GDRAM);
     }
@@ -138,7 +148,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_nram(
                         __memcpy(&nram_x_block[k], x + (x_start + k) * incx, sizeof(float), GDRAM2NRAM);
                     }
                 }
-                __sync_copy_dram_to_nram();
+                GEMV_SYNC_DRAM_TO_NRAM();
 
                 int aligned = (block_size / 64) * 64;
                 if (aligned > 0) {
@@ -230,7 +240,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_nram_db(
                         __memcpy_async(&nram_x_ping[k], x + k * incx, sizeof(float), GDRAM2NRAM);
                     }
                 }
-                __sync_copy_dram_to_nram();
+                GEMV_SYNC_DRAM_TO_NRAM();
             }
 
             for (int tile = 0; tile < tile_count; ++tile) {
@@ -283,13 +293,13 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_nram_db(
                 }
 
                 if (tile + 1 < tile_count) {
-                    __sync_copy_dram_to_nram();
+                    GEMV_SYNC_DRAM_TO_NRAM();
                 }
             }
 
             __nram__ float nram_y_val;
             __memcpy(&nram_y_val, y + row * incy, sizeof(float), GDRAM2NRAM);
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
             nram_y_val = alpha * dot_product + beta * nram_y_val;
             __memcpy(y + row * incy, &nram_y_val, sizeof(float), NRAM2GDRAM);
         }
@@ -363,7 +373,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_sram(
                     __memcpy(&nram_x_block[k], x + (x_start + k) * incx, sizeof(float), GDRAM2NRAM);
                 }
             }
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
 
             for (int row_in_block = (int)core_block_start; row_in_block < (int)core_block_end;
                     ++row_in_block) {
@@ -372,7 +382,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_sram(
                     sram_A_tile[row_in_block],
                     block_size * sizeof(float),
                     SRAM2NRAM);
-                __sync_copy_sram_to_nram();
+                GEMV_SYNC_SRAM_TO_NRAM();
 
                 float dot_product = 0.0f;
                 int aligned = (block_size / 64) * 64;
@@ -494,7 +504,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_sram_db(
                     __memcpy(&nram_x_block[k], x + (x_start + k) * incx, sizeof(float), GDRAM2NRAM);
                 }
             }
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
 
             for (int row_in_block = (int)core_block_start; row_in_block < (int)core_block_end;
                     ++row_in_block) {
@@ -503,7 +513,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_sram_db(
                     cur_sram[row_in_block],
                     block_size * sizeof(float),
                     SRAM2NRAM);
-                __sync_copy_sram_to_nram();
+                GEMV_SYNC_SRAM_TO_NRAM();
 
                 float dot_product = 0.0f;
                 int aligned = (block_size / 64) * 64;
@@ -544,7 +554,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_sram_db(
             int row = cluster_global_start_row + block_offset + row_in_block;
             __nram__ float nram_y_val;
             __memcpy(&nram_y_val, y + row * incy, sizeof(float), GDRAM2NRAM);
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
             nram_y_val = alpha * dot_values[row_in_block] + beta * nram_y_val;
             __memcpy(y + row * incy, &nram_y_val, sizeof(float), NRAM2GDRAM);
         }
@@ -652,7 +662,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_sram_xreuse(
             __sync_all();
 
             __memcpy(nram_x_block, sram_x_block, block_size * sizeof(float), SRAM2NRAM);
-            __sync_copy_sram_to_nram();
+            GEMV_SYNC_SRAM_TO_NRAM();
 
             for (int row_in_block = (int)core_block_start; row_in_block < (int)core_block_end;
                     ++row_in_block) {
@@ -661,7 +671,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_sram_xreuse(
                     cur_sram[row_in_block],
                     block_size * sizeof(float),
                     SRAM2NRAM);
-                __sync_copy_sram_to_nram();
+                GEMV_SYNC_SRAM_TO_NRAM();
 
                 float dot_product = 0.0f;
                 int aligned = (block_size / 64) * 64;
@@ -702,7 +712,7 @@ __mlu_entry__ void mlu_sgemv_kernel_tile_sram_xreuse(
             int row = cluster_global_start_row + block_offset + row_in_block;
             __nram__ float nram_y_val;
             __memcpy(&nram_y_val, y + row * incy, sizeof(float), GDRAM2NRAM);
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
             nram_y_val = alpha * dot_values[row_in_block] + beta * nram_y_val;
             __memcpy(y + row * incy, &nram_y_val, sizeof(float), NRAM2GDRAM);
         }
@@ -796,12 +806,12 @@ __mlu_entry__ void mlu_sgemv_kernel_blas_style(
                     __memcpy(&nram_x_block[k], x + (x_start + k) * incx, sizeof(float), GDRAM2NRAM);
                 }
             }
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
 
             for (int row_in_block = (int)core_block_start; row_in_block < (int)core_block_end;
                     ++row_in_block) {
                 __memcpy(nram_A_row, sram_A_ping[row_in_block], block_size * sizeof(float), SRAM2NRAM);
-                __sync_copy_sram_to_nram();
+                GEMV_SYNC_SRAM_TO_NRAM();
 
                 float dot_product = 0.0f;
                 int aligned = (block_size / 64) * 64;
@@ -862,12 +872,12 @@ __mlu_entry__ void mlu_sgemv_kernel_blas_style(
                     __memcpy(&nram_x_block[k], x + (x_start + k) * incx, sizeof(float), GDRAM2NRAM);
                 }
             }
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
 
             for (int row_in_block = (int)core_block_start; row_in_block < (int)core_block_end;
                     ++row_in_block) {
                 __memcpy(nram_A_row, cur_sram[row_in_block], block_size * sizeof(float), SRAM2NRAM);
-                __sync_copy_sram_to_nram();
+                GEMV_SYNC_SRAM_TO_NRAM();
 
                 float dot_product = 0.0f;
                 int aligned = (block_size / 64) * 64;
@@ -915,12 +925,12 @@ __mlu_entry__ void mlu_sgemv_kernel_blas_style(
                     __memcpy(&nram_x_block[k], x + (x_start + k) * incx, sizeof(float), GDRAM2NRAM);
                 }
             }
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
 
             for (int row_in_block = (int)core_block_start; row_in_block < (int)core_block_end;
                     ++row_in_block) {
                 __memcpy(nram_A_row, cur_sram[row_in_block], block_size * sizeof(float), SRAM2NRAM);
-                __sync_copy_sram_to_nram();
+                GEMV_SYNC_SRAM_TO_NRAM();
 
                 float dot_product = 0.0f;
                 int aligned = (block_size / 64) * 64;
@@ -958,7 +968,7 @@ __mlu_entry__ void mlu_sgemv_kernel_blas_style(
             int row = cluster_global_start_row + block_offset + row_in_block;
             __nram__ float nram_y_val;
             __memcpy(&nram_y_val, y + row * incy, sizeof(float), GDRAM2NRAM);
-            __sync_copy_dram_to_nram();
+            GEMV_SYNC_DRAM_TO_NRAM();
             nram_y_val = alpha * dot_values[row_in_block] + beta * nram_y_val;
             __memcpy(y + row * incy, &nram_y_val, sizeof(float), NRAM2GDRAM);
         }
@@ -972,7 +982,7 @@ extern "C" void mlu_BLAS_sGEMV(
     cnrtQueue_t queue = (cnrtQueue_t)stream;
 
     cnrtDim3_t k_dim;
-    cnrtFunctionType_t k_type = CNRT_FUNC_TYPE_UNION1; 
+    cnrtFunctionType_t k_type = GEMV_FUNC_TYPE_UNION1; 
     
     k_dim.x = MLU_CORE_DIM;
     k_dim.y = MLU_CLUSTER_NUM;

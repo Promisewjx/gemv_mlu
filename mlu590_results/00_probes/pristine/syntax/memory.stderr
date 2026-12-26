@@ -1,0 +1,26 @@
+src/utils/memory.cpp: In function ‘DnStatus_t device_malloc(DnHandle_t, void**, size_t)’:
+src/utils/memory.cpp:15:34: error: ‘CNRT_RET_SUCCESS’ was not declared in this scope
+   15 |     if (cnrtMalloc(ptr, size) != CNRT_RET_SUCCESS) {
+      |                                  ^~~~~~~~~~~~~~~~
+src/utils/memory.cpp: In function ‘DnStatus_t device_free(DnHandle_t, void*)’:
+src/utils/memory.cpp:31:26: error: ‘CNRT_RET_SUCCESS’ was not declared in this scope
+   31 |     if (cnrtFree(ptr) != CNRT_RET_SUCCESS) {
+      |                          ^~~~~~~~~~~~~~~~
+src/utils/memory.cpp: In function ‘DnStatus_t device_memset(DnHandle_t, void*, int, size_t)’:
+src/utils/memory.cpp:47:41: error: ‘CNRT_RET_SUCCESS’ was not declared in this scope
+   47 |     if (cnrtMemset(ptr, value, size) != CNRT_RET_SUCCESS) {
+      |                                         ^~~~~~~~~~~~~~~~
+src/utils/memory.cpp: In function ‘DnStatus_t host_to_device_memcpy(DnHandle_t, void*, const void*, size_t)’:
+src/utils/memory.cpp:69:68: error: ‘CNRT_MEM_TRANS_DIR_HOST2DEV’ was not declared in this scope
+   69 |     if (cnrtMemcpyAsync(dst, const_cast<void *>(src), size, queue, CNRT_MEM_TRANS_DIR_HOST2DEV) !=
+      |                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/utils/memory.cpp:70:9: error: ‘CNRT_RET_SUCCESS’ was not declared in this scope
+   70 |         CNRT_RET_SUCCESS) {
+      |         ^~~~~~~~~~~~~~~~
+src/utils/memory.cpp: In function ‘DnStatus_t device_to_host_memcpy(DnHandle_t, void*, void*, size_t)’:
+src/utils/memory.cpp:98:48: error: ‘CNRT_MEM_TRANS_DIR_DEV2HOST’ was not declared in this scope
+   98 |     if (cnrtMemcpyAsync(dst, src, size, queue, CNRT_MEM_TRANS_DIR_DEV2HOST) != CNRT_RET_SUCCESS) {
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/utils/memory.cpp:98:80: error: ‘CNRT_RET_SUCCESS’ was not declared in this scope
+   98 |     if (cnrtMemcpyAsync(dst, src, size, queue, CNRT_MEM_TRANS_DIR_DEV2HOST) != CNRT_RET_SUCCESS) {
+      |                                                                                ^~~~~~~~~~~~~~~~

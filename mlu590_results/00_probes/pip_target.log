@@ -1,0 +1,40 @@
+Collecting scipy==1.12.0
+  Downloading scipy-1.12.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (112 kB)
+Collecting GPy==1.13.2
+  Downloading GPy-1.13.2.tar.gz (1.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 2.0 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting GPyOpt==1.2.6
+  Downloading GPyOpt-1.2.6.tar.gz (56 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting paramz==0.9.6
+  Downloading paramz-0.9.6-py3-none-any.whl.metadata (1.4 kB)
+Downloading scipy-1.12.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (34.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.8/34.8 MB 4.6 MB/s  0:00:09
+Downloading paramz-0.9.6-py3-none-any.whl (103 kB)
+Building wheels for collected packages: GPy, GPyOpt
+  Building wheel for GPy (pyproject.toml): started
+  Building wheel for GPy (pyproject.toml): still running...
+  Building wheel for GPy (pyproject.toml): finished with status 'done'
+  Created wheel for GPy: filename=gpy-1.13.2-cp310-cp310-linux_aarch64.whl size=3576310 sha256=85dc5cc0c9181c2a92f49fb2a913004f1ec9e8eb33dda096ae57dd302500148f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-t_trqxtr/wheels/82/61/87/3d54049dc5aea50bd8616d36ba4a9820f5f528015e888e65d3
+  Building wheel for GPyOpt (pyproject.toml): started
+  Building wheel for GPyOpt (pyproject.toml): finished with status 'done'
+  Created wheel for GPyOpt: filename=gpyopt-1.2.6-py3-none-any.whl size=84500 sha256=f592dd99e6e2dab472c7c233eee2ff30ff3e631fed3374dbf41e4646e62e7a81
+  Stored in directory: /tmp/pip-ephem-wheel-cache-t_trqxtr/wheels/72/17/52/9d818b4c60f733bf49d5cf82bc2758ebbdc57a0471137c37be
+Successfully built GPy GPyOpt
+Installing collected packages: paramz, GPyOpt, scipy, GPy
+
+Successfully installed GPy-1.13.2 GPyOpt-1.2.6 paramz-0.9.6 scipy-1.12.0

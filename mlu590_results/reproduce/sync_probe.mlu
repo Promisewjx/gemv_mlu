@@ -1,0 +1,40 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <cstdio>
+#include <strings.h>
+#define CHECK(call) do {cnrtRet_t r=(call);if(r!=cnrtSuccess){fprintf(stderr,"%s rc=%d\n",#call,(int)r);return 1;}}while(0)
+#define KERNEL(NAME,CP,SYNC1,SYNC2) \
+__mlu_entry__ void NAME(int *a, int *b) { \
+ __mlu_shared__ int tile[4*1024]; \
+ __nram__ int direct[1024], via[1024]; \
+ __memcpy_async(tile,a+taskIdY*4096,sizeof(tile),GDRAM2SRAM); \
+ __sync_all(); \
+ if (coreId<4) { \
+   int offset=(taskIdY*4+coreId)*1024; \
+   CP(direct,a+offset,sizeof(direct),GDRAM2NRAM); \
+   SYNC1; \
+   CP(via,tile+coreId*1024,sizeof(via),SRAM2NRAM); \
+   SYNC2; \
+   for(int i=0;i<1024;i++)direct[i]+=via[i]; \
+   __memcpy(b+offset,direct,sizeof(direct),NRAM2GDRAM); \
+ } \
+}
+KERNEL(reference_copy,__memcpy,(void)0,(void)0)
+KERNEL(explicit_wait,__memcpy_async,__sync_io(),__sync_move())
+int main(){
+ CHECK(cnrtSetDevice(0));char pci[128];CHECK(cnrtDeviceGetPCIBusId(pci,sizeof(pci),0));printf("device 0 PCI=%s\n",pci);
+ if(strcasecmp(pci,"0000:0F:00.0"))return 2;
+ const int n=16*1024;int x[n],y[n],*d,*o;
+ cnrtQueue_t q; CHECK(cnrtQueueCreate(&q)); CHECK(cnrtMalloc((void**)&d,sizeof(x))); CHECK(cnrtMalloc((void**)&o,sizeof(x)));
+ cnrtDim3_t grid={4,4,1};
+ for(int j=0;j<32;j++) {
+   for(int i=0;i<n;i++)x[i]=(i+1)*73+j*137;
+   CHECK(cnrtMemcpyAsync(d,x,sizeof(x),q,cnrtMemcpyHostToDev));
+   if(j%2)explicit_wait<<<grid,cnrtFuncTypeUnion1,q>>>(d,o);
+   else reference_copy<<<grid,cnrtFuncTypeUnion1,q>>>(d,o);
+   CHECK(cnrtQueueSync(q)); CHECK(cnrtMemcpy(y,o,sizeof(y),cnrtMemcpyDevToHost));
+   for(int i=0;i<n;i++)if(y[i]!=2*x[i]){fprintf(stderr,"mismatch iteration=%d i=%d y=%d want=%d\n",j,i,y[i],2*x[i]);return 3;}
+ }
+ CHECK(cnrtQueueDestroy(q)); CHECK(cnrtFree(o)); CHECK(cnrtFree(d));
+ puts("reference_copy and explicit_wait: 16 rounds each, 16384 int32/round PASS");
+}

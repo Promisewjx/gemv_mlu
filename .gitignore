@@ -11,3 +11,9 @@ Makefile
 *.pdf
 __pycache__/
 *.pyc
+
+# Keep archived MLU590 reproduction snapshots (CMakeCache.txt, BO PDFs) intact
+!mlu590_results/**
+mlu590_results/**/__pycache__/
+mlu590_results/**/*.pyc
+mlu590_results/**/.DS_Store

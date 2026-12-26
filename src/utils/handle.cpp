@@ -4,7 +4,7 @@
 #include <cstdio>
 
 #if defined(HAVE_MLU)
-#include <cnrt.h>
+#include "utils/mlu_compat.h"
 #elif defined(HAVE_METAX)
 #include <metax_runtime.h>
 #endif
@@ -37,13 +37,11 @@ DnStatus_t dnCreate(DnHandle_t *handle) {
     (*handle)->owns_stream = true;
 
 #if defined(HAVE_MLU)
-    // cnrtSetDevice((*handle)->device_id);
-    cnrtInit(0);
-    cnrtDev_t dev;
-    cnrtGetDeviceHandle(&dev, (*handle)->device_id);
-    cnrtSetCurrentDevice(dev);
-    // if (cnrtQueueCreate(&((*handle)->mlu_queue)) != CNRT_RET_SUCCESS) {
-    if (cnrtCreateQueue(&((*handle)->mlu_queue)) != CNRT_RET_SUCCESS) {
+    if (gemv_cnrt_set_device((*handle)->device_id) != GEMV_CNRT_SUCCESS) {
+        free(*handle);
+        return DN_ERROR_INTERNAL_ERROR;
+    }
+    if (gemv_cnrt_queue_create(&((*handle)->mlu_queue)) != GEMV_CNRT_SUCCESS) {
         free(*handle);
         return DN_ERROR_INTERNAL_ERROR;
     }
@@ -66,8 +64,7 @@ DnStatus_t dnDestroy(DnHandle_t handle) {
 
 #if defined(HAVE_MLU)
     if (handle->owns_stream && handle->mlu_queue) {
-        // cnrtQueueDestroy(handle->mlu_queue);
-        cnrtDestroyQueue(handle->mlu_queue);
+        gemv_cnrt_queue_destroy(handle->mlu_queue);
     }
 #elif defined(HAVE_METAX)
     if (handle->owns_stream && handle->metax_stream) {
@@ -86,8 +83,7 @@ DnStatus_t dnSetDevice(DnHandle_t handle, int device) {
     handle->device_id = device;
 
 #if defined(HAVE_MLU)
-    // if (cnrtSetDevice(device) != CNRT_RET_SUCCESS) {
-    if (cnrtSetCurrentDevice(device) != CNRT_RET_SUCCESS) {
+    if (gemv_cnrt_set_device(device) != GEMV_CNRT_SUCCESS) {
         return DN_ERROR_INTERNAL_ERROR;
     }
 #elif defined(HAVE_METAX)
@@ -114,8 +110,7 @@ DnStatus_t dnSetStream(DnHandle_t handle, void *stream) {
     if (handle->owns_stream) {
 #if defined(HAVE_MLU)
         if (handle->mlu_queue)
-            // cnrtQueueDestroy(handle->mlu_queue);
-            cnrtDestroyQueue(handle->mlu_queue);
+            gemv_cnrt_queue_destroy(handle->mlu_queue);
 #elif defined(HAVE_METAX)
         if (handle->metax_stream)
             metaxStreamDestroy(handle->metax_stream);
@@ -146,8 +141,7 @@ DnStatus_t dnSynchronize(DnHandle_t handle) {
         return DN_ERROR_INVALID_VALUE;
 
 #if defined(HAVE_MLU)
-    // if (cnrtQueueSync(handle->mlu_queue) != CNRT_RET_SUCCESS) {
-    if (cnrtSyncQueue(handle->mlu_queue) != CNRT_RET_SUCCESS) {
+    if (gemv_cnrt_queue_sync(handle->mlu_queue) != GEMV_CNRT_SUCCESS) {
         return DN_ERROR_EXECUTION_FAILED;
     }
 #elif defined(HAVE_METAX)

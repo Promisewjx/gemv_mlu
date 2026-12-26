@@ -1,0 +1,7 @@
+Re-run cmake no build system arguments
+-- Building GEMV with MLU (Cambricon) support
+-- Using MLU architecture: mtp_592
+-- Using cncc compiler: /usr/local/neuware/bin/cncc
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/gemv590.O8s3ymz3/real/bo_Medium
